@@ -6,8 +6,43 @@
   if collection.handle == 'all' and section.settings.all_heading != blank
     assign title = section.settings.all_heading
   endif
+  assign sort_by = collection.sort_by | default: collection.default_sort_by
+
+  # Typ produktu pokazujemy jako zakładki nad siatką, resztę filtrów w panelu „Filtry”.
+  assign type_filter = nil
+  assign other_filters = 0
+  assign other_active = 0
+  if section.settings.show_filters
+    for filter in collection.filters
+      if filter.param_name == 'filter.p.product_type'
+        assign type_filter = filter
+      else
+        assign other_filters = other_filters | plus: 1
+        if filter.type == 'price_range'
+          if filter.min_value.value != nil or filter.max_value.value != nil
+            assign other_active = other_active | plus: 1
+          endif
+        else
+          assign other_active = other_active | plus: filter.active_values.size
+        endif
+      endif
+    endfor
+  endif
+  assign type_active = 0
+  if type_filter
+    assign type_active = type_filter.active_values.size
+  endif
+  assign show_types = false
+  if type_filter and type_filter.values.size > 1
+    assign show_types = true
+  endif
+  assign show_toolbar = false
+  if show_types or other_filters > 0 or section.settings.show_sort
+    assign show_toolbar = true
+  endif
+  assign clear_url = collection.url | append: '?sort_by=' | append: sort_by
 -%}
-<div class="shop-page">
+<div class="shop-page" data-collection data-section-id="{{ section.id }}">
   <div class="shop-page__header">
     <h1 class="shop-page__title">{{ title | escape }}</h1>
     {%- if section.settings.show_count and collection.products_count > 0 -%}
@@ -18,6 +53,145 @@
   {%- if collection.description != blank and section.settings.show_description -%}
     <div class="shop-page__desc body-text">{{ collection.description }}</div>
   {%- endif -%}
+
+  {%- if show_toolbar -%}
+    <form class="filters" action="{{ collection.url }}" method="get" data-filters>
+      <div class="filters__bar">
+        {%- if show_types -%}
+          <fieldset class="filters__types">
+            <legend class="visually-hidden">{{ type_filter.label | escape }}</legend>
+            <a href="{{ type_filter.url_to_remove }}" class="pill{% if type_filter.active_values.size == 0 %} is-on{% endif %}" data-filter-link>
+              {{- 'collections.filters.all' | t -}}
+            </a>
+            {%- for value in type_filter.values -%}
+              {%- liquid
+                assign value_off = false
+                if value.count == 0 and value.active == false
+                  assign value_off = true
+                endif
+              -%}
+              <label class="pill{% if value.active %} is-on{% endif %}{% if value_off %} is-off{% endif %}">
+                <input
+                  type="checkbox" class="visually-hidden"
+                  name="{{ value.param_name }}" value="{{ value.value | escape }}"
+                  {% if value.active %}checked{% endif %}
+                  {% if value_off %}disabled{% endif %}
+                >
+                {{- value.label | escape -}}
+              </label>
+            {%- endfor -%}
+          </fieldset>
+        {%- endif -%}
+
+        <div class="filters__tools">
+          {%- if other_filters > 0 -%}
+            <details class="filters__more" data-filters-more>
+              <summary class="filters__toggle">
+                {{- 'collections.filters.title' | t -}}
+                {%- if other_active > 0 %} <span class="filters__badge">{{ other_active }}</span>{% endif -%}
+              </summary>
+              <div class="filters__panel">
+                {%- for filter in collection.filters -%}
+                  {%- if filter.param_name == 'filter.p.product_type' -%}{%- continue -%}{%- endif -%}
+                  <fieldset class="filters__group">
+                    <legend class="filters__legend">{{ filter.label | escape }}</legend>
+                    {%- case filter.type -%}
+                      {%- when 'price_range' -%}
+                        {%- liquid
+                          assign price_max = filter.range_max | divided_by: 100.0 | ceil
+                          assign min_id = section.id | append: '-price-min'
+                          assign max_id = section.id | append: '-price-max'
+                        -%}
+                        <div class="filters__price">
+                          <label for="{{ min_id }}" class="visually-hidden">{{ 'collections.filters.from' | t }}</label>
+                          <input
+                            id="{{ min_id }}" class="filters__input" type="number" inputmode="numeric" min="0" max="{{ price_max }}" step="1"
+                            name="{{ filter.min_value.param_name }}"
+                            value="{% if filter.min_value.value != nil %}{{ filter.min_value.value | divided_by: 100 }}{% endif %}"
+                            placeholder="{{ 'collections.filters.from' | t }} 0"
+                          >
+                          <span aria-hidden="true">—</span>
+                          <label for="{{ max_id }}" class="visually-hidden">{{ 'collections.filters.to' | t }}</label>
+                          <input
+                            id="{{ max_id }}" class="filters__input" type="number" inputmode="numeric" min="0" max="{{ price_max }}" step="1"
+                            name="{{ filter.max_value.param_name }}"
+                            value="{% if filter.max_value.value != nil %}{{ filter.max_value.value | divided_by: 100.0 | ceil }}{% endif %}"
+                            placeholder="{{ 'collections.filters.to' | t }} {{ price_max }}"
+                          >
+                          <span class="filters__currency">{{ cart.currency.symbol }}</span>
+                        </div>
+                      {%- else -%}
+                        {%- for value in filter.values -%}
+                          {%- liquid
+                            assign value_off = false
+                            if value.count == 0 and value.active == false
+                              assign value_off = true
+                            endif
+                          -%}
+                          <label class="filters__option{% if value_off %} is-off{% endif %}">
+                            <input
+                              type="checkbox"
+                              name="{{ value.param_name }}" value="{{ value.value | escape }}"
+                              {% if value.active %}checked{% endif %}
+                              {% if value_off %}disabled{% endif %}
+                            >
+                            <span>{{ value.label | escape }}</span>
+                            <span class="filters__n">{{ value.count }}</span>
+                          </label>
+                        {%- endfor -%}
+                    {%- endcase -%}
+                  </fieldset>
+                {%- endfor -%}
+              </div>
+            </details>
+          {%- endif -%}
+
+          {%- if section.settings.show_sort -%}
+            {%- assign sort_id = section.id | append: '-sort' -%}
+            <div class="filters__sort">
+              <label for="{{ sort_id }}">{{ 'collections.sort' | t }}</label>
+              <select id="{{ sort_id }}" name="sort_by">
+                {%- for option in collection.sort_options -%}
+                  {%- if option.value == 'relevance' -%}{%- continue -%}{%- endif -%}
+                  <option value="{{ option.value }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>
+                {%- endfor -%}
+              </select>
+            </div>
+          {%- else -%}
+            <input type="hidden" name="sort_by" value="{{ sort_by }}">
+          {%- endif -%}
+
+          <noscript><button type="submit" class="pill">{{ 'collections.filters.apply' | t }}</button></noscript>
+        </div>
+      </div>
+
+      {%- if other_active > 0 -%}
+        <div class="filters__active">
+          {%- for filter in collection.filters -%}
+            {%- if filter.param_name == 'filter.p.product_type' -%}{%- continue -%}{%- endif -%}
+            {%- if filter.type == 'price_range' -%}
+              {%- if filter.min_value.value != nil or filter.max_value.value != nil -%}
+                <a href="{{ filter.url_to_remove }}" class="filters__chip" data-filter-link>
+                  {{- filter.min_value.value | default: 0 | money_without_trailing_zeros }} – {{ filter.max_value.value | default: filter.range_max | money_without_trailing_zeros -}}
+                  <span class="visually-hidden">{{ 'collections.filters.remove' | t }}</span><span aria-hidden="true"> ×</span>
+                </a>
+              {%- endif -%}
+            {%- else -%}
+              {%- for value in filter.active_values -%}
+                <a href="{{ value.url_to_remove }}" class="filters__chip" data-filter-link>
+                  {{- value.label | escape -}}
+                  <span class="visually-hidden">{{ 'collections.filters.remove' | t }}</span><span aria-hidden="true"> ×</span>
+                </a>
+              {%- endfor -%}
+            {%- endif -%}
+          {%- endfor -%}
+          <a href="{{ clear_url }}" class="filters__clear" data-filter-link>{{ 'collections.filters.clear' | t }}</a>
+        </div>
+      {%- endif -%}
+    </form>
+  {%- endif -%}
+
+  <p class="visually-hidden" role="status">{{ 'collections.count' | t: count: collection.products_count }}</p>
 
   {%- paginate collection.products by section.settings.per_page -%}
     {%- if collection.products.size > 0 -%}
@@ -31,6 +205,11 @@
           {{- paginate | default_pagination: previous: '←', next: '→' -}}
         </nav>
       {%- endif -%}
+    {%- elsif other_active > 0 or type_active > 0 -%}
+      <div class="shop-page__empty">
+        <p>{{ 'collections.filters.empty' | t }}</p>
+        <a href="{{ clear_url }}" class="cart-summary__link" data-filter-link>{{ 'collections.filters.clear' | t }}</a>
+      </div>
     {%- else -%}
       <p class="shop-page__empty">{{ 'collections.empty' | t }}</p>
     {%- endif -%}
@@ -38,6 +217,78 @@
 </div>
 
 {% stylesheet %}
+  .filters { margin: -32px 0 48px; }
+  .filters__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; }
+  .filters__types { display: flex; flex-wrap: wrap; gap: 6px; border: 0; padding: 0; margin: 0; min-width: 0; }
+  .filters__tools { display: flex; align-items: center; gap: 24px; margin-left: auto; }
+
+  .filters__more { position: relative; }
+  .filters__toggle {
+    list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 300; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mid);
+  }
+  .filters__toggle::-webkit-details-marker { display: none; }
+  .filters__toggle::after { content: '+'; font-size: 14px; line-height: 1; transition: transform 0.2s; }
+  .filters__more[open] .filters__toggle::after { transform: rotate(45deg); }
+  .filters__toggle:hover { color: var(--ink); }
+  .filters__badge {
+    display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px;
+    font-size: 10px; letter-spacing: 0; background: var(--ink); color: var(--bg); border-radius: 9px;
+  }
+  .filters__panel {
+    position: absolute; right: 0; top: calc(100% + 14px); z-index: 20;
+    width: min(320px, calc(100vw - 2 * var(--page-margin)));
+    display: grid; gap: 24px; padding: 24px;
+    background: var(--bg); border: 1px solid var(--line); box-shadow: 0 18px 40px rgba(20, 20, 20, 0.08);
+  }
+  .filters__group { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: 10px; }
+  .filters__legend {
+    padding: 0; margin-bottom: 12px;
+    font-size: 10px; font-weight: 400; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim);
+  }
+  .filters__option { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 300; cursor: pointer; }
+  .filters__option input { accent-color: var(--ink); width: 15px; height: 15px; margin: 0; }
+  .filters__option.is-off { opacity: 0.4; cursor: default; }
+  .filters__n { margin-left: auto; font-size: 11px; color: var(--dim); }
+  .filters__price { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 300; }
+  .filters__input {
+    width: 100%; min-width: 0; padding: 9px 10px; font: inherit; color: var(--ink);
+    background: transparent; border: 1px solid var(--line); border-radius: 0; -moz-appearance: textfield;
+  }
+  .filters__input:focus { outline: none; border-color: var(--ink); }
+  .filters__input::-webkit-outer-spin-button,
+  .filters__input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .filters__currency { color: var(--dim); }
+
+  .filters__sort { display: flex; align-items: center; gap: 10px; }
+  .filters__sort label { font-size: 11px; font-weight: 300; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim); }
+  .filters__sort select {
+    appearance: none; cursor: pointer; padding: 4px 20px 4px 0; font: inherit; font-size: 13px; font-weight: 300; color: var(--ink);
+    background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23141414'/%3E%3C/svg%3E") no-repeat right center;
+    border: 0; border-bottom: 1px solid var(--line); border-radius: 0;
+  }
+  .filters__sort select:focus-visible { outline: none; border-color: var(--ink); }
+
+  .filters__active { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 20px; }
+  .filters__chip, .filters__clear {
+    font-size: 11px; font-weight: 300; letter-spacing: 0.08em; color: var(--ink); text-decoration: none;
+  }
+  .filters__chip { padding: 5px 10px; border: 1px solid var(--line); }
+  .filters__chip:hover { border-color: var(--ink); }
+  .filters__clear { color: var(--mid); border-bottom: 1px solid var(--line); text-transform: uppercase; letter-spacing: 0.14em; font-size: 10px; }
+  .filters__clear:hover { color: var(--ink); border-color: var(--ink); }
+
+  [data-collection] .product-grid { transition: opacity 0.25s; }
+  [data-collection][aria-busy='true'] .product-grid { opacity: 0.35; }
+  .shop-page__empty .cart-summary__link { margin-top: 20px; }
+
+  @media (max-width: 600px) {
+    .filters { margin-top: -16px; }
+    .filters__tools { width: 100%; justify-content: space-between; margin-left: 0; }
+    .filters__more { position: static; }
+    .filters__panel { left: 0; right: 0; width: auto; }
+    .filters__bar { position: relative; }
+  }
 {% endstylesheet %}
 
 {% schema %}
@@ -52,6 +303,11 @@
     },
     { "type": "checkbox", "id": "show_count", "label": "t:sections.collection.settings.show_count.label", "default": false },
     { "type": "checkbox", "id": "show_description", "label": "t:sections.collection.settings.show_description.label", "default": true },
+    {
+      "type": "checkbox", "id": "show_filters", "label": "t:sections.collection.settings.show_filters.label",
+      "info": "t:sections.collection.settings.show_filters.info", "default": true
+    },
+    { "type": "checkbox", "id": "show_sort", "label": "t:sections.collection.settings.show_sort.label", "default": true },
     {
       "type": "range", "id": "per_page", "label": "t:sections.collection.settings.per_page.label",
       "min": 8, "max": 48, "step": 4, "default": 24

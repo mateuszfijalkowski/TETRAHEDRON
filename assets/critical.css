@@ -147,6 +147,17 @@ p:empty { display: none; }
 .body-text strong { color: var(--ink); font-weight: 400; }
 .editor-hint { padding: 24px var(--page-margin); font-size: 13px; color: var(--mid); background: #fff; border: 1px dashed var(--dim); }
 
+/* ── Przełączniki (portfolio, kolekcje) ── */
+.pill {
+  display: inline-block; font-size: 10px; font-weight: 300; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--mid); background: none; border: 1px solid var(--line); text-decoration: none;
+  padding: 7px 16px; cursor: pointer; transition: all 0.2s;
+}
+.pill:hover { color: var(--ink); border-color: var(--ink); }
+.pill.is-on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.pill.is-off { opacity: 0.35; pointer-events: none; }
+.pill:has(input:focus-visible) { outline: 1px solid var(--ink); outline-offset: 3px; }
+
 /* ── SKLEP: nagłówek strony, siatka produktów, stronicowanie ── */
 .shop-page { padding: 64px 0 120px; }
 .shop-page__header {

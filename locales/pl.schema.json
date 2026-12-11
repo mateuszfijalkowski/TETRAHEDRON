@@ -276,6 +276,13 @@
         "show_description": {
           "label": "Pokaż opis kolekcji"
         },
+        "show_filters": {
+          "label": "Pokaż filtry",
+          "info": "Typ produktu jako zakładki, dostępność i cena w panelu „Filtry”. Które filtry są dostępne, ustawiasz w aplikacji Shopify Search & Discovery."
+        },
+        "show_sort": {
+          "label": "Pokaż sortowanie"
+        },
         "per_page": {
           "label": "Produktów na stronę"
         }

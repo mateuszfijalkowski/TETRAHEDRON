@@ -61,6 +61,17 @@
       "many": "{{ count }} obiektów",
       "other": "{{ count }} obiektu"
     },
+    "sort": "Sortuj",
+    "filters": {
+      "all": "Wszystko",
+      "title": "Filtry",
+      "from": "od",
+      "to": "do",
+      "apply": "Zastosuj",
+      "remove": "Usuń filtr",
+      "clear": "Wyczyść filtry",
+      "empty": "Brak produktów dla wybranych filtrów."
+    },
     "pagination": "Strony",
     "empty": "Kolekcja w przygotowaniu."
   },

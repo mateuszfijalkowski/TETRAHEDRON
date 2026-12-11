@@ -548,6 +548,78 @@
     if (e.target.id === 'shopify-section-cart-drawer') document.body.classList.remove('drawer-open');
   });
 
+  // ── Kolekcja: filtry i sortowanie bez przeładowania strony (Section Rendering API).
+  // Bez JS formularz działa zwykłym wysłaniem (przycisk w <noscript>).
+  let filtersAbort = null;
+  const renderCollection = async (href, push = true) => {
+    const root = document.querySelector('[data-collection]');
+    if (!root) return;
+    const url = new URL(href, window.location.origin);
+    const fetchUrl = new URL(url);
+    fetchUrl.searchParams.set('section_id', root.dataset.sectionId);
+    filtersAbort?.abort();
+    filtersAbort = new AbortController();
+    root.setAttribute('aria-busy', 'true');
+    try {
+      const res = await fetch(fetchUrl, { signal: filtersAbort.signal });
+      if (!res.ok) throw new Error(String(res.status));
+      const fresh = new DOMParser().parseFromString(await res.text(), 'text/html').querySelector('[data-collection]');
+      if (!fresh) throw new Error('no section');
+      // zachowaj otwarty panel i fokus na tym samym polu
+      const panelOpen = root.querySelector('[data-filters-more]')?.open;
+      const active = document.activeElement;
+      let focusSel = null;
+      if (active && root.contains(active) && active.name) {
+        focusSel = `[name="${CSS.escape(active.name)}"]`;
+        if (active.type === 'checkbox') focusSel += `[value="${CSS.escape(active.value)}"]`;
+      }
+      root.replaceChildren(...fresh.childNodes);
+      if (panelOpen) root.querySelector('[data-filters-more]')?.setAttribute('open', '');
+      if (focusSel) root.querySelector(focusSel)?.focus({ preventScroll: true });
+      initReveal(root);
+      if (push) window.history.pushState({ collection: true }, '', url.pathname + url.search);
+    } catch (err) {
+      if (err.name !== 'AbortError') window.location.assign(url);
+    } finally {
+      root.removeAttribute('aria-busy');
+    }
+  };
+  const filtersHref = (form) => {
+    const params = new URLSearchParams();
+    new FormData(form).forEach((value, key) => { if (String(value).trim() !== '') params.append(key, value); });
+    const qs = params.toString();
+    return form.getAttribute('action') + (qs ? `?${qs}` : '');
+  };
+  document.addEventListener('change', (e) => {
+    const form = e.target.closest('[data-filters]');
+    if (form) renderCollection(filtersHref(form));
+  });
+  document.addEventListener('submit', (e) => {
+    const form = e.target.closest('[data-filters]');
+    if (!form) return;
+    e.preventDefault();
+    renderCollection(filtersHref(form));
+  });
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('[data-filter-link]');
+    if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    renderCollection(link.href);
+  });
+  document.addEventListener('click', (e) => {
+    const panel = document.querySelector('[data-filters-more][open]');
+    if (panel && !panel.contains(e.target)) panel.removeAttribute('open');
+  });
+  document.addEventListener('keydown', (e) => {
+    const panel = document.querySelector('[data-filters-more][open]');
+    if (e.key !== 'Escape' || !panel) return;
+    panel.removeAttribute('open');
+    panel.querySelector('summary')?.focus();
+  });
+  window.addEventListener('popstate', () => {
+    if (document.querySelector('[data-collection]')) renderCollection(window.location.href, false);
+  });
+
   // W edytorze motywu sekcje są przeładowywane osobno — trzeba je ponownie zainicjować.
   document.addEventListener('shopify:section:load', (e) => initReveal(e.target));
 })();
