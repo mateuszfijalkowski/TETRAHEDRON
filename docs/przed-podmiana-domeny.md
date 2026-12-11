@@ -17,6 +17,12 @@ Stan na 2026-12-11: [x] = zrobione w sklepie docelowym.
 - [x] Przekierowania starych adresów: `node scripts/redirects.mjs --store <sklep>`
       (portfolio, studio, kontakt, publikacje → strona główna; publikacji nie przenosimy — decyzja klienta).
 - [x] Język domyślny: polski; angielski opublikowany.
+- [x] Treści po angielsku: `node scripts/translations.mjs --store <sklep> [--dry-run]` — zapisuje
+      tłumaczenia ze słownika `scripts/content/translations-en.json` (produkty, portfolio, strona główna,
+      strony, dostawy). Na końcu wypisuje polskie teksty bez tłumaczenia — dopisać je do słownika
+      i uruchomić ponownie. Klient może też tłumaczyć sam: aplikacja Shopify Translate & Adapt.
+      Napisy motywu (przyciski, etykiety) są w `locales/`. Nazwy dostaw w kasie EN: „InPost parcel locker”,
+      „Courier”, „Courier — European Union” — przepływ „SPRAWDŹ DOSTAWĘ” zamienia je na polskie.
 - [x] Wygląd kasy wg `docs/kasa-wyglad.md`. *(Akcje zamówienia „Zwróć” i „Anuluj” wyłączone —
       do decyzji razem z regulaminem zwrotów.)*
 - [ ] Regulamin, zwroty (14 dni), prywatność, dostawa, kontakt — szkice w `docs/prawne/`, uzupełnione
@@ -32,8 +38,13 @@ Stan na 2026-12-11: [x] = zrobione w sklepie docelowym.
       kasa dostępna dopiero po wyborze, a przy paczkomacie — po wskazaniu punktu. Punkt widać w kasie
       pod produktem i w zamówieniu („Dodatkowe szczegóły”). Nazwy stawek w Ustawienia → Wysyłka i dostawa
       muszą zostać: „Paczkomat InPost”, „Kurier”, „Kurier — Unia Europejska”.
-- [ ] Shopify Flow: alarm „SPRAWDŹ DOSTAWĘ”, gdy dostawa z koszyka nie zgadza się z dostawą z kasy
+- [x] Shopify Flow: alarm „SPRAWDŹ DOSTAWĘ”, gdy dostawa z koszyka nie zgadza się z dostawą z kasy
       (np. szybkie płatności Apple Pay / Google Pay, w których klient wybiera dostawę w okienku portfela).
+      *(Przepływ „SPRAWDŹ DOSTAWĘ (koszyk vs kasa)”, włączony 11.12.2026: Utworzono zamówienie → Uruchom kod
+      → jeśli problem: tag „SPRAWDŹ DOSTAWĘ” + e-mail na office@tetrahedron.pl z powodem. Alarm, gdy w kasie
+      jest Paczkomat InPost bez punktu albo atrybut „Dostawa” ≠ nazwa dostawy z kasy. Odbiór osobisty — bez alarmu.
+      Kod czyta atrybuty „Dostawa” i „Paczkomat InPost” — nie zmieniać ich nazw w motywie bez zmiany przepływu.
+      Od 11.12.2026 kod zamienia angielskie nazwy dostaw z kasy EN na polskie przed porównaniem.)*
 - [ ] Targi: aplikacja Shopify POS na telefonie klienta + rodzaj płatności „Terminal Revolut”.
 - [ ] Produkty testowe (tag `test`) usunięte, prawdziwe produkty i zdjęcia od klienta dodane.
 - [ ] Domena tetrahedron.pl podłączona w Shopify (Ustawienia → Domeny) — rekordy DNS przekazane

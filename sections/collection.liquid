@@ -147,16 +147,46 @@
           {%- endif -%}
 
           {%- if section.settings.show_sort -%}
-            {%- assign sort_id = section.id | append: '-sort' -%}
-            <div class="filters__sort">
-              <label for="{{ sort_id }}">{{ 'collections.sort' | t }}</label>
-              <select id="{{ sort_id }}" name="sort_by">
+            {%- comment -%}
+              Własna lista zamiast <select> (wygląd jak panel „Filtry”). Opcje to radio name="sort_by",
+              więc formularz i theme.js działają bez zmian; bez JS — przycisk w <noscript>.
+              Nazwy z locales (collections.sort_options.*), a gdy Shopify doda nową opcję — jej nazwa z Shopify.
+            {%- endcomment -%}
+            {%- liquid
+              assign sort_current = ''
+              for option in collection.sort_options
+                if option.value == sort_by
+                  assign sort_key = 'collections.sort_options.' | append: option.value | replace: '-', '_'
+                  assign sort_current = sort_key | t
+                  if sort_current contains 'translation missing'
+                    assign sort_current = option.name
+                  endif
+                endif
+              endfor
+            -%}
+            <details class="filters__more filters__sort" data-sort-menu>
+              <summary class="filters__toggle filters__sort-toggle">
+                <span class="filters__sort-label">{{ 'collections.sort' | t }}</span>
+                <span class="filters__sort-current">{{ sort_current | escape }}</span>
+              </summary>
+              <fieldset class="filters__panel filters__sort-panel">
+                <legend class="visually-hidden">{{ 'collections.sort' | t }}</legend>
                 {%- for option in collection.sort_options -%}
                   {%- if option.value == 'most-relevant' or option.value == 'relevance' -%}{%- continue -%}{%- endif -%}
-                  <option value="{{ option.value }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>
+                  {%- liquid
+                    assign sort_key = 'collections.sort_options.' | append: option.value | replace: '-', '_'
+                    assign sort_name = sort_key | t
+                    if sort_name contains 'translation missing'
+                      assign sort_name = option.name
+                    endif
+                  -%}
+                  <label class="filters__sort-option">
+                    <input type="radio" class="visually-hidden" name="sort_by" value="{{ option.value }}"{% if option.value == sort_by %} checked{% endif %}>
+                    <span>{{ sort_name | escape }}</span>
+                  </label>
                 {%- endfor -%}
-              </select>
-            </div>
+              </fieldset>
+            </details>
           {%- else -%}
             <input type="hidden" name="sort_by" value="{{ sort_by }}">
           {%- endif -%}
@@ -260,14 +290,21 @@
   .filters__input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
   .filters__currency { color: var(--dim); }
 
-  .filters__sort { display: flex; align-items: center; gap: 10px; }
-  .filters__sort label { font-size: 11px; font-weight: 300; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim); }
-  .filters__sort select {
-    appearance: none; cursor: pointer; padding: 4px 20px 4px 0; font: inherit; font-size: 13px; font-weight: 300; color: var(--ink);
-    background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23141414'/%3E%3C/svg%3E") no-repeat right center;
-    border: 0; border-bottom: 1px solid var(--line); border-radius: 0;
+  .filters__sort-label { color: var(--dim); }
+  .filters__sort-current { color: var(--ink); font-size: 13px; letter-spacing: 0; text-transform: none; }
+  .filters__sort-panel { gap: 0; padding: 10px 0; margin: 0; width: min(260px, calc(100vw - 2 * var(--page-margin))); }
+  .filters__sort-option { display: block; cursor: pointer; }
+  .filters__sort-option span {
+    display: flex; align-items: center; gap: 12px; padding: 10px 24px;
+    font-size: 13px; font-weight: 300; color: var(--mid); transition: color 0.15s, background-color 0.15s;
   }
-  .filters__sort select:focus-visible { outline: none; border-color: var(--ink); }
+  .filters__sort-option span::before {
+    content: ''; flex: none; width: 5px; height: 5px; border-radius: 50%; background: transparent; transition: background-color 0.15s;
+  }
+  .filters__sort-option:hover span { color: var(--ink); background: rgba(20, 20, 20, 0.04); }
+  .filters__sort-option input:checked + span { color: var(--ink); font-weight: 400; }
+  .filters__sort-option input:checked + span::before { background: var(--ink); }
+  .filters__sort-option input:focus-visible + span { color: var(--ink); outline: 1px solid var(--ink); outline-offset: -1px; }
 
   .filters__active { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 20px; }
   .filters__chip, .filters__clear {

@@ -1,10 +1,21 @@
 {%- comment -%}
   Strona 404 — nieistniejący adres.
+  Puste pola w edytorze = tekst z plików językowych (locales), więc działa w każdym języku sklepu.
 {%- endcomment -%}
+{%- liquid
+  assign heading = '404.heading' | t
+  assign text = '404.text' | t
+  if section.settings.heading != blank
+    assign heading = section.settings.heading
+  endif
+  if section.settings.text != blank
+    assign text = section.settings.text
+  endif
+-%}
 <div class="shop-page notfound">
   <p class="notfound__code" aria-hidden="true">404</p>
-  <h1 class="notfound__title">{{ section.settings.heading }}</h1>
-  <p class="notfound__text">{{ section.settings.text }}</p>
+  <h1 class="notfound__title">{{ heading }}</h1>
+  <p class="notfound__text">{{ text }}</p>
   <div class="notfound__actions">
     <a href="{{ routes.root_url }}" class="button">{{ '404.home' | t }}</a>
     <a href="{{ routes.all_products_collection_url }}" class="button button--ghost">{{ '404.back_to_shopping' | t }}</a>
@@ -26,8 +37,8 @@
 {
   "name": "t:sections.notfound.name",
   "settings": [
-    { "type": "text", "id": "heading", "label": "t:sections.notfound.settings.heading.label", "default": "Tej strony tu nie ma" },
-    { "type": "text", "id": "text", "label": "t:sections.notfound.settings.text.label", "default": "Adres mógł się zmienić albo strona została usunięta. Zajrzyj do kolekcji lub wróć na stronę główną." }
+    { "type": "text", "id": "heading", "label": "t:sections.notfound.settings.heading.label" },
+    { "type": "text", "id": "text", "label": "t:sections.notfound.settings.text.label" }
   ]
 }
 {% endschema %}

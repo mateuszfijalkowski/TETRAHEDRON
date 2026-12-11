@@ -14,7 +14,7 @@ Wykonać w sklepie docelowym, po wybraniu planu. Przed zapisaniem sprawdzić pod
 | Logo | `docs/kasa-logo.png` (logotyp TETRAHEDRON, #141414, przezroczyste tło; źródło `docs/kasa-logo.svg`) — wgrać do Treści → Pliki, potem wybrać w edytorze |
 | Szerokość logo | 220 px |
 | Położenie | Do lewej |
-| Ikona karty przeglądarki | ten sam favicon co w motywie |
+| Ikona karty przeglądarki | na planie Basic kasa nie ma tego ustawienia (edytor go nie pokazuje, API wyglądu kasy tylko na Plus) — kasa jest bez ikony; favicon motywu: `tetrahedron-favicon.png` w Treści → Pliki |
 
 ## Kolory
 | Ustawienie | Wartość | Skąd w motywie |

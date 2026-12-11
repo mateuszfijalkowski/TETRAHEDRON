@@ -3,7 +3,9 @@
     "title": "404",
     "not_found": "Page not found.",
     "back_to_shopping": "View collection",
-    "home": "Home page"
+    "home": "Home page",
+    "heading": "This page isn’t here",
+    "text": "The address may have changed or the page may have been removed. Browse the collection or go back to the home page."
   },
   "blog": {
     "article_comments": "Comments",
@@ -50,7 +52,12 @@
       "courier_eu_desc": "European Union countries",
       "required": "Choose a delivery method to continue to checkout.",
       "locker_required": "Choose a parcel locker to continue to checkout.",
-      "checkout_hint": "At checkout, select the same delivery method: “{{ method }}”."
+      "checkout_hint": "At checkout, select the same delivery method: “{{ method }}”.",
+      "rate": {
+        "locker": "InPost parcel locker",
+        "courier": "Courier",
+        "courier_eu": "Courier — European Union"
+      }
     }
   },
   "customers": {
@@ -68,6 +75,16 @@
       "other": "{{ count }} items"
     },
     "sort": "Sort by",
+    "sort_options": {
+      "manual": "Featured",
+      "best_selling": "Best selling",
+      "title_ascending": "Name A–Z",
+      "title_descending": "Name Z–A",
+      "price_ascending": "Price, low to high",
+      "price_descending": "Price, high to low",
+      "created_descending": "Newest",
+      "created_ascending": "Oldest"
+    },
     "filters": {
       "all": "All",
       "title": "Filters",
@@ -93,7 +110,9 @@
     "password": "Password",
     "enter": "Enter",
     "owner": "Owner access",
-    "error": "Incorrect password."
+    "error": "Incorrect password.",
+    "heading": "Opening soon",
+    "text": "We are preparing a new edition of the TETRAHEDRON studio and shop."
   },
   "search": {
     "title": "Search",
