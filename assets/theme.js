@@ -138,6 +138,7 @@
   };
   const renderSections = (sections) => {
     if (!sections) return;
+    let initExpressButtons = false;
     Object.entries(sections).forEach(([id, html]) => {
       const target = document.getElementById(`shopify-section-${id}`);
       if (!target || !html) return;
@@ -149,8 +150,15 @@
         const open = target.querySelector('[data-cart-drawer]')?.classList.contains('is-open');
         if (panel && open) { panel.classList.add('is-open'); panel.removeAttribute('inert'); panel.setAttribute('aria-hidden', 'false'); }
       }
-      target.innerHTML = fresh.innerHTML;
+      // Szybkie płatności: Shopify uruchamia przyciski raz po wczytaniu strony,
+      // więc działający blok przenosimy do nowej wersji sekcji zamiast go odtwarzać.
+      const liveExpress = target.querySelector('[data-cart-express]');
+      const freshExpress = fresh.querySelector('[data-cart-express]');
+      if (liveExpress && freshExpress) freshExpress.replaceWith(liveExpress);
+      if (freshExpress && !liveExpress) initExpressButtons = true;
+      target.replaceChildren(...fresh.childNodes);
     });
+    if (initExpressButtons) window.Shopify?.StorefrontExpressButtons?.initialize?.();
     const drawer = document.querySelector('[data-cart-drawer]');
     if (drawer) setCartCount(Number(drawer.dataset.cartCount));
   };

@@ -24,6 +24,7 @@
     "subtotal": "Total",
     "discount": "Discount",
     "taxes_shipping": "Taxes included. Shipping calculated at checkout.",
+    "express": "or pay with",
     "view_cart": "View cart",
     "close": "Close cart",
     "quantity_for": "Quantity: {{ title }}",

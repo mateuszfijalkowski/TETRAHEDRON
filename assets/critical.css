@@ -273,6 +273,20 @@ p:empty { display: none; }
 .cart-summary__link:hover { color: var(--ink); border-color: var(--ink); }
 .drawer__footer .cart-summary__link { display: block; width: fit-content; margin-inline: auto; }
 
+/* ── Szybkie płatności (przyciski renderuje Shopify) ── */
+.cart-express {
+  margin-top: 14px;
+  --shopify-accelerated-checkout-button-block-size: 46px;
+  --shopify-accelerated-checkout-button-border-radius: 0px;
+  --shopify-accelerated-checkout-row-gap: 8px;
+}
+.cart-express__label {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 12px;
+  font-size: 10px; font-weight: 300; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim);
+}
+.cart-express__label::before,
+.cart-express__label::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+
 .cart-error { margin: 16px 24px 0; padding: 12px 14px; font-size: 12px; line-height: 1.5; color: var(--error); border: 1px solid currentColor; }
 .cart-page .cart-error { margin: 0 0 24px; }
 
