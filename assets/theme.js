@@ -504,7 +504,8 @@
     m.classList.add('is-open');
     m.removeAttribute('inert');
     m.setAttribute('aria-hidden', 'false');
-    m.querySelector('[data-inpost-error]').hidden = true;
+    const err = m.querySelector('[data-inpost-error]');
+    if (err) err.hidden = true;
     m.querySelector('.inpost-modal__panel').focus();
   };
   const closeInpost = () => {
