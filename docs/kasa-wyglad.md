@@ -44,6 +44,11 @@ Logo `docs/kasa-logo.png` (PNG 1200 px — edytor wybiera obraz z Plików sklepu
 do lewej; paleta: #141414, #F8F7F5, biały; tło części głównej i nagłówka #F8F7F5; akcent
 i przyciski #141414; nagłówki DM Serif Display, tekst DM Sans — obie czcionki są w bibliotece edytora.
 
+## Zastosowane w sklepie docelowym (2026-12-11)
+Te same ustawienia co w sklepie deweloperskim (logo wgrane do Plików jako `kasa-logo`). Różnica:
+w „Akcjach zamówienia” przełączniki „Zwróć” i „Anuluj” są wyłączone — włączyć po ustaleniu
+zasad zwrotów z klientem.
+
 ## Po zmianie języka domyślnego na polski
 Teksty kasy (przyciski, komunikaty) Shopify tłumaczy sam. Sprawdzić: Ustawienia → Języki →
 polski jako domyślny, angielski opublikowany (przełącznik na stronie).

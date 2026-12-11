@@ -3,21 +3,35 @@
 Obecna strona (stary serwer) działa bez zmian do dnia podmiany. Nowa strona i sklep powstają
 równolegle; przełączenie domeny robi obsługa hostingu. Przed tym dniem, w sklepie docelowym:
 
-- [ ] Motyw z gałęzi `shopify-theme` wgrany i opublikowany.
-- [ ] Treści strony głównej: `node scripts/import-content.mjs --store <sklep> --images <katalog>`.
-- [ ] Przekierowania starych adresów: `node scripts/redirects.mjs --store <sklep>`
+**Sklep docelowy:** TETRAHEDRON SHOP — `tetrahedron-shop.myshopify.com`, plan Basic opłacany przez klienta,
+w trybie hasła do dnia podmiany. W poleceniach CLI (`shopify store auth`, `--store` skryptów) podawać
+**stałą domenę `jpdrzs-a0.myshopify.com`** — inaczej logowanie kończy się błędem „OAuth callback store
+does not match”. Sklep `tetrahedron-dev` był darmowym sklepem deweloperskim (nie da się go przekazać
+ani uruchomić publicznie) — cała zawartość została z niego przeniesiona 2026-12-11.
+
+Stan na 2026-12-11: [x] = zrobione w sklepie docelowym.
+
+- [ ] Motyw z gałęzi `shopify-theme` wgrany i opublikowany. *(wgrany jako „TETRAHEDRON”, nieopublikowany;
+      strona hasła już korzysta z niego. Publikacja po akceptacji klienta.)*
+- [x] Treści strony głównej: `node scripts/import-content.mjs --store <sklep> --images <katalog>`.
+- [x] Przekierowania starych adresów: `node scripts/redirects.mjs --store <sklep>`
       (portfolio, studio, kontakt, publikacje → strona główna; publikacji nie przenosimy — decyzja klienta).
-- [ ] Język domyślny: polski; angielski opublikowany.
-- [ ] Wygląd kasy wg `docs/kasa-wyglad.md`.
+- [x] Język domyślny: polski; angielski opublikowany.
+- [x] Wygląd kasy wg `docs/kasa-wyglad.md`. *(Akcje zamówienia „Zwróć” i „Anuluj” wyłączone —
+      do decyzji razem z regulaminem zwrotów.)*
 - [ ] Regulamin, zwroty (14 dni), prywatność, dostawa, kontakt — szkice w `docs/prawne/`, uzupełnione
       danymi firmy i sprawdzone; wklejone w Ustawienia → Zasady.
 - [ ] Płatności: Shopify Payments (karty, BLIK, Przelewy24, Apple/Google Pay) [+ PayPal].
-- [ ] Wysyłka: `node scripts/shipping.mjs --store <sklep>` (podgląd), potem z `--yes`; kwoty z klientem.
+- [x] Wysyłka: `node scripts/shipping.mjs --store <sklep>` (podgląd), potem z `--yes`; kwoty z klientem.
+      *(stawki jak w sklepie testowym; poprzednie strefy klienta zastąpione)*
       Odbiór osobisty włączany tylko na czas targów.
-- [ ] Paczkomaty: token Geowidget z konta InPost klienta (dla domeny tetrahedron.pl) wpisany w
-      ustawieniach motywu → Dostawa — Paczkomaty InPost.
+- [ ] Paczkomaty: token Geowidget z konta InPost klienta wpisany w ustawieniach motywu → Dostawa —
+      Paczkomaty InPost. *(Token przeniesiony; jest wydany dla tetrahedron.pl i www, więc po podmianie
+      domeny mapa zadziała. Do testów przed podmianą dopisać w panelu InPost domenę
+      `tetrahedron-shop.myshopify.com`.)*
 - [ ] Targi: aplikacja Shopify POS na telefonie klienta + rodzaj płatności „Terminal Revolut”.
 - [ ] Produkty testowe (tag `test`) usunięte, prawdziwe produkty i zdjęcia od klienta dodane.
 - [ ] Domena tetrahedron.pl podłączona w Shopify (Ustawienia → Domeny) — rekordy DNS przekazane
       obsłudze hostingu; skrzynki e-mail domeny bez zmian (MX zostają).
+- [x] Search & Discovery: filtr „Rodzaj” (typ produktu), kolejność Pierścionki → Naszyjniki → Obiekty.
 - [ ] Porządki: Shopify (stary/zbędny sklep), Cloudflare (projekt Astro), GitHub (gałęzie robocze).
