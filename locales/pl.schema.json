@@ -98,6 +98,14 @@
     },
     "social": {
       "name": "Media społecznościowe"
+    },
+    "inpost": {
+      "name": "Dostawa — Paczkomaty InPost",
+      "info": "Klient wybiera paczkomat w koszyku, przed kasą. Wybrany punkt widać w zamówieniu w sekcji „Dodatkowe szczegóły”. W ustawieniach wysyłki stawka musi nazywać się „Paczkomat InPost”.",
+      "enabled": "Pokaż wybór paczkomatu w koszyku",
+      "token": "Token Geowidget InPost",
+      "token_info": "Z konta InPost (Manager Paczek → Moje konto → API → Geowidget), przypisany do domeny sklepu. Bez tokenu klient wpisuje kod paczkomatu ręcznie.",
+      "sandbox": "Token testowy (sandbox)"
     }
   },
   "sections": {

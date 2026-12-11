@@ -98,6 +98,14 @@
     },
     "social": {
       "name": "Social media"
+    },
+    "inpost": {
+      "name": "Delivery — InPost lockers",
+      "info": "Customers choose a parcel locker in the cart, before checkout. The chosen point appears on the order under “Additional details”. The shipping rate must be named “Paczkomat InPost”.",
+      "enabled": "Show parcel locker picker in cart",
+      "token": "InPost Geowidget token",
+      "token_info": "From the InPost account (Manager Paczek → My account → API → Geowidget), bound to the store domain. Without a token, customers type the locker code.",
+      "sandbox": "Sandbox token"
     }
   },
   "sections": {

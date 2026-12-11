@@ -1,0 +1,22 @@
+{%- comment -%}
+  Wybór Paczkomatu InPost w koszyku (przed kasą). Wybrany punkt zapisuje się
+  jako atrybut koszyka „Paczkomat InPost” i trafia do zamówienia.
+  Okno wyboru: snippet inpost-modal (w layoucie). Logika: assets/theme.js.
+{%- endcomment -%}
+{%- if settings.inpost_enabled and cart.requires_shipping -%}
+  {%- assign point = cart.attributes['Paczkomat InPost'] -%}
+  <div class="inpost" data-inpost>
+    <p class="inpost__label">{{ 'cart.inpost.label' | t }}</p>
+    {%- if point != blank -%}
+      <p class="inpost__point">{{ point | escape }}</p>
+      <p class="inpost__hint">{{ 'cart.inpost.hint' | t }}</p>
+      <div class="inpost__actions">
+        <button type="button" class="inpost__link" data-inpost-open>{{ 'cart.inpost.change' | t }}</button>
+        <button type="button" class="inpost__link" data-inpost-clear>{{ 'cart.inpost.clear' | t }}</button>
+      </div>
+    {%- else -%}
+      <p class="inpost__hint">{{ 'cart.inpost.intro' | t }}</p>
+      <button type="button" class="button button--ghost inpost__choose" data-inpost-open>{{ 'cart.inpost.choose' | t }}</button>
+    {%- endif -%}
+  </div>
+{%- endif -%}

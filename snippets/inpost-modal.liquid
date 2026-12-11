@@ -1,0 +1,37 @@
+{%- comment -%}
+  Okno wyboru Paczkomatu InPost. Z tokenem Geowidget (ustawienia motywu → Dostawa)
+  pokazuje mapę InPost; bez tokenu — pole na kod paczkomatu i link do wyszukiwarki InPost.
+{%- endcomment -%}
+{%- if settings.inpost_enabled -%}
+  {%- assign token = settings.inpost_token | strip -%}
+  <div
+    class="inpost-modal"
+    data-inpost-modal
+    data-token="{{ token | escape }}"
+    data-sandbox="{{ settings.inpost_sandbox }}"
+    data-lang="{% if request.locale.iso_code == 'pl' %}pl{% else %}en{% endif %}"
+    aria-hidden="true"
+    inert
+  >
+    <div class="inpost-modal__backdrop" data-inpost-close></div>
+    <div class="inpost-modal__panel" role="dialog" aria-modal="true" aria-labelledby="InpostTitle" tabindex="-1">
+      <div class="inpost-modal__head">
+        <h2 id="InpostTitle" class="inpost-modal__title">{{ 'cart.inpost.title' | t }}</h2>
+        <button type="button" class="inpost-modal__close" data-inpost-close aria-label="{{ 'cart.inpost.close' | t }}">×</button>
+      </div>
+      {%- if token != blank -%}
+        <div class="inpost-modal__map" data-inpost-map></div>
+      {%- endif -%}
+      <form class="inpost-modal__manual{% if token != blank %} inpost-modal__manual--secondary{% endif %}" data-inpost-manual novalidate>
+        <label for="InpostCode" class="inpost-modal__field-label">{{ 'cart.inpost.code_label' | t }}</label>
+        <div class="inpost-modal__row">
+          <input id="InpostCode" name="code" class="inpost-modal__input" type="text" inputmode="text" autocomplete="off"
+            placeholder="{{ 'cart.inpost.code_placeholder' | t }}" maxlength="12" required>
+          <button type="submit" class="button">{{ 'cart.inpost.save' | t }}</button>
+        </div>
+        <p class="inpost-modal__error" data-inpost-error hidden>{{ 'cart.inpost.code_error' | t }}</p>
+        <a href="https://inpost.pl/znajdz-paczkomat" target="_blank" rel="noopener" class="inpost__link">{{ 'cart.inpost.find' | t }} ↗</a>
+      </form>
+    </div>
+  </div>
+{%- endif -%}

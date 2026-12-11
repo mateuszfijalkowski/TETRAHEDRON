@@ -184,7 +184,9 @@
     const icon = e.target.closest('[data-cart-icon]');
     if (icon && !(window.theme && window.theme.isCartPage) && openDrawer()) e.preventDefault();
   });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrawer(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !document.querySelector('[data-inpost-modal].is-open')) closeDrawer();
+  });
 
   // ── Zmiana ilości / usunięcie pozycji koszyka
   const showCartError = (message) => {
@@ -324,6 +326,98 @@
       button.disabled = false;
       button.textContent = texts.add;
     }
+  });
+
+  // ── Paczkomat InPost w koszyku (zapis jako atrybut koszyka → widoczny w zamówieniu)
+  const INPOST_ATTR = 'Paczkomat InPost';
+  const inpostModal = () => document.querySelector('[data-inpost-modal]');
+  const saveInpost = async (value) => {
+    const res = await fetch(`${routes.cart}/update.js`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ attributes: { [INPOST_ATTR]: value }, sections: cartSectionIds() }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.description || data.message);
+    renderSections(data.sections);
+  };
+  let geowidgetLoaded = false;
+  const loadGeowidget = (modal) => {
+    const holder = modal.querySelector('[data-inpost-map]');
+    if (!holder || geowidgetLoaded) return;
+    geowidgetLoaded = true;
+    const base = modal.dataset.sandbox === 'true'
+      ? 'https://sandbox-easy-geowidget-sdk.easypack24.net'
+      : 'https://geowidget.inpost.pl';
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = `${base}/inpost-geowidget.css`;
+    document.head.appendChild(css);
+    const script = document.createElement('script');
+    script.src = `${base}/inpost-geowidget.js`;
+    script.defer = true;
+    document.head.appendChild(script);
+    const widget = document.createElement('inpost-geowidget');
+    widget.setAttribute('token', modal.dataset.token);
+    widget.setAttribute('language', modal.dataset.lang);
+    widget.setAttribute('config', 'parcelcollect');
+    widget.setAttribute('onpoint', 'tetraInpostPoint');
+    holder.appendChild(widget);
+  };
+  const pointLabel = (p) => {
+    const a = p.address || {};
+    const d = p.address_details || {};
+    const line1 = a.line1 || [d.street, d.building_number].filter(Boolean).join(' ');
+    const line2 = a.line2 || [d.post_code, d.city].filter(Boolean).join(' ');
+    return [p.name, [line1, line2].filter(Boolean).join(', ')].filter(Boolean).join(' — ');
+  };
+  let inpostLastFocus = null;
+  const openInpost = () => {
+    const m = inpostModal();
+    if (!m) return;
+    inpostLastFocus = document.activeElement;
+    loadGeowidget(m);
+    m.classList.add('is-open');
+    m.removeAttribute('inert');
+    m.setAttribute('aria-hidden', 'false');
+    m.querySelector('[data-inpost-error]').hidden = true;
+    m.querySelector('.inpost-modal__panel').focus();
+  };
+  const closeInpost = () => {
+    const m = inpostModal();
+    if (!m || !m.classList.contains('is-open')) return;
+    m.classList.remove('is-open');
+    m.setAttribute('inert', '');
+    m.setAttribute('aria-hidden', 'true');
+    (document.querySelector('[data-inpost-open]') || inpostLastFocus)?.focus?.();
+  };
+  const choosePoint = async (label) => {
+    if (!label) return;
+    try { await saveInpost(label); closeInpost(); } catch (err) { showCartError(err.message); closeInpost(); }
+  };
+  let lastPoint = '';
+  window.tetraInpostPoint = (point) => {
+    const label = pointLabel(point || {});
+    if (label === lastPoint) return; // zdarzenie i funkcja mogą przyjść razem
+    lastPoint = label;
+    setTimeout(() => { lastPoint = ''; }, 1000);
+    choosePoint(label);
+  };
+  document.addEventListener('tetraInpostPoint', (e) => window.tetraInpostPoint(e.detail || e.details));
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-inpost-open]')) { openInpost(); return; }
+    if (e.target.closest('[data-inpost-close]')) { closeInpost(); return; }
+    if (e.target.closest('[data-inpost-clear]')) saveInpost('').catch((err) => showCartError(err.message));
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeInpost(); });
+  document.addEventListener('submit', (e) => {
+    const form = e.target.closest('[data-inpost-manual]');
+    if (!form) return;
+    e.preventDefault();
+    const code = form.code.value.toUpperCase().replace(/\s+/g, '');
+    const valid = /^[A-Z0-9-]{4,12}$/.test(code) && /[A-Z]/.test(code) && /\d/.test(code);
+    form.querySelector('[data-inpost-error]').hidden = valid;
+    if (valid) choosePoint(code);
   });
 
   document.addEventListener('shopify:section:load', (e) => {
