@@ -276,6 +276,13 @@
         "show_description": {
           "label": "Show collection description"
         },
+        "show_filters": {
+          "label": "Show filters",
+          "info": "Product type as tabs, availability and price in the “Filters” panel. Choose available filters in the Shopify Search & Discovery app."
+        },
+        "show_sort": {
+          "label": "Show sorting"
+        },
         "per_page": {
           "label": "Products per page"
         }

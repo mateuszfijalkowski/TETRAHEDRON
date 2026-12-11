@@ -59,6 +59,17 @@
       "one": "{{ count }} item",
       "other": "{{ count }} items"
     },
+    "sort": "Sort by",
+    "filters": {
+      "all": "All",
+      "title": "Filters",
+      "from": "from",
+      "to": "to",
+      "apply": "Apply",
+      "remove": "Remove filter",
+      "clear": "Clear filters",
+      "empty": "No products match these filters."
+    },
     "pagination": "Pages",
     "empty": "Collection coming soon."
   },

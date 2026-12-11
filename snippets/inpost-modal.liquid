@@ -1,6 +1,6 @@
 {%- comment -%}
   Okno wyboru Paczkomatu InPost. Z tokenem Geowidget (ustawienia motywu → Dostawa)
-  pokazuje mapę InPost; bez tokenu — pole na kod paczkomatu i link do wyszukiwarki InPost.
+  pokazuje tylko mapę InPost; pole na kod paczkomatu jest wyłącznie awaryjne, gdy tokenu brak.
 {%- endcomment -%}
 {%- if settings.inpost_enabled -%}
   {%- assign token = settings.inpost_token | strip -%}
@@ -21,8 +21,8 @@
       </div>
       {%- if token != blank -%}
         <div class="inpost-modal__map" data-inpost-map></div>
-      {%- endif -%}
-      <form class="inpost-modal__manual{% if token != blank %} inpost-modal__manual--secondary{% endif %}" data-inpost-manual novalidate>
+      {%- else -%}
+      <form class="inpost-modal__manual" data-inpost-manual novalidate>
         <label for="InpostCode" class="inpost-modal__field-label">{{ 'cart.inpost.code_label' | t }}</label>
         <div class="inpost-modal__row">
           <input id="InpostCode" name="code" class="inpost-modal__input" type="text" inputmode="text" autocomplete="off"
@@ -32,6 +32,7 @@
         <p class="inpost-modal__error" data-inpost-error hidden>{{ 'cart.inpost.code_error' | t }}</p>
         <a href="https://inpost.pl/znajdz-paczkomat" target="_blank" rel="noopener" class="inpost__link">{{ 'cart.inpost.find' | t }} ↗</a>
       </form>
+      {%- endif -%}
     </div>
   </div>
 {%- endif -%}
