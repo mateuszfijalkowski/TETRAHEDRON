@@ -166,6 +166,9 @@
       "anchor": {
         "label": "Kotwica (adres #)",
         "info": "Linki w menu typu „/#about” przewijają do tej sekcji."
+      },
+      "accent_em": {
+        "info": "Zaznacz słowo i użyj kursywy — wyświetli się w kolorze bursztynu."
       }
     },
     "hero": {
@@ -311,7 +314,7 @@
       "settings": {
         "all_heading": {
           "label": "Nagłówek listy wszystkich produktów",
-          "info": "Dla adresu /collections/all. Inne kolekcje pokazują swoją nazwę."
+          "info": "Dla adresu /collections/all. Inne kolekcje pokazują swoją nazwę. Kursywa = kolor bursztynu."
         },
         "show_count": {
           "label": "Pokaż liczbę produktów"
@@ -328,6 +331,31 @@
         },
         "per_page": {
           "label": "Produktów na stronę"
+        },
+        "eyebrow": {
+          "label": "Nadtytuł"
+        },
+        "all_intro": {
+          "label": "Wstęp listy wszystkich produktów",
+          "info": "Inne kolekcje pokazują swój opis z panelu Shopify."
+        },
+        "show_numbers": {
+          "label": "Numeruj obiekty (01, 02…)"
+        },
+        "band_header": "Pas pod listą produktów",
+        "band_heading": {
+          "label": "Nagłówek pasa",
+          "info": "Puste = pas ukryty. Kursywa = kolor bursztynu."
+        },
+        "band_text": {
+          "label": "Tekst pasa"
+        },
+        "band_label": {
+          "label": "Napis na przycisku"
+        },
+        "band_link": {
+          "label": "Link przycisku",
+          "info": "Puste = sekcja Kontakt na stronie głównej."
         }
       }
     },
@@ -342,7 +370,15 @@
           "label": "Pokaż „Zapytaj o ten produkt”"
         },
         "eyebrow": {
-          "label": "Napis nad nazwą produktu"
+          "label": "Napis nad nazwą produktu",
+          "info": "Pokazywany, gdy produkt nie ma ustawionego typu (typ produktu ma pierwszeństwo)."
+        },
+        "signature_header": "Podpis projektanta",
+        "signature_name": {
+          "label": "Imię i nazwisko"
+        },
+        "signature_text": {
+          "label": "Opis"
         }
       },
       "blocks": {
@@ -354,6 +390,32 @@
             },
             "value": {
               "label": "Wartość"
+            }
+          }
+        },
+        "note": {
+          "name": "Krótka informacja (✓)",
+          "settings": {
+            "text": {
+              "label": "Tekst"
+            }
+          }
+        },
+        "accordion": {
+          "name": "Rozwijana informacja",
+          "settings": {
+            "title": {
+              "label": "Tytuł"
+            },
+            "content": {
+              "label": "Treść"
+            },
+            "page": {
+              "label": "Albo treść ze strony",
+              "info": "Używana, gdy pole „Treść” jest puste."
+            },
+            "open": {
+              "label": "Otwarta na starcie"
             }
           }
         }

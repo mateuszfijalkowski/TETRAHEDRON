@@ -3,10 +3,18 @@
     "main": {
       "type": "collection",
       "settings": {
-        "all_heading": "Kolekcja",
+        "eyebrow": "Sklep TETRAHEDRON",
+        "all_heading": "Obiekty z <em>pracowni.</em>",
+        "all_intro": "Biżuteria i przedmioty użytkowe projektowane i wykonywane ręcznie w Gdańsku. Każdy obiekt powstaje w krótkiej serii albo jako unikat.",
         "show_count": false,
         "show_description": true,
-        "per_page": 24
+        "show_filters": true,
+        "show_sort": true,
+        "show_numbers": true,
+        "per_page": 24,
+        "band_heading": "Nie ma tu tego, <em>czego szukasz?</em>",
+        "band_text": "Pierścionki, naszyjniki i przedmioty wykonuję także na zamówienie — w Twoim rozmiarze i materiale.",
+        "band_label": "Zapytaj o projekt"
       }
     }
   },

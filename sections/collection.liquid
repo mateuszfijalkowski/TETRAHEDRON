@@ -2,9 +2,18 @@
   Lista produktów kolekcji (także „Wszystkie produkty” = /collections/all).
 {%- endcomment -%}
 {%- liquid
-  assign title = collection.title
-  if collection.handle == 'all' and section.settings.all_heading != blank
-    assign title = section.settings.all_heading
+  assign title = collection.title | escape
+  assign intro = ''
+  if collection.description != blank and section.settings.show_description
+    assign intro = collection.description
+  endif
+  if collection.handle == 'all'
+    if section.settings.all_heading != blank
+      assign title = section.settings.all_heading
+    endif
+    if intro == blank and section.settings.all_intro != blank
+      assign intro = section.settings.all_intro | escape | newline_to_br | prepend: '<p>' | append: '</p>'
+    endif
   endif
   assign sort_by = collection.sort_by | default: collection.default_sort_by
 
@@ -43,16 +52,18 @@
   assign clear_url = collection.url | append: '?sort_by=' | append: sort_by
 -%}
 <div class="shop-page" data-collection data-section-id="{{ section.id }}">
-  <div class="shop-page__header">
-    <h1 class="shop-page__title">{{ title | escape }}</h1>
+  <div class="shop-page__header shop-page__header--intro">
+    {%- if section.settings.eyebrow != blank -%}
+      <span class="shop-page__eyebrow">{{ section.settings.eyebrow | escape }}</span>
+    {%- endif -%}
+    <h1 class="shop-page__title">{{ title }}</h1>
+    {%- if intro != blank -%}
+      <div class="shop-page__intro">{{ intro }}</div>
+    {%- endif -%}
     {%- if section.settings.show_count and collection.products_count > 0 -%}
       <span class="shop-page__count">{{ 'collections.count' | t: count: collection.products_count }}</span>
     {%- endif -%}
   </div>
-
-  {%- if collection.description != blank and section.settings.show_description -%}
-    <div class="shop-page__desc body-text">{{ collection.description }}</div>
-  {%- endif -%}
 
   {%- if show_toolbar -%}
     <form class="filters" action="{{ collection.url }}" method="get" data-filters>
@@ -62,6 +73,7 @@
             <legend class="visually-hidden">{{ type_filter.label | escape }}</legend>
             <a href="{{ type_filter.url_to_remove }}" class="pill{% if type_filter.active_values.size == 0 %} is-on{% endif %}" data-filter-link>
               {{- 'collections.filters.all' | t -}}
+              {%- if type_active == 0 %} <sup>{{ collection.products_count }}</sup>{% endif -%}
             </a>
             {%- for value in type_filter.values -%}
               {%- liquid
@@ -77,7 +89,7 @@
                   {% if value.active %}checked{% endif %}
                   {% if value_off %}disabled{% endif %}
                 >
-                {{- value.label | escape -}}
+                {{- value.label | escape }} <sup>{{ value.count }}</sup>
               </label>
             {%- endfor -%}
           </fieldset>
@@ -227,7 +239,13 @@
     {%- if collection.products.size > 0 -%}
       <div class="product-grid">
         {%- for product in collection.products -%}
-          <div class="up up-d{{ forloop.index0 | modulo: 4 }}">{% render 'product-card', product: product %}</div>
+          {%- liquid
+            assign n = nil
+            if section.settings.show_numbers
+              assign n = paginate.current_offset | plus: forloop.index
+            endif
+          -%}
+          <div class="up up-d{{ forloop.index0 | modulo: 3 }}">{% render 'product-card', product: product, n: n %}</div>
         {%- endfor -%}
       </div>
       {%- if paginate.pages > 1 -%}
@@ -246,10 +264,78 @@
   {%- endpaginate -%}
 </div>
 
+{%- if section.settings.band_heading != blank -%}
+  {%- liquid
+    assign band_link = section.settings.band_link
+    if band_link == blank
+      assign band_link = routes.root_url | append: '#contact'
+    endif
+  -%}
+  <div class="shop-band full-width">
+    <div class="shop-band__inner">
+      <div>
+        <h2 class="shop-band__title">{{ section.settings.band_heading }}</h2>
+        {%- if section.settings.band_text != blank -%}
+          <p class="shop-band__text">{{ section.settings.band_text | escape }}</p>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.band_label != blank -%}
+        <a href="{{ band_link }}" class="btn-amber shop-band__btn">
+          {{- section.settings.band_label | escape }} <span class="btn-amber__arrow" aria-hidden="true">→</span>
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
 {% stylesheet %}
-  .filters { margin: -32px 0 48px; }
-  .filters__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; }
-  .filters__types { display: flex; flex-wrap: wrap; gap: 6px; border: 0; padding: 0; margin: 0; min-width: 0; }
+  /* Nagłówek (G1): nadtytuł, duży tytuł z bursztynowym słowem, krótki wstęp */
+  .section-collection .shop-page { padding-bottom: 96px; }
+  .shop-page__header--intro { display: block; margin-bottom: 40px; padding-bottom: 0; border-bottom: 0; }
+  .shop-page__eyebrow {
+    display: block; margin-bottom: 16px;
+    font-size: 11px; font-weight: 300; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mid);
+  }
+  .shop-page__header--intro .shop-page__title { font-size: clamp(40px, 6vw, 72px); }
+  .shop-page__title em { color: var(--accent); }
+  .shop-page__intro { max-width: 560px; margin-top: 18px; font-size: 16px; font-weight: 300; line-height: 1.7; color: var(--mid); }
+  .shop-page__intro p + p { margin-top: 10px; }
+  .shop-page__header--intro .shop-page__count { display: block; margin-top: 16px; }
+
+  /* Pasek filtrów: zakładki typu z bursztynowym podkreśleniem aktywnej */
+  .filters { margin: 0 0 44px; }
+  .filters__bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px;
+    min-height: 60px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  }
+  .filters__types { display: flex; flex-wrap: wrap; align-self: stretch; gap: 0 34px; border: 0; padding: 0; margin: 0; min-width: 0; }
+  .filters__types .pill {
+    display: flex; align-items: center; gap: 6px; min-height: 60px; padding: 0;
+    font-size: 12px; letter-spacing: 0.14em; color: var(--mid);
+    background: none; border: 0; box-shadow: inset 0 -2px 0 transparent;
+    transition: color 0.3s, box-shadow 0.3s;
+  }
+  .filters__types .pill:hover { color: var(--ink); }
+  .filters__types .pill.is-on { color: var(--ink); background: none; box-shadow: inset 0 -2px 0 var(--accent); }
+  .filters__types sup { font-size: 10px; letter-spacing: 0; }
+  .filters__types .pill.is-on sup { color: var(--accent); }
+  .filters__types .pill.is-off { opacity: 0.35; }
+
+  /* Siatka: 3 kolumny na komputerze */
+  .section-collection .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 1000px) { .section-collection .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  /* Ciemny pas pod siatką */
+  .shop-band { background: var(--ink); color: var(--bg); }
+  .shop-band__inner {
+    display: flex; justify-content: space-between; align-items: center; gap: 40px;
+    max-width: var(--page-width); margin-inline: auto; padding: 52px var(--page-margin);
+  }
+  .shop-band__title { font-family: var(--f-disp); font-size: clamp(28px, 3.4vw, 40px); font-weight: 400; line-height: 1.1; }
+  .shop-band__title em { color: var(--accent-light); }
+  .shop-band__text { max-width: 560px; margin-top: 12px; font-size: 15px; font-weight: 300; line-height: 1.6; color: rgb(248 247 245 / 0.7); }
+  .shop-band__btn { flex: none; }
+
   .filters__tools { display: flex; align-items: center; gap: 24px; margin-left: auto; }
 
   .filters__more { position: relative; }
@@ -263,7 +349,7 @@
   .filters__toggle:hover { color: var(--ink); }
   .filters__badge {
     display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px;
-    font-size: 10px; letter-spacing: 0; background: var(--ink); color: var(--bg); border-radius: 9px;
+    font-size: 10px; letter-spacing: 0; background: var(--accent); color: #fff; border-radius: 9px;
   }
   .filters__panel {
     position: absolute; right: 0; top: calc(100% + 14px); z-index: 20;
@@ -277,7 +363,7 @@
     font-size: 10px; font-weight: 400; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim);
   }
   .filters__option { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 300; cursor: pointer; }
-  .filters__option input { accent-color: var(--ink); width: 15px; height: 15px; margin: 0; }
+  .filters__option input { accent-color: var(--accent); width: 15px; height: 15px; margin: 0; }
   .filters__option.is-off { opacity: 0.4; cursor: default; }
   .filters__n { margin-left: auto; font-size: 11px; color: var(--dim); }
   .filters__price { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 300; }
@@ -303,7 +389,7 @@
   }
   .filters__sort-option:hover span { color: var(--ink); background: rgba(20, 20, 20, 0.04); }
   .filters__sort-option input:checked + span { color: var(--ink); font-weight: 400; }
-  .filters__sort-option input:checked + span::before { background: var(--ink); }
+  .filters__sort-option input:checked + span::before { background: var(--accent); }
   .filters__sort-option input:focus-visible + span { color: var(--ink); outline: 1px solid var(--ink); outline-offset: -1px; }
 
   .filters__active { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 20px; }
@@ -319,8 +405,18 @@
   [data-collection][aria-busy='true'] .product-grid { opacity: 0.35; }
   .shop-page__empty .cart-summary__link { margin-top: 20px; }
 
+  @media (max-width: 768px) {
+    .shop-band__inner { flex-direction: column; align-items: flex-start; padding-block: 44px; }
+    .shop-band__btn { width: 100%; }
+  }
+  @media (max-width: 480px) {
+    .section-collection .product-grid { grid-template-columns: 1fr; }
+  }
   @media (max-width: 600px) {
-    .filters { margin-top: -16px; }
+    .filters__types { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; width: 100%; gap: 0 24px; }
+    .filters__types::-webkit-scrollbar { display: none; }
+    .filters__types .pill { flex: none; min-height: 52px; }
+    .filters__tools { min-height: 48px; }
     .filters__tools { width: 100%; justify-content: space-between; margin-left: 0; }
     .filters__more { position: static; }
     .filters__panel { left: 0; right: 0; width: auto; }
@@ -334,9 +430,14 @@
   "tag": "section",
   "class": "section-collection",
   "settings": [
+    { "type": "text", "id": "eyebrow", "label": "t:sections.collection.settings.eyebrow.label", "default": "Sklep TETRAHEDRON" },
     {
-      "type": "text", "id": "all_heading", "label": "t:sections.collection.settings.all_heading.label",
-      "info": "t:sections.collection.settings.all_heading.info", "default": "Kolekcja"
+      "type": "inline_richtext", "id": "all_heading", "label": "t:sections.collection.settings.all_heading.label",
+      "info": "t:sections.collection.settings.all_heading.info", "default": "Obiekty z <em>pracowni.</em>"
+    },
+    {
+      "type": "textarea", "id": "all_intro", "label": "t:sections.collection.settings.all_intro.label",
+      "info": "t:sections.collection.settings.all_intro.info"
     },
     { "type": "checkbox", "id": "show_count", "label": "t:sections.collection.settings.show_count.label", "default": false },
     { "type": "checkbox", "id": "show_description", "label": "t:sections.collection.settings.show_description.label", "default": true },
@@ -345,10 +446,19 @@
       "info": "t:sections.collection.settings.show_filters.info", "default": true
     },
     { "type": "checkbox", "id": "show_sort", "label": "t:sections.collection.settings.show_sort.label", "default": true },
+    { "type": "checkbox", "id": "show_numbers", "label": "t:sections.collection.settings.show_numbers.label", "default": true },
     {
       "type": "range", "id": "per_page", "label": "t:sections.collection.settings.per_page.label",
       "min": 8, "max": 48, "step": 4, "default": 24
-    }
+    },
+    { "type": "header", "content": "t:sections.collection.settings.band_header" },
+    {
+      "type": "inline_richtext", "id": "band_heading", "label": "t:sections.collection.settings.band_heading.label",
+      "info": "t:sections.collection.settings.band_heading.info", "default": "Nie ma tu tego, <em>czego szukasz?</em>"
+    },
+    { "type": "textarea", "id": "band_text", "label": "t:sections.collection.settings.band_text.label" },
+    { "type": "text", "id": "band_label", "label": "t:sections.collection.settings.band_label.label", "default": "Zapytaj o projekt" },
+    { "type": "url", "id": "band_link", "label": "t:sections.collection.settings.band_link.label", "info": "t:sections.collection.settings.band_link.info" }
   ]
 }
 {% endschema %}

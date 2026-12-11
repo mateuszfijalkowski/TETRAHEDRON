@@ -1,13 +1,15 @@
 {%- comment -%}
-  Karta produktu na liście (kolekcja, wyszukiwanie).
-  Parametry: product (wymagany), sizes (opcjonalnie, atrybut sizes obrazka).
+  Karta produktu na liście (kolekcja, wyszukiwanie, „Zobacz także”).
+  Parametry: product (wymagany), sizes (opcjonalnie, atrybut sizes obrazka),
+  n (opcjonalnie, numer obiektu na liście — pokazywany jako 01, 02…).
+  Pod kursorem: lekkie powiększenie zdjęcia i wysuwany pasek „Zobacz obiekt →”.
 {%- endcomment -%}
 {%- liquid
   assign image = product.featured_media.preview_image
-  assign sizes = sizes | default: '(min-width: 1100px) 25vw, (min-width: 769px) 33vw, (min-width: 481px) 50vw, 100vw'
+  assign sizes = sizes | default: '(min-width: 1100px) 33vw, (min-width: 481px) 50vw, 100vw'
 -%}
 <a href="{{ product.url }}" class="product-card">
-  <div class="product-card__thumb" data-label="{{ 'products.view' | t }}">
+  <div class="product-card__thumb">
     {%- if image -%}
       {{
         image
@@ -24,17 +26,26 @@
     {%- unless product.available -%}
       <span class="product-card__badge">{{ 'products.sold_out' | t }}</span>
     {%- endunless -%}
+    <span class="product-card__go" aria-hidden="true">{{ 'products.view_object' | t }} <b>→</b></span>
   </div>
-  <p class="product-card__name">{{ product.title | escape }}</p>
-  <p class="product-card__price">
-    {%- if product.price_varies -%}
-      {%- assign price_min = product.price_min | money -%}
-      {{ 'products.price_from' | t: price: price_min }}
-    {%- else -%}
-      {{ product.price | money }}
+  <div class="product-card__meta{% if n %} product-card__meta--n{% endif %}">
+    {%- if n -%}
+      <span class="product-card__n">{% if n < 10 %}0{% endif %}{{ n }}</span>
     {%- endif -%}
-    {%- if product.compare_at_price > product.price -%}
-      <s class="product-card__compare">{{ product.compare_at_price | money }}</s>
+    <p class="product-card__name">{{ product.title | escape }}</p>
+    <p class="product-card__price">
+      {%- if product.price_varies -%}
+        {%- assign price_min = product.price_min | money -%}
+        {{ 'products.price_from' | t: price: price_min }}
+      {%- else -%}
+        {{ product.price | money }}
+      {%- endif -%}
+      {%- if product.compare_at_price > product.price -%}
+        <s class="product-card__compare">{{ product.compare_at_price | money }}</s>
+      {%- endif -%}
+    </p>
+    {%- if product.type != blank -%}
+      <p class="product-card__type">{{ product.type | escape }}</p>
     {%- endif -%}
-  </p>
+  </div>
 </a>

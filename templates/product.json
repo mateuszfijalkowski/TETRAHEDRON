@@ -3,35 +3,44 @@
     "main": {
       "type": "product",
       "blocks": {
-        "meta_1": {
-          "type": "meta",
+        "note_1": {
+          "type": "note",
           "settings": {
-            "label": "Dostawa",
-            "value": "Polska i Europa"
+            "text": "Darmowa dostawa w Polsce od 500 zł"
           }
         },
-        "meta_2": {
-          "type": "meta",
+        "note_2": {
+          "type": "note",
           "settings": {
-            "label": "Studio",
-            "value": "TETRAHEDRON, Gdańsk"
+            "text": "Wysyłka do krajów Unii Europejskiej"
+          }
+        },
+        "accordion_1": {
+          "type": "accordion",
+          "settings": {
+            "title": "Dostawa i zwrot",
+            "content": "<p>W Polsce: Paczkomat InPost lub kurier — dostawa darmowa od 500 zł. Do krajów Unii Europejskiej: kurier — dostawa darmowa od 1500 zł.</p><p>Zakup możesz zwrócić w ciągu 14 dni, z wyjątkiem rzeczy wykonanych na indywidualne zamówienie.</p>",
+            "open": false
           }
         }
       },
       "block_order": [
-        "meta_1",
-        "meta_2"
+        "note_1",
+        "note_2",
+        "accordion_1"
       ],
       "settings": {
         "eyebrow": "TETRAHEDRON · Kolekcja",
         "size_guide_page": "tabela-rozmiarow",
-        "show_ask": true
+        "show_ask": true,
+        "signature_name": "Sławomir Fijałkowski",
+        "signature_text": "projekt i wykonanie · pracownia TETRAHEDRON, Gdańsk"
       }
     },
     "related": {
       "type": "related-products",
       "settings": {
-        "heading": "Zobacz także",
+        "heading": "Zobacz <em>także</em>",
         "limit": 4,
         "fallback_collection": ""
       }

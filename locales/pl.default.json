@@ -187,7 +187,8 @@
     "size_guide": "Tabela rozmiarów",
     "made_to_order": {
       "title": "Wykonywany na indywidualne zamówienie",
-      "text": "Ten przedmiot powstaje według Twoich wskazań, dlatego nie przysługuje prawo odstąpienia od umowy (art. 38 ust. 1 pkt 3 ustawy o prawach konsumenta). Prawo do reklamacji pozostaje bez zmian."
+      "text": "Ten przedmiot powstaje według Twoich wskazań, dlatego nie przysługuje prawo odstąpienia od umowy (art. 38 ust. 1 pkt 3 ustawy o prawach konsumenta). Prawo do reklamacji pozostaje bez zmian.",
+      "badge": "Na zamówienie"
     },
     "dialog_close": "Zamknij",
     "ask": {
@@ -216,6 +217,8 @@
     "close_gallery": "Zamknij galerię",
     "previous_image": "Poprzednie zdjęcie",
     "next_image": "Następne zdjęcie",
-    "zoom_hint": "Kliknij zdjęcie, aby powiększyć"
+    "zoom_hint": "Kliknij zdjęcie, aby powiększyć",
+    "view_object": "Zobacz obiekt",
+    "related_all": "Cały sklep"
   }
 }

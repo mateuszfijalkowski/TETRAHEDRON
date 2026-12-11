@@ -343,6 +343,12 @@
   };
   initGalleries();
   document.addEventListener('shopify:section:load', (e) => initGalleries(e.target));
+  // Miniatury na komputerze: zdjęcie zmienia się już po najechaniu myszą (kliknięcie działa jak dotąd).
+  document.addEventListener('pointerover', (e) => {
+    if (e.pointerType !== 'mouse' || !(e.target instanceof Element)) return;
+    const thumb = e.target.closest('[data-gallery-thumb]');
+    if (thumb && !thumb.classList.contains('is-active')) goToSlide(thumb.closest('[data-gallery]'), Number(thumb.dataset.galleryThumb));
+  });
 
   // Pełny ekran
   let lightboxReturn = null;
@@ -442,10 +448,12 @@
     if (!root._data) root._data = JSON.parse(root.querySelector('[data-product-json]').textContent);
     return root._data;
   };
+  // Napis przycisku siedzi w [data-add-label] (bursztynowy przycisk ma warstwę tła) — gdy go brak, cały przycisk.
+  const setLabel = (button, text) => { (button.querySelector('[data-add-label]') || button).textContent = text; };
   const setButton = (button, variant, texts) => {
     const ok = variant && variant.available;
     button.disabled = !ok;
-    button.textContent = !variant ? texts.unavailable : ok ? texts.add : texts.soldOut;
+    setLabel(button, !variant ? texts.unavailable : ok ? texts.add : texts.soldOut);
   };
 
   document.addEventListener('change', (e) => {
@@ -480,7 +488,7 @@
     const error = form.querySelector('[data-add-error]');
     error.hidden = true;
     button.disabled = true;
-    button.textContent = texts.adding;
+    setLabel(button, texts.adding);
     const body = new FormData(form);
     body.append('sections', cartSectionIds().join(','));
     try {
@@ -494,7 +502,7 @@
       error.hidden = false;
     } finally {
       button.disabled = false;
-      button.textContent = texts.add;
+      setLabel(button, texts.add);
     }
   });
 
