@@ -1,0 +1,12 @@
+{%- comment -%}
+  Szybkie płatności (Apple Pay, Google Pay, Shop Pay, PayPal…) — tylko w koszyku,
+  pod wyborem Paczkomatu, żeby atrybut z punktem trafił do zamówienia.
+  Które przyciski się pokażą, decydują ustawienia płatności w panelu Shopify.
+  Po przerysowaniu koszyka theme.js przenosi gotowe przyciski albo uruchamia je od nowa.
+{%- endcomment -%}
+{%- if additional_checkout_buttons -%}
+  <div class="cart-express" data-cart-express>
+    <p class="cart-express__label"><span>{{ 'cart.express' | t }}</span></p>
+    {{ content_for_additional_checkout_buttons }}
+  </div>
+{%- endif -%}

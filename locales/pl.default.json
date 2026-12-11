@@ -24,6 +24,7 @@
     "subtotal": "Razem",
     "discount": "Rabat",
     "taxes_shipping": "Podatki wliczone w cenę. Koszt dostawy obliczany przy kasie.",
+    "express": "lub zapłać szybko",
     "view_cart": "Zobacz koszyk",
     "close": "Zamknij koszyk",
     "quantity_for": "Ilość: {{ title }}",

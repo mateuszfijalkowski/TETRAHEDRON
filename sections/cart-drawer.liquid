@@ -34,6 +34,7 @@
         <form action="{{ routes.cart_url }}" method="post">
           <button type="submit" name="checkout" class="cart-summary__checkout">{{ 'cart.checkout' | t }}</button>
         </form>
+        {% render 'cart-express' %}
         <a href="{{ routes.cart_url }}" class="cart-summary__link">{{ 'cart.view_cart' | t }}</a>
       </div>
     {%- else -%}
