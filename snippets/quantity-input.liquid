@@ -1,0 +1,21 @@
+{%- comment -%}
+  Pole ilości „− 1 +”. Bez JS działa jak zwykłe pole liczbowe.
+  Parametry: id, name, value, min (domyślnie 1), key (pozycja koszyka — wtedy zmiana od razu aktualizuje koszyk),
+  label (opcjonalnie, aria-label pola).
+{%- endcomment -%}
+{%- assign min = min | default: 1 -%}
+<div class="qty" data-qty{% if key %} data-cart-key="{{ key }}"{% endif %}>
+  <button type="button" class="qty__btn" data-qty-step="-1" aria-label="{{ 'products.decrease' | t }}">−</button>
+  <input
+    class="qty__input"
+    type="number"
+    inputmode="numeric"
+    id="{{ id }}"
+    name="{{ name }}"
+    value="{{ value }}"
+    min="{{ min }}"
+    {% if label %}aria-label="{{ label | escape }}"{% endif %}
+    data-qty-input
+  >
+  <button type="button" class="qty__btn" data-qty-step="1" aria-label="{{ 'products.increase' | t }}">+</button>
+</div>

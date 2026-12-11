@@ -13,6 +13,17 @@
     {% render 'css-variables' %}
     {{ 'critical.css' | asset_url | stylesheet_tag: preload: true }}
 
+    <script>
+      window.theme = {
+        routes: {
+          root: {{ routes.root_url | json }},
+          cart: {{ routes.cart_url | json }},
+          cartAdd: {{ routes.cart_add_url | json }},
+          cartChange: {{ routes.cart_change_url | json }}
+        },
+        isCartPage: {% if template.name == 'cart' %}true{% else %}false{% endif %}
+      };
+    </script>
     <script src="{{ 'theme.js' | asset_url }}" defer></script>
 
     {{ content_for_header }}
@@ -29,6 +40,7 @@
     </main>
 
     {% sections 'footer-group' %}
+    {% section 'cart-drawer' %}
 
     <button id="btt" type="button" aria-label="{{ 'accessibility.back_to_top' | t }}">↑</button>
   </body>
