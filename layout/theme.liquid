@@ -26,6 +26,58 @@
     </script>
     <script src="{{ 'theme.js' | asset_url }}" defer></script>
 
+    {%- comment -%}
+      Przejścia między stronami (View Transitions): zdjęcie z karty produktu przechodzi w galerię
+      i z powrotem. Musi być tutaj, bo `pagereveal` następuje przed załadowaniem theme.js.
+      `rel="expect"` wstrzymuje pierwsze malowanie do wczytania <main>, żeby zdjęcie było już w DOM.
+      Przeglądarki bez obsługi (np. Firefox) po prostu przechodzą na nową stronę.
+    {%- endcomment -%}
+    <link rel="expect" href="#MainContent" blocking="render">
+    <script>
+      (() => {
+        const NAME = 'product-hero';
+        const handleOf = (url) => {
+          try { return (new URL(url, location.origin).pathname.match(/\/products\/([^/?#]+)/) || [])[1] || null; }
+          catch (_) { return null; }
+        };
+        const cardImage = (handle) => {
+          if (!handle) return null;
+          const card = [...document.querySelectorAll('a.product-card')].find((a) => handleOf(a.href) === handle);
+          return card && card.querySelector('.product-card__thumb img');
+        };
+        const galleryImage = () => {
+          const g = document.querySelector('[data-gallery]');
+          return g && g.querySelector(`[data-media-id="${g.dataset.startMedia}"] img`);
+        };
+        // przerwane przejście (np. karta w tle, wolne ładowanie) nie jest błędem — strona i tak się zmienia
+        const quiet = (t) => [t.ready, t.finished, t.updateCallbackDone].forEach((p) => p && p.catch(() => {}));
+        const tag = (el, transition) => {
+          if (!el) return;
+          el.style.viewTransitionName = NAME;
+          const clear = () => { el.style.viewTransitionName = ''; };
+          transition.finished.then(clear, clear);
+        };
+        // opuszczana strona: oznacz zdjęcie, które ma „przelecieć”
+        window.addEventListener('pageswap', (e) => {
+          if (!e.viewTransition) return;
+          quiet(e.viewTransition);
+          if (!e.activation || !e.activation.entry) return;
+          const to = handleOf(e.activation.entry.url);
+          const from = handleOf(location.href);
+          tag(to ? cardImage(to) : (from ? galleryImage() : null), e.viewTransition);
+        });
+        // nowa strona: oznacz odpowiadające mu zdjęcie
+        window.addEventListener('pagereveal', (e) => {
+          if (!e.viewTransition) return;
+          quiet(e.viewTransition);
+          if (!window.navigation || !navigation.activation) return;
+          const here = handleOf(location.href);
+          const from = navigation.activation.from && handleOf(navigation.activation.from.url);
+          tag(here ? galleryImage() : cardImage(from), e.viewTransition);
+        });
+      })();
+    </script>
+
     {{ content_for_header }}
   </head>
 
