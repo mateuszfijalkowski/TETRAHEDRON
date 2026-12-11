@@ -11,8 +11,8 @@ Wykonać w sklepie docelowym, po wybraniu planu. Przed zapisaniem sprawdzić pod
 ## Logo
 | Ustawienie | Wartość |
 |---|---|
-| Logo | `docs/kasa-logo.svg` (logotyp TETRAHEDRON, kolor #141414) — jeśli edytor nie przyjmie SVG, wyeksportować do PNG 1200 px szerokości z przezroczystym tłem |
-| Rozmiar logo | Mały / średni (logotyp jest szeroki i niski) |
+| Logo | `docs/kasa-logo.png` (logotyp TETRAHEDRON, #141414, przezroczyste tło; źródło `docs/kasa-logo.svg`) — wgrać do Treści → Pliki, potem wybrać w edytorze |
+| Szerokość logo | 220 px |
 | Położenie | Do lewej |
 | Ikona karty przeglądarki | ten sam favicon co w motywie |
 
@@ -36,10 +36,13 @@ Jeśli którejś czcionki nie ma w bibliotece edytora, wybrać najbliższą szer
 i bezszeryfową geometryczną (tekst), np. Playfair Display / Inter.
 
 ## Kształty
-| Ustawienie | Wartość |
-|---|---|
-| Zaokrąglenie narożników | Brak / najmniejsze (motyw ma ostre narożniki) |
-| Styl pól formularza | Z obramowaniem, bez cienia |
+Edytor poza planem Plus nie ma ustawienia narożników — pola i przyciski kasy zostają lekko
+zaokrąglone (sprawdzone 2026-12-11 w sklepie deweloperskim).
+
+## Zastosowane w sklepie deweloperskim (2026-12-11)
+Logo `docs/kasa-logo.png` (PNG 1200 px — edytor wybiera obraz z Plików sklepu), szerokość 220 px,
+do lewej; paleta: #141414, #F8F7F5, biały; tło części głównej i nagłówka #F8F7F5; akcent
+i przyciski #141414; nagłówki DM Serif Display, tekst DM Sans — obie czcionki są w bibliotece edytora.
 
 ## Po zmianie języka domyślnego na polski
 Teksty kasy (przyciski, komunikaty) Shopify tłumaczy sam. Sprawdzić: Ustawienia → Języki →
@@ -48,3 +51,9 @@ polski jako domyślny, angielski opublikowany (przełącznik na stronie).
 ## Strona podziękowania i status zamówienia
 Na planie Basic można tam dodać własne bloki (np. podziękowanie od pracowni, link do Instagrama)
 przez aplikacje z rozszerzeniami kasy. Zostawione na etap modernizacji.
+
+## Język sklepu i kasy
+Ustawienia → Języki → „Dodaj język” → Polski (instaluje darmową aplikację Shopify Translate & Adapt) →
+„Opublikuj” → menu „…” przy Polskim → „Ustaw jako domyślny dla domeny”. Wtedy sklep i kasa są po polsku
+pod adresem głównym, a angielski działa pod `/en`. W sklepie deweloperskim zrobione 2026-12-11
+(sprawdzone: `/` ma `lang="pl"`, `/en` ma `lang="en"`).

@@ -149,6 +149,11 @@
     "add_error": "Could not add the product. Please try again.",
     "quantity": "Quantity",
     "decrease": "Decrease quantity",
-    "increase": "Increase quantity"
+    "increase": "Increase quantity",
+    "zoom_image": "Zoom image {{ number }}",
+    "close_gallery": "Close gallery",
+    "previous_image": "Previous image",
+    "next_image": "Next image",
+    "zoom_hint": "Click the image to zoom"
   }
 }
