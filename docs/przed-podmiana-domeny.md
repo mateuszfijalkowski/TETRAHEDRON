@@ -32,8 +32,12 @@ Stan na 2026-12-11: [x] = zrobione w sklepie docelowym.
       kasa dostępna dopiero po wyborze, a przy paczkomacie — po wskazaniu punktu. Punkt widać w kasie
       pod produktem i w zamówieniu („Dodatkowe szczegóły”). Nazwy stawek w Ustawienia → Wysyłka i dostawa
       muszą zostać: „Paczkomat InPost”, „Kurier”, „Kurier — Unia Europejska”.
-- [ ] Shopify Flow: alarm „SPRAWDŹ DOSTAWĘ”, gdy dostawa z koszyka nie zgadza się z dostawą z kasy
+- [x] Shopify Flow: alarm „SPRAWDŹ DOSTAWĘ”, gdy dostawa z koszyka nie zgadza się z dostawą z kasy
       (np. szybkie płatności Apple Pay / Google Pay, w których klient wybiera dostawę w okienku portfela).
+      *(Przepływ „SPRAWDŹ DOSTAWĘ (koszyk vs kasa)”, włączony 11.12.2026: Utworzono zamówienie → Uruchom kod
+      → jeśli problem: tag „SPRAWDŹ DOSTAWĘ” + e-mail na office@tetrahedron.pl z powodem. Alarm, gdy w kasie
+      jest Paczkomat InPost bez punktu albo atrybut „Dostawa” ≠ nazwa dostawy z kasy. Odbiór osobisty — bez alarmu.
+      Kod czyta atrybuty „Dostawa” i „Paczkomat InPost” — nie zmieniać ich nazw w motywie bez zmiany przepływu.)*
 - [ ] Targi: aplikacja Shopify POS na telefonie klienta + rodzaj płatności „Terminal Revolut”.
 - [ ] Produkty testowe (tag `test`) usunięte, prawdziwe produkty i zdjęcia od klienta dodane.
 - [ ] Domena tetrahedron.pl podłączona w Shopify (Ustawienia → Domeny) — rekordy DNS przekazane
