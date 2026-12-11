@@ -1,0 +1,85 @@
+{%- comment -%}
+  O mnie: zdjęcie, nagłówek w dwóch liniach, tekst i lista faktów (bloki).
+{%- endcomment -%}
+{%- assign anchor = section.settings.anchor | handleize | default: section.id -%}
+<section id="{{ anchor }}" class="about t-section full-width">
+  <div class="t-inner about__grid">
+    <div class="about__media up">
+      {%- if section.settings.image -%}
+        {{
+          section.settings.image
+          | image_url: width: 1000
+          | image_tag:
+            widths: '300, 500, 700, 1000',
+            sizes: '(min-width: 769px) 30vw, 260px',
+            loading: 'lazy',
+            alt: section.settings.image.alt
+        }}
+      {%- else -%}
+        {{ 'image' | placeholder_svg_tag: 'about__placeholder' }}
+      {%- endif -%}
+    </div>
+    <div class="up up-d1">
+      {%- if section.settings.heading != blank or section.settings.heading_2 != blank -%}
+        <h2 class="section-h2">
+          {{- section.settings.heading -}}
+          {%- if section.settings.heading_2 != blank -%}<br>{{ section.settings.heading_2 }}{%- endif -%}
+        </h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="body-text">{{ section.settings.text }}</div>
+      {%- endif -%}
+      {%- if section.blocks.size > 0 -%}
+        <dl class="facts">
+          {%- for block in section.blocks -%}
+            <div class="facts__row" {{ block.shopify_attributes }}>
+              <dt>{{ block.settings.label | escape }}</dt>
+              <dd>{{ block.settings.value }}</dd>
+            </div>
+          {%- endfor -%}
+        </dl>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .about__grid {
+    display: grid; grid-template-columns: 0.6fr 1.4fr; gap: 80px; align-items: start;
+  }
+  .about__media { aspect-ratio: 4 / 5; overflow: hidden; background: #e6e3de; }
+  .about__media img,
+  .about__placeholder { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .about__placeholder { fill: var(--dim); }
+  @media (max-width: 768px) {
+    .about__grid { grid-template-columns: 1fr; gap: 32px; }
+    .about__media { max-width: 260px; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.about.name",
+  "tag": "div",
+  "class": "section-about",
+  "max_blocks": 10,
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "t:sections.about.settings.image.label" },
+    { "type": "inline_richtext", "id": "heading", "label": "t:sections.all.heading.label" },
+    { "type": "inline_richtext", "id": "heading_2", "label": "t:sections.all.heading_2.label", "info": "t:sections.all.heading_2.info" },
+    { "type": "richtext", "id": "text", "label": "t:sections.all.text.label" },
+    { "type": "text", "id": "anchor", "label": "t:sections.all.anchor.label", "info": "t:sections.all.anchor.info", "default": "about" }
+  ],
+  "blocks": [
+    {
+      "type": "fact",
+      "name": "t:sections.about.blocks.fact.name",
+      "settings": [
+        { "type": "text", "id": "label", "label": "t:sections.about.blocks.fact.settings.label.label", "default": "Uczelnia" },
+        { "type": "inline_richtext", "id": "value", "label": "t:sections.about.blocks.fact.settings.value.label", "default": "ASP Gdańsk" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "t:sections.about.name" }]
+}
+{% endschema %}

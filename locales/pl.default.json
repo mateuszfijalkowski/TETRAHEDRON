@@ -72,5 +72,34 @@
   },
   "footer": {
     "copyright": "Wszystkie prawa zastrzeżone. © Sławomir Fijałkowski"
+  },
+  "home": {
+    "shop_strip": {
+      "price_from": "od {{ price }}",
+      "placeholder_1": "Zobacz sklep",
+      "placeholder_2": "Kolekcja",
+      "placeholder_3": "Nowości",
+      "placeholder_4": "Dostępne"
+    },
+    "portfolio": {
+      "all": "Wszystkie",
+      "filter_label": "Filtruj prace",
+      "empty": "Brak prac. Dodaj je w panelu: Treści → Metaobiekty → Portfolio — praca."
+    },
+    "studio": {
+      "empty": "Brak projektów. Dodaj je w panelu: Treści → Metaobiekty → Studio — projekt."
+    }
+  },
+  "contact": {
+    "form": {
+      "name": "Imię i nazwisko",
+      "email": "E-mail",
+      "subject": "Temat",
+      "message": "Wiadomość",
+      "send": "Wyślij",
+      "success_title": "Dziękujemy za kontakt",
+      "success_text": "Wiadomość została wysłana. Odezwiemy się drogą mailową najszybciej jak to możliwe.",
+      "close": "Zamknij"
+    }
   }
 }

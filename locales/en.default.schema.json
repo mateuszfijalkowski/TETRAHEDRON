@@ -125,6 +125,135 @@
         "copyright_info": "The current year is added automatically. Leave empty for the default text.",
         "show_payment_icons": "Show payment icons"
       }
+    },
+    "all": {
+      "heading": {
+        "label": "Heading"
+      },
+      "heading_2": {
+        "label": "Heading — second line",
+        "info": "Italic text is shown in grey."
+      },
+      "text": {
+        "label": "Text"
+      },
+      "anchor": {
+        "label": "Anchor (# link)",
+        "info": "Menu links like “/#about” scroll to this section."
+      }
+    },
+    "hero": {
+      "name": "Hero",
+      "settings": {
+        "image": {
+          "label": "Background image",
+          "info": "Landscape, at least 2400 px wide works best."
+        },
+        "overlay": {
+          "label": "Image overlay"
+        },
+        "show_logo": {
+          "label": "Show TETRAHEDRON logo"
+        },
+        "show_signature": {
+          "label": "Show signature"
+        },
+        "heading": {
+          "label": "Hidden H1 heading (SEO)",
+          "info": "Not visible, but read by search engines and screen readers."
+        }
+      }
+    },
+    "about": {
+      "name": "About",
+      "settings": {
+        "image": {
+          "label": "Image (4:5)"
+        }
+      },
+      "blocks": {
+        "fact": {
+          "name": "Fact",
+          "settings": {
+            "label": {
+              "label": "Label"
+            },
+            "value": {
+              "label": "Value"
+            }
+          }
+        }
+      }
+    },
+    "shop_strip": {
+      "name": "Shop strip",
+      "settings": {
+        "link_label": {
+          "label": "Link text"
+        },
+        "link": {
+          "label": "Link",
+          "info": "Empty = all products."
+        },
+        "collection": {
+          "label": "Collection",
+          "info": "Shows the first 4 products. Empty = all products."
+        }
+      }
+    },
+    "portfolio": {
+      "name": "Portfolio",
+      "settings": {
+        "info": {
+          "content": "Add and edit works in admin: Content → Metaobjects → Portfolio — praca. Order is set by the “Kolejność” field."
+        },
+        "show_filters": {
+          "label": "Show category filters"
+        },
+        "categories": {
+          "label": "Filter categories (comma-separated)",
+          "info": "Sets button order. Empty = categories found in works."
+        },
+        "columns": {
+          "label": "Columns on desktop"
+        }
+      }
+    },
+    "studio": {
+      "name": "Design studio",
+      "settings": {
+        "info": {
+          "content": "Add and edit projects in admin: Content → Metaobjects → Studio — projekt."
+        }
+      }
+    },
+    "contact": {
+      "name": "Contact",
+      "settings": {
+        "show_social": {
+          "label": "Show social links"
+        },
+        "form_info": {
+          "content": "Form messages go to the store email (Settings → Store details)."
+        }
+      },
+      "blocks": {
+        "row": {
+          "name": "Row",
+          "settings": {
+            "label": {
+              "label": "Label"
+            },
+            "value": {
+              "label": "Value"
+            },
+            "link": {
+              "label": "Link (optional)",
+              "info": "Email addresses are linked automatically."
+            }
+          }
+        }
+      }
     }
   }
 }

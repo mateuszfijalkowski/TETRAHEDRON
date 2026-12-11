@@ -70,5 +70,34 @@
   },
   "footer": {
     "copyright": "All rights reserved. © Sławomir Fijałkowski"
+  },
+  "home": {
+    "shop_strip": {
+      "price_from": "from {{ price }}",
+      "placeholder_1": "Visit the shop",
+      "placeholder_2": "Collection",
+      "placeholder_3": "New in",
+      "placeholder_4": "Available"
+    },
+    "portfolio": {
+      "all": "All",
+      "filter_label": "Filter works",
+      "empty": "No works yet. Add them in admin: Content → Metaobjects → Portfolio — praca."
+    },
+    "studio": {
+      "empty": "No projects yet. Add them in admin: Content → Metaobjects → Studio — projekt."
+    }
+  },
+  "contact": {
+    "form": {
+      "name": "Full name",
+      "email": "Email",
+      "subject": "Subject",
+      "message": "Message",
+      "send": "Send",
+      "success_title": "Thank you for getting in touch",
+      "success_text": "Your message has been sent. We will reply by email as soon as possible.",
+      "close": "Close"
+    }
   }
 }

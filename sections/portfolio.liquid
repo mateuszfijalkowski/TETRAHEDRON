@@ -1,0 +1,157 @@
+{%- comment -%}
+  Portfolio: siatka prac z metaobiektów „Portfolio — praca” (Treści → Metaobiekty),
+  ułożonych wg pola „Kolejność”, z filtrem kategorii.
+{%- endcomment -%}
+{%- liquid
+  assign anchor = section.settings.anchor | handleize | default: section.id
+  assign entries = shop.metaobjects.portfolio_item.values
+
+  comment
+    Sortowanie po polu „position”: klucz „1NNNN:handle”, sortowany jako tekst.
+  endcomment
+  assign keys = ''
+  assign found_categories = ''
+  for item in entries
+    assign pos = item.position.value | default: 9999 | plus: 10000
+    assign keys = keys | append: pos | append: ':' | append: item.system.handle | append: ','
+    if item.category.value != blank
+      assign found_categories = found_categories | append: item.category.value | append: '|'
+    endif
+  endfor
+  assign keys = keys | split: ',' | sort
+
+  if section.settings.categories != blank
+    assign categories = section.settings.categories | split: ','
+  else
+    assign categories = found_categories | split: '|' | uniq
+  endif
+-%}
+<section id="{{ anchor }}" class="portfolio t-section full-width" data-portfolio>
+  <div class="portfolio__header">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="section-h2 up">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+    {%- if section.settings.show_filters and categories.size > 1 -%}
+      <div class="portfolio__filters up up-d2" role="group" aria-label="{{ 'home.portfolio.filter_label' | t }}">
+        <button type="button" class="pill is-on" data-filter="all" aria-pressed="true">
+          {{- 'home.portfolio.all' | t -}}
+        </button>
+        {%- for category in categories -%}
+          {%- assign label = category | strip -%}
+          <button type="button" class="pill" data-filter="{{ label | handleize }}" aria-pressed="false">
+            {{- label | escape -}}
+          </button>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  {%- if keys.size > 0 -%}
+    <div class="portfolio__grid" style="--columns: {{ section.settings.columns }};">
+      {%- for key in keys -%}
+        {%- assign handle = key | split: ':' | last -%}
+        {%- assign item = shop.metaobjects.portfolio_item[handle] -%}
+        {%- if item -%}
+          <article class="m-card" data-category="{{ item.category.value | handleize }}">
+            <div class="m-card__img">
+              {%- if item.image.value -%}
+                {{
+                  item.image.value
+                  | image_url: width: 800
+                  | image_tag:
+                    widths: '300, 450, 600, 800',
+                    sizes: '(min-width: 1025px) 20vw, (min-width: 769px) 33vw, 50vw',
+                    loading: 'lazy',
+                    alt: item.image.value.alt | default: item.title.value
+                }}
+              {%- endif -%}
+            </div>
+            <div class="m-card__info">
+              <h3>{{ item.title.value | escape }}</h3>
+              {%- if item.description.value != blank -%}<p>{{ item.description.value | escape }}</p>{%- endif -%}
+            </div>
+            {%- if item.badge.value != blank -%}
+              <span class="m-card__badge">{{ item.badge.value | escape }}</span>
+            {%- endif -%}
+          </article>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  {%- elsif request.design_mode -%}
+    <p class="editor-hint">{{ 'home.portfolio.empty' | t }}</p>
+  {%- endif -%}
+</section>
+
+{% stylesheet %}
+  .portfolio { padding-bottom: 0; border-bottom: none; }
+  .portfolio__header {
+    display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px;
+    padding: 0 var(--page-margin) 40px;
+    border-bottom: 1px solid var(--line);
+  }
+  .portfolio__header .section-h2 { margin-bottom: 0; }
+  .portfolio__filters { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+  .pill {
+    font-size: 10px; font-weight: 300; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--mid); background: none; border: 1px solid var(--line);
+    padding: 7px 16px; cursor: pointer; transition: all 0.2s;
+  }
+  .pill:hover { color: var(--ink); border-color: var(--ink); }
+  .pill.is-on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .portfolio__grid {
+    display: grid; grid-template-columns: repeat(var(--columns, 5), 1fr);
+    gap: 1px; background: var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .m-card { position: relative; overflow: hidden; background: var(--bg); }
+  .m-card[hidden] { display: none; }
+  .m-card__img { aspect-ratio: 4 / 5; overflow: hidden; background: #e6e3de; }
+  .m-card__img img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.7s var(--t-ease);
+  }
+  .m-card:hover .m-card__img img { transform: scale(1.05); }
+  .m-card__info { padding: 14px 16px 16px; border-top: 1px solid var(--line); }
+  .m-card__info h3 {
+    font-family: var(--f-disp); font-size: 15px; font-weight: 400; font-style: italic; line-height: 1.2;
+  }
+  .m-card__info p {
+    margin-top: 4px; font-size: 10px; font-weight: 300; letter-spacing: 0.06em; line-height: 1.5; color: var(--mid);
+  }
+  .m-card__badge {
+    position: absolute; top: 10px; right: 10px;
+    padding: 3px 8px; background: var(--ink); color: var(--bg);
+    font-size: 9px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  @media (max-width: 1024px) {
+    .portfolio__grid { grid-template-columns: repeat(min(var(--columns, 5), 3), 1fr); }
+  }
+  @media (max-width: 768px) {
+    .portfolio__header { grid-template-columns: 1fr; gap: 20px; padding-bottom: 28px; }
+    .portfolio__filters { justify-content: flex-start; }
+    .portfolio__grid { grid-template-columns: repeat(2, 1fr); }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.portfolio.name",
+  "tag": "div",
+  "class": "section-portfolio",
+  "settings": [
+    { "type": "paragraph", "content": "t:sections.portfolio.settings.info.content" },
+    { "type": "inline_richtext", "id": "heading", "label": "t:sections.all.heading.label", "default": "Portfolio" },
+    { "type": "checkbox", "id": "show_filters", "label": "t:sections.portfolio.settings.show_filters.label", "default": true },
+    {
+      "type": "text", "id": "categories", "label": "t:sections.portfolio.settings.categories.label",
+      "info": "t:sections.portfolio.settings.categories.info"
+    },
+    {
+      "type": "range", "id": "columns", "label": "t:sections.portfolio.settings.columns.label",
+      "min": 3, "max": 6, "step": 1, "default": 5
+    },
+    { "type": "text", "id": "anchor", "label": "t:sections.all.anchor.label", "info": "t:sections.all.anchor.info", "default": "portfolio" }
+  ],
+  "presets": [{ "name": "t:sections.portfolio.name" }]
+}
+{% endschema %}
