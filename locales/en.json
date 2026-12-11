@@ -2,7 +2,8 @@
   "404": {
     "title": "404",
     "not_found": "Page not found.",
-    "back_to_shopping": "Back to shopping"
+    "back_to_shopping": "View collection",
+    "home": "Home page"
   },
   "blog": {
     "article_comments": "Comments",
@@ -58,10 +59,14 @@
   },
   "search": {
     "title": "Search",
-    "placeholder": "Search articles, pages, or products",
+    "placeholder": "What are you looking for?",
     "submit": "Search",
-    "no_results_html": "No results found for {{ terms }}",
-    "results_for_html": "{{ count }} results found for {{ terms }}"
+    "no_results_html": "No results for “{{ terms }}”. Check the spelling or try another word.",
+    "results_for_html": "{{ count }} results found for {{ terms }}",
+    "count": {
+      "one": "{{ count }} result",
+      "other": "{{ count }} results"
+    }
   },
   "accessibility": {
     "skip_to_content": "Skip to content",

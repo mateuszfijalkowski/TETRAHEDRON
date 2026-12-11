@@ -2,7 +2,8 @@
   "404": {
     "title": "404",
     "not_found": "Nie znaleziono strony.",
-    "back_to_shopping": "Wróć do sklepu"
+    "back_to_shopping": "Zobacz kolekcję",
+    "home": "Strona główna"
   },
   "blog": {
     "article_comments": "Komentarze",
@@ -60,10 +61,16 @@
   },
   "search": {
     "title": "Wyszukiwanie",
-    "placeholder": "Szukaj produktów, stron i artykułów",
+    "placeholder": "Czego szukasz?",
     "submit": "Szukaj",
-    "no_results_html": "Brak wyników dla {{ terms }}",
-    "results_for_html": "Wyniki dla {{ terms }}: {{ count }}"
+    "no_results_html": "Brak wyników dla „{{ terms }}”. Sprawdź pisownię lub spróbuj innego słowa.",
+    "results_for_html": "Wyniki dla {{ terms }}: {{ count }}",
+    "count": {
+      "one": "{{ count }} wynik",
+      "few": "{{ count }} wyniki",
+      "many": "{{ count }} wyników",
+      "other": "{{ count }} wyniku"
+    }
   },
   "accessibility": {
     "skip_to_content": "Przejdź do treści",

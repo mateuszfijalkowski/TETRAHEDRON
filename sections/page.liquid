@@ -1,17 +1,17 @@
-{% comment %}
-  This section is used in the page template to render store pages like About us
-  or Contact us.
-
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/page
-{% endcomment %}
-
-<h1>{{ page.title }}</h1>
-
-{{ page.content }}
+{%- comment -%}
+  Zwykła strona: regulamin, polityki, dostawa, informacje.
+  Treść pochodzi z panelu Shopify (Sklep online → Strony).
+{%- endcomment -%}
+<div class="shop-page">
+  <div class="shop-page__header">
+    <h1 class="shop-page__title">{{ page.title | escape }}</h1>
+  </div>
+  <div class="rte">{{ page.content }}</div>
+</div>
 
 {% schema %}
 {
-  "name": "t:general.page",
+  "name": "t:sections.page.name",
   "settings": []
 }
 {% endschema %}

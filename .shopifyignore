@@ -15,3 +15,7 @@
 # Skrypty i dane importu treści — nie są częścią motywu
 scripts/*
 scripts/**/*
+
+# Dokumentacja projektu — nie jest częścią motywu
+docs/*
+docs/**/*

@@ -1,0 +1,133 @@
+{
+  "_opis": "Przekierowania adresów obecnej strony tetrahedron.pl (stary serwer) na nowy sklep. Działają dopiero po przepięciu domeny na Shopify. Publikacje celowo nie są przenoszone (decyzja klienta) — prowadzą na stronę główną.",
+  "redirects": [
+    {
+      "path": "/portfolio",
+      "target": "/#portfolio"
+    },
+    {
+      "path": "/studio",
+      "target": "/#studio"
+    },
+    {
+      "path": "/kontakt",
+      "target": "/#contact"
+    },
+    {
+      "path": "/change-lang/pl/1",
+      "target": "/"
+    },
+    {
+      "path": "/change-lang/en/1",
+      "target": "/en"
+    },
+    {
+      "path": "/storage/docs/polityka-plikow-cookies-60c7579284acb.pdf",
+      "target": "/policies/privacy-policy"
+    },
+    {
+      "path": "/publikacje",
+      "target": "/"
+    },
+    {
+      "path": "/publikacje/design",
+      "target": "/"
+    },
+    {
+      "path": "/publikacje/trend-books",
+      "target": "/"
+    },
+    {
+      "path": "/publikacje/design/baltic-amber-biennale-2015",
+      "target": "/"
+    },
+    {
+      "path": "/publikacje/design/baltic-amber-biennale-2017",
+      "target": "/"
+    },
+    {
+      "path": "/publikacje/design/baltic-amber-tradition-innovation",
+      "target": "/"
+    },
+    {
+      "path": "/publikacje/design/design-autorski",
+      "target": "/"
+    },
+    {
+      "path": "/publikacje/design/designlab-designhub",
+      "target": "/"
+    },
+    {
+      "path": "/publikacje/design/hardened-tears",
+      "target": "/"
+    },
+    {
+      "path": "/publikacje/design/silvermeetings-2-legnica",
+      "target": "/"
+    },
+    {
+      "path": "/publikacje/design/silvermeetings-legnica",
+      "target": "/"
+    },
+    {
+      "path": "/publikacje/design/slawomir-fijalkowski-destyling",
+      "target": "/"
+    },
+    {
+      "path": "/publikacje/design/top-amber",
+      "target": "/"
+    },
+    {
+      "path": "/publikacje/design/wokol-stolu-round-the-table",
+      "target": "/"
+    },
+    {
+      "path": "/publikacje/design/wzornictwo-asp-gdansk-2012",
+      "target": "/"
+    },
+    {
+      "path": "/publikacje/trend-books/trend-book-2011",
+      "target": "/"
+    },
+    {
+      "path": "/publikacje/trend-books/trend-book-2012",
+      "target": "/"
+    },
+    {
+      "path": "/publikacje/trend-books/trend-book-2013",
+      "target": "/"
+    },
+    {
+      "path": "/publikacje/trend-books/trend-book-2014",
+      "target": "/"
+    },
+    {
+      "path": "/publikacje/trend-books/trend-book-2015-1",
+      "target": "/"
+    },
+    {
+      "path": "/publikacje/trend-books/trend-book-2016-1",
+      "target": "/"
+    },
+    {
+      "path": "/publikacje/trend-books/trend-book-2017-1",
+      "target": "/"
+    },
+    {
+      "path": "/publikacje/trend-books/trend-book-2018",
+      "target": "/"
+    },
+    {
+      "path": "/publikacje/trend-books/trend-book-2019",
+      "target": "/"
+    },
+    {
+      "path": "/publikacje/trend-books/trend-book-2020",
+      "target": "/"
+    },
+    {
+      "path": "/publikacje/trend-books/trend-book-2021",
+      "target": "/"
+    }
+  ]
+}

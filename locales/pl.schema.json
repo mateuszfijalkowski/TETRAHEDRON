@@ -299,6 +299,26 @@
     },
     "cart_drawer": {
       "name": "Panel koszyka"
+    },
+    "notfound": {
+      "name": "Strona 404",
+      "settings": {
+        "heading": {
+          "label": "Nagłówek"
+        },
+        "text": {
+          "label": "Tekst"
+        }
+      }
+    },
+    "page": {
+      "name": "Strona"
+    },
+    "search": {
+      "name": "Wyszukiwarka"
+    },
+    "collections": {
+      "name": "Lista kolekcji"
     }
   }
 }
