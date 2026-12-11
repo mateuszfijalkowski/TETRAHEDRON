@@ -155,6 +155,11 @@
     "add_error": "Nie udało się dodać produktu. Spróbuj ponownie.",
     "quantity": "Ilość",
     "decrease": "Zmniejsz ilość",
-    "increase": "Zwiększ ilość"
+    "increase": "Zwiększ ilość",
+    "zoom_image": "Powiększ zdjęcie {{ number }}",
+    "close_gallery": "Zamknij galerię",
+    "previous_image": "Poprzednie zdjęcie",
+    "next_image": "Następne zdjęcie",
+    "zoom_hint": "Kliknij zdjęcie, aby powiększyć"
   }
 }
