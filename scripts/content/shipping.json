@@ -1,5 +1,5 @@
 {
-  "_opis": "Strefy i stawki wysyłki. Kwoty przykładowe — klient może je potem zmieniać w panelu (Ustawienia → Wysyłka i dostawa). Nazwa stawki „Paczkomat InPost” musi zgadzać się z tekstem w koszyku. Odbioru osobistego na targach nie ma tutaj: włącza się go w panelu (Ustawienia → Wysyłka i dostawa → Odbiór osobisty) tylko na czas targów.",
+  "_opis": "Strefy i stawki wysyłki. Kwoty przykładowe — klient może je potem zmieniać w panelu (Ustawienia → Wysyłka i dostawa). Nazwy stawek („Paczkomat InPost”, „Kurier”, „Kurier — Unia Europejska”) muszą zgadzać się z wyborem dostawy w koszyku (snippets/cart-delivery.liquid). Odbioru osobistego na targach nie ma tutaj: włącza się go w panelu (Ustawienia → Wysyłka i dostawa → Odbiór osobisty) tylko na czas targów.",
   "currency": "PLN",
   "zones": [
     {

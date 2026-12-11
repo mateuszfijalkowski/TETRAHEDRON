@@ -25,16 +25,11 @@
     "discount": "Rabat",
     "taxes_shipping": "Podatki wliczone w cenę. Koszt dostawy obliczany przy kasie.",
     "express": "lub zapłać szybko",
-    "view_cart": "Zobacz koszyk",
     "close": "Zamknij koszyk",
     "quantity_for": "Ilość: {{ title }}",
     "inpost": {
-      "label": "Paczkomat InPost",
-      "intro": "Dostawa w Polsce do Paczkomatu? Wybierz punkt przed przejściem do kasy.",
       "choose": "Wybierz paczkomat",
       "change": "Zmień",
-      "clear": "Usuń",
-      "hint": "W kasie wybierz dostawę „Paczkomat InPost”.",
       "title": "Wybierz Paczkomat InPost",
       "close": "Zamknij",
       "code_label": "Kod paczkomatu",
@@ -42,7 +37,20 @@
       "save": "Zapisz",
       "code_error": "Wpisz kod paczkomatu, np. GDA01M.",
       "find": "Znajdź paczkomat na mapie InPost",
-      "saving": "Zapisywanie…"
+      "chosen": "Wybrany paczkomat"
+    },
+    "next": "Dalej — dostawa",
+    "delivery": {
+      "title": "Dostawa",
+      "locker": "Paczkomat InPost",
+      "locker_desc": "Polska · punkt wybierasz na mapie",
+      "courier": "Kurier",
+      "courier_desc": "Polska · dostawa pod wskazany adres",
+      "courier_eu": "Kurier za granicę",
+      "courier_eu_desc": "Kraje Unii Europejskiej",
+      "required": "Wybierz sposób dostawy, aby przejść do kasy.",
+      "locker_required": "Wybierz paczkomat, aby przejść do kasy.",
+      "checkout_hint": "W kasie zaznacz tę samą dostawę: „{{ method }}”."
     }
   },
   "customers": {

@@ -30,12 +30,11 @@
           <span>{{ 'cart.subtotal' | t }}</span><span>{{ cart.total_price | money }}</span>
         </p>
         <p class="cart-summary__note">{{ 'cart.taxes_shipping' | t }}</p>
-        {% render 'inpost-picker' %}
-        <form action="{{ routes.cart_url }}" method="post">
-          <button type="submit" name="checkout" class="cart-summary__checkout">{{ 'cart.checkout' | t }}</button>
-        </form>
-        {% render 'cart-express' %}
-        <a href="{{ routes.cart_url }}" class="cart-summary__link">{{ 'cart.view_cart' | t }}</a>
+        {%- comment -%}
+          Panel boczny pokazuje tylko produkty. Dostawę (paczkomat / kurier) klient wybiera
+          na stronie koszyka — tam też są przycisk kasy i szybkie płatności.
+        {%- endcomment -%}
+        <a href="{{ routes.cart_url }}#delivery" class="cart-summary__checkout">{{ 'cart.next' | t }}</a>
       </div>
     {%- else -%}
       <div class="drawer__empty">

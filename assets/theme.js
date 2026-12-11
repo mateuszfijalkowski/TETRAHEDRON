@@ -459,19 +459,105 @@
     }
   });
 
-  // ── Paczkomat InPost w koszyku (zapis jako atrybut koszyka → widoczny w zamówieniu)
+  // ── Dostawa w koszyku (snippet cart-delivery): atrybuty koszyka → widoczne w zamówieniu.
+  // „Dostawa” = nazwa stawki wysyłki, „Paczkomat InPost” = wybrany punkt.
+  const DELIVERY_ATTR = 'Dostawa';
   const INPOST_ATTR = 'Paczkomat InPost';
+  const LOCKER_METHOD = 'Paczkomat InPost';
   const inpostModal = () => document.querySelector('[data-inpost-modal]');
-  const saveInpost = async (value) => {
+  const saveAttributes = async (attributes) => {
     const res = await fetch(`${routes.cart}/update.js`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ attributes: { [INPOST_ATTR]: value }, sections: cartSectionIds() }),
+      body: JSON.stringify({ attributes, sections: cartSectionIds() }),
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.description || data.message);
     renderSections(data.sections);
   };
+  const saveInpost = (value) => saveAttributes({ [INPOST_ATTR]: value });
+
+  // Wybór sposobu dostawy. Przy kurierze czyścimy punkt, żeby w zamówieniu nie został stary paczkomat;
+  // przy paczkomacie bez punktu od razu otwieramy mapę.
+  document.addEventListener('change', async (e) => {
+    const radio = e.target.closest('[data-delivery-method]');
+    if (!radio) return;
+    const method = radio.value;
+    const attrs = { [DELIVERY_ATTR]: method };
+    if (method !== LOCKER_METHOD) attrs[INPOST_ATTR] = '';
+    try {
+      await saveAttributes(attrs);
+      if (method === LOCKER_METHOD && !document.querySelector('.delivery__point-value')) openInpost();
+    } catch (err) { showCartError(err.message); }
+  });
+
+  // Kasa Shopify nie pokazuje atrybutów koszyka, ale pokazuje właściwości produktu.
+  // Dlatego tuż przed kasą dopisujemy punkt do JEDNEJ pozycji koszyka („Paczkomat InPost: …”),
+  // a przy kurierze usuwamy go ze wszystkich pozycji.
+  const syncLockerProperty = async (label) => {
+    for (let guard = 0; guard < 10; guard += 1) {
+      const cart = await fetch(`${routes.cart}.js`, { headers: { Accept: 'application/json' } }).then((r) => r.json());
+      const withProp = cart.items
+        .map((item, index) => ({ item, index }))
+        .filter(({ item }) => item.properties && item.properties[INPOST_ATTR]);
+      let target = null;
+      let value = null;
+      if (!label) {
+        target = withProp[0];
+      } else if (withProp.length === 0) {
+        target = cart.items.length ? { item: cart.items[0], index: 0 } : null;
+        value = label;
+      } else if (withProp.length > 1) {
+        target = withProp[1];
+      } else if (withProp[0].item.properties[INPOST_ATTR] !== label) {
+        target = withProp[0];
+        value = label;
+      }
+      if (!target) return;
+      const properties = { ...(target.item.properties || {}) };
+      // Usunięcie klucza Shopify ignoruje (pusty zestaw właściwości nic nie zmienia),
+      // dlatego czyścimy wartością pustą — kasa i zamówienie nie pokazują pustych właściwości.
+      properties[INPOST_ATTR] = value || '';
+      const res = await fetch(`${routes.cartChange}.js`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ line: target.index + 1, quantity: target.item.quantity, properties }),
+      });
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error(data.description || data.message || '');
+      }
+    }
+  };
+
+  // Przycisk kasy na stronie koszyka: bez wybranej dostawy (lub punktu) nie przepuszcza dalej.
+  document.addEventListener('click', async (e) => {
+    const button = e.target.closest('[data-checkout]');
+    if (!button) return;
+    e.preventDefault();
+    if (button.dataset.deliveryOk !== 'true') {
+      const todo = document.querySelector('[data-delivery-todo]');
+      const box = document.querySelector('[data-delivery]');
+      box?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (todo) { todo.classList.remove('is-alert'); void todo.offsetWidth; todo.classList.add('is-alert'); }
+      return;
+    }
+    const form = button.form;
+    button.disabled = true;
+    try {
+      const method = form.querySelector('[data-delivery-method]:checked')?.value;
+      const point = document.querySelector('.delivery__point-value')?.textContent.trim() || '';
+      await syncLockerProperty(method === LOCKER_METHOD ? point : '');
+    } catch (err) {
+      // punkt i tak jest w atrybutach zamówienia — nie blokujemy kasy
+    }
+    const go = document.createElement('input');
+    go.type = 'hidden';
+    go.name = 'checkout';
+    go.value = '1';
+    form.appendChild(go);
+    HTMLFormElement.prototype.submit.call(form);
+  });
   let geowidgetLoaded = false;
   const loadGeowidget = (modal) => {
     const holder = modal.querySelector('[data-inpost-map]');
@@ -539,7 +625,6 @@
   document.addEventListener('click', (e) => {
     if (e.target.closest('[data-inpost-open]')) { openInpost(); return; }
     if (e.target.closest('[data-inpost-close]')) { closeInpost(); return; }
-    if (e.target.closest('[data-inpost-clear]')) saveInpost('').catch((err) => showCartError(err.message));
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeInpost(); });
   document.addEventListener('submit', (e) => {
