@@ -20,7 +20,7 @@ Wykonać w sklepie docelowym, po wybraniu planu. Przed zapisaniem sprawdzić pod
 | Ustawienie | Wartość | Skąd w motywie |
 |---|---|---|
 | Tło głównej części | `#F8F7F5` | `--bg` |
-| Tło podsumowania zamówienia | `#EFEDE9` | odcień tła, jak karty produktów |
+| Tło podsumowania zamówienia | `#FFFFFF` (biały z palety) | osobne ustawienie: lewy panel → sekcja „Podsumowanie zamówienia” → Tło |
 | Akcenty (linki, zaznaczenia) | `#141414` | `--ink` |
 | Przyciski | `#141414`, tekst `#F8F7F5` | `.button` |
 | Błędy | `#C0392B` | `--error` |
