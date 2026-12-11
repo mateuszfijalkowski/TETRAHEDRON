@@ -23,11 +23,22 @@
         "meta_2"
       ],
       "settings": {
-        "eyebrow": "TETRAHEDRON · Kolekcja"
+        "eyebrow": "TETRAHEDRON · Kolekcja",
+        "size_guide_page": "tabela-rozmiarow",
+        "show_ask": true
+      }
+    },
+    "related": {
+      "type": "related-products",
+      "settings": {
+        "heading": "Zobacz także",
+        "limit": 4,
+        "fallback_collection": ""
       }
     }
   },
   "order": [
-    "main"
+    "main",
+    "related"
   ]
 }

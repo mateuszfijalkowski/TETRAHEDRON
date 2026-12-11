@@ -7,6 +7,9 @@
   assign current_variant = product.selected_or_first_available_variant
   assign featured = current_variant.featured_media | default: product.featured_media
   assign form_id = 'ProductForm-' | append: section.id
+  assign size_page = section.settings.size_guide_page
+  assign size_dialog_id = 'SizeGuide-' | append: section.id
+  assign ask_dialog_id = 'AskProduct-' | append: section.id
 -%}
 <div class="product-page" data-product data-section="{{ section.id }}">
   <nav class="breadcrumb" aria-label="{{ 'products.breadcrumb' | t }}">
@@ -130,8 +133,22 @@
 
         {%- unless product.has_only_default_variant -%}
           {%- for option in product.options_with_values -%}
+            {%- liquid
+              assign option_key = option.name | downcase
+              assign is_size = false
+              if option_key contains 'rozmiar' or option_key contains 'size'
+                assign is_size = true
+              endif
+            -%}
             <fieldset class="variant-group">
-              <legend class="variant-group__label">{{ option.name | escape }}</legend>
+              <legend class="variant-group__label">
+                {{- option.name | escape -}}
+                {%- if is_size and size_page != blank -%}
+                  <button type="button" class="variant-group__guide" data-dialog-open="{{ size_dialog_id }}">
+                    {{- 'products.size_guide' | t -}}
+                  </button>
+                {%- endif -%}
+              </legend>
               <div class="variant-group__values">
                 {%- for value in option.values -%}
                   {%- liquid
@@ -191,6 +208,12 @@
 
       {%- endform -%}
 
+      {%- if section.settings.show_ask -%}
+        <button type="button" class="product-ask" data-dialog-open="{{ ask_dialog_id }}">
+          {{- 'products.ask.open' | t -}}
+        </button>
+      {%- endif -%}
+
       {%- if section.blocks.size > 0 -%}
         <dl class="product-meta">
           {%- for block in section.blocks -%}
@@ -203,6 +226,59 @@
       {%- endif -%}
     </div>
   </div>
+
+  {%- if size_page != blank -%}
+    <dialog class="dialog dialog--wide" id="{{ size_dialog_id }}" aria-labelledby="{{ size_dialog_id }}-title">
+      <div class="dialog__head">
+        <h2 class="dialog__title" id="{{ size_dialog_id }}-title">{{ size_page.title | escape }}</h2>
+        <button type="button" class="dialog__close" data-dialog-close aria-label="{{ 'products.dialog_close' | t }}">×</button>
+      </div>
+      <div class="dialog__body rte">{{ size_page.content }}</div>
+    </dialog>
+  {%- endif -%}
+
+  {%- if section.settings.show_ask -%}
+    {%- assign ask_form_id = 'AskForm-' | append: section.id -%}
+    <dialog class="dialog" id="{{ ask_dialog_id }}" aria-labelledby="{{ ask_dialog_id }}-title">
+      <div class="dialog__head">
+        <h2 class="dialog__title" id="{{ ask_dialog_id }}-title">{{ 'products.ask.title' | t }}</h2>
+        <button type="button" class="dialog__close" data-dialog-close aria-label="{{ 'products.dialog_close' | t }}">×</button>
+      </div>
+      <div class="dialog__body">
+        {%- form 'contact', id: ask_form_id, class: 'cf', data-ask-form: '' -%}
+          {%- if form.posted_successfully? -%}
+            <span data-dialog-autoopen hidden></span>
+            <p class="dialog__done" role="status">{{ 'products.ask.success' | t }}</p>
+            <button type="button" class="cf__submit" data-dialog-close>{{ 'products.dialog_close' | t }}</button>
+          {%- else -%}
+            {%- if form.errors -%}
+              <span data-dialog-autoopen hidden></span>
+              <div class="cf__error" role="alert">{{ form.errors | default_errors }}</div>
+            {%- endif -%}
+            <p class="dialog__lead">{{ 'products.ask.lead' | t: title: product.title }}</p>
+            <input type="hidden" name="contact[{{ 'products.ask.field_product' | t }}]" value="{{ product.title | escape }}">
+            <input type="hidden" name="contact[{{ 'products.ask.field_variant' | t }}]" value="{{ current_variant.title | escape }}" data-ask-variant>
+            <input type="hidden" name="contact[{{ 'products.ask.field_link' | t }}]" value="{{ request.origin }}{{ product.url }}">
+            <div class="cf__field">
+              <label for="{{ ask_form_id }}-name">{{ 'contact.form.name' | t }}</label>
+              <input type="text" id="{{ ask_form_id }}-name" name="contact[name]" autocomplete="name" required value="{{ form.name }}">
+            </div>
+            <div class="cf__field">
+              <label for="{{ ask_form_id }}-email">{{ 'contact.form.email' | t }}</label>
+              <input type="email" id="{{ ask_form_id }}-email" name="contact[email]" autocomplete="email" spellcheck="false" autocapitalize="off" required value="{{ form.email }}">
+            </div>
+            <div class="cf__field">
+              <label for="{{ ask_form_id }}-body">{{ 'contact.form.message' | t }}</label>
+              <textarea id="{{ ask_form_id }}-body" name="contact[body]" rows="5" required>
+                {%- if form.body != blank -%}{{ form.body }}{%- else -%}{{ 'products.ask.body' | t: title: product.title }}{%- endif -%}
+              </textarea>
+            </div>
+            <button type="submit" class="cf__submit">{{ 'contact.form.send' | t }}</button>
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+    </dialog>
+  {%- endif -%}
 
   <script type="application/json" data-product-json>
     {
@@ -339,6 +415,17 @@
   .product-form__submit:hover:not(:disabled) { background: var(--mid); border-color: var(--mid); }
   .product-form__submit:disabled { background: var(--dim); border-color: var(--dim); cursor: not-allowed; }
   .product-form__error { margin-top: 12px; font-size: 12px; color: var(--error); }
+  .variant-group__guide {
+    margin-left: 14px; padding: 0; font: inherit; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--mid); background: none; border: 0; border-bottom: 1px solid var(--line); cursor: pointer;
+  }
+  .variant-group__guide:hover { color: var(--ink); border-color: var(--ink); }
+  .product-ask {
+    margin-top: 20px; padding: 0 0 2px; cursor: pointer;
+    font-family: var(--f-text); font-size: 11px; font-weight: 300; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--mid); background: none; border: 0; border-bottom: 1px solid var(--line);
+  }
+  .product-ask:hover { color: var(--ink); border-color: var(--ink); }
   .product-meta { margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--line); display: grid; gap: 10px; }
   .product-meta__row { display: flex; gap: 16px; font-size: 12px; font-weight: 300; }
   .product-meta__row dt { min-width: 80px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); }
@@ -362,6 +449,11 @@
   "class": "section-product",
   "max_blocks": 6,
   "settings": [
+    {
+      "type": "page", "id": "size_guide_page", "label": "t:sections.product.settings.size_guide_page.label",
+      "info": "t:sections.product.settings.size_guide_page.info"
+    },
+    { "type": "checkbox", "id": "show_ask", "label": "t:sections.product.settings.show_ask.label", "default": true },
     { "type": "text", "id": "eyebrow", "label": "t:sections.product.settings.eyebrow.label", "default": "TETRAHEDRON · Kolekcja" }
   ],
   "blocks": [

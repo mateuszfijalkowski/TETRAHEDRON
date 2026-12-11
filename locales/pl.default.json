@@ -156,6 +156,18 @@
     }
   },
   "products": {
+    "size_guide": "Tabela rozmiarów",
+    "dialog_close": "Zamknij",
+    "ask": {
+      "open": "Zapytaj o ten produkt",
+      "title": "Zapytaj o produkt",
+      "lead": "Masz pytanie o „{{ title }}” — rozmiar, materiał, czas realizacji? Odpowiemy mailowo.",
+      "body": "Dzień dobry, mam pytanie o „{{ title }}”: ",
+      "success": "Dziękujemy — wiadomość dotarła. Odpowiemy najszybciej, jak to możliwe.",
+      "field_product": "Produkt",
+      "field_variant": "Wariant",
+      "field_link": "Link"
+    },
     "view": "Zobacz",
     "sold_out": "Wyprzedane",
     "unavailable": "Niedostępny",

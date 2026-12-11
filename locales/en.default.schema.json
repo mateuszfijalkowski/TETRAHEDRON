@@ -109,6 +109,17 @@
     }
   },
   "sections": {
+    "related_products": {
+      "name": "Related products",
+      "settings": {
+        "heading": { "label": "Heading" },
+        "limit": { "label": "Number of products" },
+        "fallback_collection": {
+          "label": "Fallback collection",
+          "info": "When Shopify has no recommendations yet, products from this collection are shown. Empty = all products."
+        }
+      }
+    },
     "header": {
       "name": "Header",
       "settings": {
@@ -291,6 +302,13 @@
     "product": {
       "name": "Product",
       "settings": {
+        "size_guide_page": {
+          "label": "Size guide page",
+          "info": "The “Size guide” link appears next to an option named “Rozmiar” or “Size”. Edit the content in Online Store → Pages."
+        },
+        "show_ask": {
+          "label": "Show “Ask about this product”"
+        },
         "eyebrow": {
           "label": "Text above product title"
         }

@@ -1,0 +1,84 @@
+{%- comment -%}
+  Podobne produkty pod kartą produktu.
+  Najpierw pokazuje produkty z kolekcji zapasowej (bez bieżącego produktu), potem theme.js
+  pobiera rekomendacje Shopify (intent=related) i podmienia siatkę, jeśli Shopify coś zwróci.
+  Ta sama sekcja jest renderowana przez adres rekomendacji — wtedy działa gałąź `recommendations`.
+{%- endcomment -%}
+{%- liquid
+  assign limit = section.settings.limit
+  assign base_url = routes.product_recommendations_url
+-%}
+<div
+  class="related"
+  data-related
+  {% if product %}
+    data-url="{{ base_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ limit }}&intent=related"
+  {% endif %}
+>
+  {%- if recommendations.performed? -%}
+    {%- if recommendations.products_count > 0 -%}
+      <h2 class="related__title">{{ section.settings.heading | escape }}</h2>
+      <div class="product-grid related__grid" data-related-grid>
+        {%- for item in recommendations.products -%}
+          <div class="up up-d{{ forloop.index0 | modulo: 4 }}">{% render 'product-card', product: item %}</div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  {%- else -%}
+    {%- liquid
+      assign fallback = section.settings.fallback_collection
+      if fallback == blank
+        assign fallback = collections.all
+      endif
+      assign shown = 0
+    -%}
+    {%- capture cards -%}
+      {%- for item in fallback.products -%}
+        {%- if item.id == product.id -%}{%- continue -%}{%- endif -%}
+        <div class="up up-d{{ shown | modulo: 4 }}">{% render 'product-card', product: item %}</div>
+        {%- assign shown = shown | plus: 1 -%}
+        {%- if shown >= limit -%}{%- break -%}{%- endif -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- if shown > 0 -%}
+      <h2 class="related__title">{{ section.settings.heading | escape }}</h2>
+      <div class="product-grid related__grid" data-related-grid>{{ cards }}</div>
+    {%- endif -%}
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .related { padding: 0 0 120px; }
+  .related:not(:has([data-related-grid])) { display: none; }
+  .related__title {
+    margin-bottom: 40px; padding-top: 48px; border-top: 1px solid var(--line);
+    font-family: var(--f-disp); font-size: clamp(26px, 3.4vw, 38px); font-weight: 400; line-height: 1.1;
+  }
+  .related__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @media (max-width: 900px) { .related__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.related_products.name",
+  "tag": "section",
+  "class": "section-related",
+  "settings": [
+    {
+      "type": "text", "id": "heading", "label": "t:sections.related_products.settings.heading.label",
+      "default": "Zobacz także"
+    },
+    {
+      "type": "range", "id": "limit", "label": "t:sections.related_products.settings.limit.label",
+      "min": 2, "max": 8, "step": 1, "default": 4
+    },
+    {
+      "type": "collection", "id": "fallback_collection",
+      "label": "t:sections.related_products.settings.fallback_collection.label",
+      "info": "t:sections.related_products.settings.fallback_collection.info"
+    }
+  ],
+  "presets": [{ "name": "t:sections.related_products.name" }],
+  "enabled_on": { "templates": ["product"] }
+}
+{% endschema %}
