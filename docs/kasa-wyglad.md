@@ -51,3 +51,9 @@ polski jako domyślny, angielski opublikowany (przełącznik na stronie).
 ## Strona podziękowania i status zamówienia
 Na planie Basic można tam dodać własne bloki (np. podziękowanie od pracowni, link do Instagrama)
 przez aplikacje z rozszerzeniami kasy. Zostawione na etap modernizacji.
+
+## Język sklepu i kasy
+Ustawienia → Języki → „Dodaj język” → Polski (instaluje darmową aplikację Shopify Translate & Adapt) →
+„Opublikuj” → menu „…” przy Polskim → „Ustaw jako domyślny dla domeny”. Wtedy sklep i kasa są po polsku
+pod adresem głównym, a angielski działa pod `/en`. W sklepie deweloperskim zrobione 2026-12-11
+(sprawdzone: `/` ma `lang="pl"`, `/en` ma `lang="en"`).
