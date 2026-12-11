@@ -1,0 +1,76 @@
+{
+  "404": {
+    "title": "404",
+    "not_found": "Nie znaleziono strony.",
+    "back_to_shopping": "Wróć do sklepu"
+  },
+  "blog": {
+    "article_comments": "Komentarze",
+    "article_metadata_html": "{{ date }}, autor: {{ author }}",
+    "comment_form_body": "Komentarz",
+    "comment_form_email": "E-mail",
+    "comment_form_name": "Imię",
+    "comment_form_submit": "Opublikuj",
+    "comment_form_title": "Dodaj komentarz"
+  },
+  "cart": {
+    "checkout": "Przejdź do kasy",
+    "title": "Koszyk",
+    "update": "Aktualizuj",
+    "remove": "Usuń"
+  },
+  "customers": {
+    "login": {
+      "email": "E-mail",
+      "password": "Hasło",
+      "submit": "Zaloguj się",
+      "title": "Logowanie"
+    }
+  },
+  "collections": {
+    "title": "Kolekcje"
+  },
+  "gift_card": {
+    "add_to_apple_wallet": "Dodaj do Apple Wallet",
+    "card": "Karta podarunkowa",
+    "expired": "Ta karta podarunkowa wygasła",
+    "expires_on": "Ważna do {{ expires_on }}",
+    "use_at_checkout": "Użyj tej karty podarunkowej przy zamówieniu"
+  },
+  "password": {
+    "title": "Sklep jest chwilowo niedostępny",
+    "password": "Hasło",
+    "enter": "Wejdź"
+  },
+  "search": {
+    "title": "Wyszukiwanie",
+    "placeholder": "Szukaj produktów, stron i artykułów",
+    "submit": "Szukaj",
+    "no_results_html": "Brak wyników dla {{ terms }}",
+    "results_for_html": "Wyniki dla {{ terms }}: {{ count }}"
+  },
+  "accessibility": {
+    "skip_to_content": "Przejdź do treści",
+    "back_to_top": "Wróć na górę"
+  },
+  "header": {
+    "navigation": "Nawigacja główna",
+    "menu": "Menu",
+    "shop": "Sklep",
+    "cart_count": {
+      "one": "Koszyk, {{ count }} produkt",
+      "few": "Koszyk, {{ count }} produkty",
+      "many": "Koszyk, {{ count }} produktów",
+      "other": "Koszyk, {{ count }} produktu"
+    },
+    "links": {
+      "about": "O mnie",
+      "portfolio": "Portfolio",
+      "studio": "Studio",
+      "contact": "Kontakt"
+    }
+  },
+  "footer": {
+    "copyright": "Wszystkie prawa zastrzeżone. © Sławomir Fijałkowski"
+  }
+}

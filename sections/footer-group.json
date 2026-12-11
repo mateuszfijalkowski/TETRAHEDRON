@@ -14,8 +14,11 @@
     "footer": {
       "type": "footer",
       "settings": {
+        "wordmark": "TETRAHEDRON",
+        "show_social": true,
         "menu": "",
-        "show_payment_icons": true
+        "copyright": "",
+        "show_payment_icons": false
       }
     }
   },

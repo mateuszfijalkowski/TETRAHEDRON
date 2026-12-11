@@ -1,0 +1,26 @@
+{%- comment -%}
+  Linki do serwisów społecznościowych z: Ustawienia motywu → Media społecznościowe.
+  - style: 'icons' (ikony) lub 'text' (nazwy serwisów)
+  - class: klasa CSS linku
+{%- endcomment -%}
+{%- liquid
+  assign networks = 'instagram,linkedin,pinterest' | split: ','
+  assign names = 'Instagram,LinkedIn,Pinterest' | split: ','
+-%}
+{%- for network in networks -%}
+  {%- liquid
+    case network
+      when 'instagram'
+        assign url = settings.social_instagram_link
+      when 'linkedin'
+        assign url = settings.social_linkedin_link
+      when 'pinterest'
+        assign url = settings.social_pinterest_link
+    endcase
+  -%}
+  {%- if url != blank -%}
+    <a class="{{ class }}" href="{{ url }}" target="_blank" rel="noopener"{% if style != 'text' %} aria-label="{{ names[forloop.index0] }}" title="{{ names[forloop.index0] }}"{% endif %}>
+      {%- if style == 'text' -%}{{ names[forloop.index0] }}{%- else -%}{% render 'icon-social', icon: network %}{%- endif -%}
+    </a>
+  {%- endif -%}
+{%- endfor -%}

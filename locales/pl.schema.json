@@ -1,0 +1,130 @@
+{
+  "general": {
+    "404": "Nie znaleziono",
+    "article": "Artykuł",
+    "block": "Blok",
+    "blog": "Blog",
+    "cart": "Koszyk",
+    "collection": "Kolekcja",
+    "collections": "Kolekcje",
+    "collection_card": "Karta kolekcji",
+    "collections_grid": "Siatka kolekcji",
+    "colors": "Kolory",
+    "column": "Kolumna",
+    "content": "Treść",
+    "custom_section": "Sekcja niestandardowa",
+    "fonts": "Czcionki",
+    "footer": "Stopka",
+    "group": "Grupa",
+    "header": "Nagłówek",
+    "layout": "Układ",
+    "main": "Główna",
+    "page": "Strona",
+    "password": "Hasło",
+    "primary": "Podstawowa",
+    "product": "Produkt",
+    "row": "Wiersz",
+    "search": "Wyszukiwanie",
+    "secondary": "Dodatkowa",
+    "section": "Sekcja",
+    "settings": "Ustawienia",
+    "sidebar": "Pasek boczny",
+    "text": "Tekst",
+    "theme": "Motyw",
+    "typography": "Typografia"
+  },
+  "labels": {
+    "alignment": "Wyrównanie",
+    "background": "Tło",
+    "foreground": "Tekst",
+    "grid_gap": "Odstęp siatki",
+    "grid_item_width": "Szerokość elementu siatki",
+    "input_corner_radius": "Zaokrąglenie pól",
+    "layout_direction": "Kierunek układu",
+    "menu": "Menu",
+    "padding": "Odstęp wewnętrzny",
+    "page_margin": "Margines strony",
+    "page_width": "Szerokość strony",
+    "show_payment_icons": "Pokaż ikony płatności",
+    "text_style": "Styl tekstu",
+    "text": "Tekst"
+  },
+  "options": {
+    "alignment": {
+      "left": "Do lewej",
+      "center": "Do środka",
+      "right": "Do prawej"
+    },
+    "direction": {
+      "horizontal": "Poziomo",
+      "vertical": "Pionowo"
+    },
+    "page_width": {
+      "narrow": "Wąska",
+      "wide": "Szeroka"
+    },
+    "size": {
+      "large": "Duży",
+      "small": "Mały"
+    },
+    "text_style": {
+      "title": "Tytuł",
+      "subtitle": "Podtytuł",
+      "normal": "Zwykły tekst"
+    }
+  },
+  "settings": {
+    "colors": {
+      "name": "Kolory",
+      "info": "Kolory projektu TETRAHEDRON. Linie i obramowania używają koloru tekstu z 10% krycia.",
+      "bg": "Tło",
+      "ink": "Tekst i akcenty",
+      "mid": "Tekst pomocniczy",
+      "dim": "Etykiety i podpisy"
+    },
+    "layout": {
+      "name": "Układ",
+      "page_width": "Maksymalna szerokość treści",
+      "page_width_narrow": "Wąska",
+      "page_width_wide": "Szeroka",
+      "page_margin": "Margines boczny (komputer)"
+    },
+    "brand": {
+      "name": "Logo i udostępnianie",
+      "favicon": "Ikona strony (favicon)",
+      "favicon_info": "Kwadratowy obraz, min. 64 × 64 px.",
+      "share_image": "Domyślny obraz udostępniania",
+      "share_image_info": "Pokazywany na Facebooku, LinkedInie itp., gdy strona nie ma własnego zdjęcia. Zalecany rozmiar 1200 × 630 px."
+    },
+    "social": {
+      "name": "Media społecznościowe"
+    }
+  },
+  "sections": {
+    "header": {
+      "name": "Nagłówek",
+      "settings": {
+        "menus_info": "Menu edytujesz w: Sklep online → Nawigacja. Jeśli nie wybierzesz menu, pokażą się domyślne linki do sekcji strony głównej.",
+        "menu_left": "Menu po lewej",
+        "menu_right": "Menu po prawej",
+        "shop_header": "Sklep",
+        "shop_label": "Tekst linku do sklepu",
+        "shop_link": "Link do sklepu",
+        "show_cart": "Pokaż ikonę koszyka",
+        "show_social": "Pokaż ikony mediów społecznościowych"
+      }
+    },
+    "footer": {
+      "name": "Stopka",
+      "settings": {
+        "wordmark": "Nazwa w stopce",
+        "show_social": "Pokaż linki do mediów społecznościowych",
+        "menu": "Menu",
+        "menu_info": "Jeśli nie wybierzesz menu, pokażą się zasady sklepu (Ustawienia → Zasady).",
+        "copyright": "Tekst praw autorskich",
+        "copyright_info": "Bieżący rok dodaje się automatycznie. Zostaw puste, aby użyć tekstu domyślnego.",
+        "show_payment_icons": "Pokaż ikony płatności"
+      }
+    }
+  }
+}
