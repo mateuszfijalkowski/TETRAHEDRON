@@ -151,6 +151,10 @@
   },
   "products": {
     "size_guide": "Size guide",
+    "made_to_order": {
+      "title": "Made to order",
+      "text": "This piece is made to your specifications, so the 14-day right of withdrawal does not apply. Your statutory complaint rights are not affected."
+    },
     "dialog_close": "Close",
     "ask": {
       "open": "Ask about this product",
