@@ -56,7 +56,23 @@
   </label>
 
   {%- if ok -%}
-    <p class="delivery__hint">{{ 'cart.delivery.checkout_hint' | t: method: method }}</p>
+    {%- comment -%}
+      Atrybut zawsze ma polską nazwę stawki, a kasa pokazuje ją w języku klienta
+      (tłumaczenie stawek: scripts/content/translations-en.json) — w podpowiedzi nazwa z locales.
+    {%- endcomment -%}
+    {%- liquid
+      case method
+        when m_locker
+          assign rate_name = 'cart.delivery.rate.locker' | t
+        when m_courier
+          assign rate_name = 'cart.delivery.rate.courier' | t
+        when m_eu
+          assign rate_name = 'cart.delivery.rate.courier_eu' | t
+        else
+          assign rate_name = method
+      endcase
+    -%}
+    <p class="delivery__hint">{{ 'cart.delivery.checkout_hint' | t: method: rate_name }}</p>
   {%- elsif method == m_locker -%}
     <p class="delivery__hint delivery__hint--todo" data-delivery-todo>{{ 'cart.delivery.locker_required' | t }}</p>
   {%- else -%}

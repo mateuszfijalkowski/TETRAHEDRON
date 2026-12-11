@@ -3,7 +3,9 @@
     "title": "404",
     "not_found": "Nie znaleziono strony.",
     "back_to_shopping": "Zobacz kolekcję",
-    "home": "Strona główna"
+    "home": "Strona główna",
+    "heading": "Tej strony tu nie ma",
+    "text": "Adres mógł się zmienić albo strona została usunięta. Zajrzyj do kolekcji lub wróć na stronę główną."
   },
   "blog": {
     "article_comments": "Komentarze",
@@ -50,7 +52,12 @@
       "courier_eu_desc": "Kraje Unii Europejskiej",
       "required": "Wybierz sposób dostawy, aby przejść do kasy.",
       "locker_required": "Wybierz paczkomat, aby przejść do kasy.",
-      "checkout_hint": "W kasie zaznacz tę samą dostawę: „{{ method }}”."
+      "checkout_hint": "W kasie zaznacz tę samą dostawę: „{{ method }}”.",
+      "rate": {
+        "locker": "Paczkomat InPost",
+        "courier": "Kurier",
+        "courier_eu": "Kurier — Unia Europejska"
+      }
     }
   },
   "customers": {
@@ -70,6 +77,16 @@
       "other": "{{ count }} obiektu"
     },
     "sort": "Sortuj",
+    "sort_options": {
+      "manual": "Polecane",
+      "best_selling": "Najpopularniejsze",
+      "title_ascending": "Nazwa A–Z",
+      "title_descending": "Nazwa Z–A",
+      "price_ascending": "Cena rosnąco",
+      "price_descending": "Cena malejąco",
+      "created_descending": "Najnowsze",
+      "created_ascending": "Najstarsze"
+    },
     "filters": {
       "all": "Wszystko",
       "title": "Filtry",
@@ -95,7 +112,9 @@
     "password": "Hasło",
     "enter": "Wejdź",
     "owner": "Wejście dla właściciela",
-    "error": "Nieprawidłowe hasło."
+    "error": "Nieprawidłowe hasło.",
+    "heading": "Wkrótce otwarcie",
+    "text": "Przygotowujemy nową odsłonę pracowni i sklepu TETRAHEDRON."
   },
   "search": {
     "title": "Wyszukiwanie",

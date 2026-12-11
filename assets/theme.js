@@ -665,6 +665,8 @@
       if (active && root.contains(active) && active.name) {
         focusSel = `[name="${CSS.escape(active.name)}"]`;
         if (active.type === 'checkbox') focusSel += `[value="${CSS.escape(active.value)}"]`;
+        // po wyborze sortowania lista się zamyka — fokus wraca na jej przycisk
+        if (active.closest('[data-sort-menu]')) focusSel = '[data-sort-menu] > summary';
       }
       root.replaceChildren(...fresh.childNodes);
       if (panelOpen) root.querySelector('[data-filters-more]')?.setAttribute('open', '');
@@ -699,15 +701,19 @@
     e.preventDefault();
     renderCollection(link.href);
   });
+  // Panel „Filtry” i lista sortowania: klik obok albo Escape zamyka (otwarcie jednego zamyka drugi).
+  const MENUS = '[data-filters-more][open], [data-sort-menu][open]';
   document.addEventListener('click', (e) => {
-    const panel = document.querySelector('[data-filters-more][open]');
-    if (panel && !panel.contains(e.target)) panel.removeAttribute('open');
+    document.querySelectorAll(MENUS).forEach((panel) => {
+      if (!panel.contains(e.target)) panel.removeAttribute('open');
+    });
   });
   document.addEventListener('keydown', (e) => {
-    const panel = document.querySelector('[data-filters-more][open]');
-    if (e.key !== 'Escape' || !panel) return;
-    panel.removeAttribute('open');
-    panel.querySelector('summary')?.focus();
+    if (e.key !== 'Escape') return;
+    document.querySelectorAll(MENUS).forEach((panel) => {
+      panel.removeAttribute('open');
+      panel.querySelector('summary')?.focus();
+    });
   });
   window.addEventListener('popstate', () => {
     if (document.querySelector('[data-collection]')) renderCollection(window.location.href, false);
