@@ -58,7 +58,20 @@
         "courier": "Kurier",
         "courier_eu": "Kurier — Unia Europejska"
       }
-    }
+    },
+    "steps": {
+      "cart": "Koszyk",
+      "delivery": "Dostawa",
+      "payment": "Płatność"
+    },
+    "free": {
+      "done": "Masz darmową dostawę w Polsce.",
+      "missing_html": "Do darmowej dostawy w Polsce brakuje <b>{{ amount }}</b>."
+    },
+    "empty_title_html": "Koszyk jest <em>pusty.</em>",
+    "empty_text": "Zajrzyj do sklepu i wybierz coś z obiektów z pracowni.",
+    "eyebrow": "Twoje zamówienie",
+    "summary": "Podsumowanie"
   },
   "customers": {
     "login": {
@@ -114,7 +127,12 @@
     "owner": "Wejście dla właściciela",
     "error": "Nieprawidłowe hasło.",
     "heading": "Wkrótce otwarcie",
-    "text": "Przygotowujemy nową odsłonę pracowni i sklepu TETRAHEDRON."
+    "text": "Przygotowujemy nową odsłonę pracowni i sklepu TETRAHEDRON.",
+    "email": "Twój e-mail",
+    "signup": "Zapisz",
+    "signup_done": "Dziękujemy — napiszemy w dniu otwarcia sklepu.",
+    "signup_error": "Sprawdź adres e-mail i spróbuj ponownie.",
+    "consent": "Zapisując się, zgadzasz się na wiadomości e-mail od TETRAHEDRON. Możesz się wypisać w każdej chwili."
   },
   "search": {
     "title": "Wyszukiwanie",
@@ -127,7 +145,8 @@
       "few": "{{ count }} wyniki",
       "many": "{{ count }} wyników",
       "other": "{{ count }} wyniku"
-    }
+    },
+    "for": "dla „{{ terms }}”"
   },
   "accessibility": {
     "skip_to_content": "Przejdź do treści",
@@ -220,5 +239,8 @@
     "zoom_hint": "Kliknij zdjęcie, aby powiększyć",
     "view_object": "Zobacz obiekt",
     "related_all": "Cały sklep"
+  },
+  "general": {
+    "info_pages": "Strony informacyjne"
   }
 }

@@ -1,12 +1,9 @@
 {%- comment -%}
   Wyszukiwarka: produkty jako karty, strony i artykuły jako lista.
 {%- endcomment -%}
-<div class="shop-page">
-  <div class="shop-page__header">
+<div class="shop-page search-page">
+  <div class="shop-page__header search-page__header">
     <h1 class="shop-page__title">{{ 'search.title' | t }}</h1>
-    {%- if search.performed -%}
-      <span class="shop-page__count">{{ 'search.count' | t: count: search.results_count }}</span>
-    {%- endif -%}
   </div>
 
   <form action="{{ routes.search_url }}" method="get" role="search" class="search-form">
@@ -21,8 +18,15 @@
       placeholder="{{ 'search.placeholder' | t }}"
       autocomplete="off"
     >
-    <button type="submit" class="button">{{ 'search.submit' | t }}</button>
+    <button type="submit" class="search-form__submit">{{ 'search.submit' | t }} <span aria-hidden="true">↵</span></button>
   </form>
+
+  {%- if search.performed -%}
+    <p class="search-page__sum">
+      <b>{{ 'search.count' | t: count: search.results_count }}</b>
+      {%- if search.terms != blank %} {{ 'search.for' | t: terms: search.terms }}{% endif -%}
+    </p>
+  {%- endif -%}
 
   {%- if search.performed -%}
     {%- if search.results_count == 0 -%}
@@ -60,19 +64,38 @@
 </div>
 
 {% stylesheet %}
-  .search-form { display: flex; gap: 12px; max-width: 640px; margin-bottom: 64px; }
-  .search-form__input {
-    flex: 1; min-width: 0; padding: 14px 16px;
-    font: inherit; font-size: 14px; font-weight: 300; color: var(--ink);
-    background: transparent; border: 1px solid var(--line); border-radius: 0;
+  /* Wyszukiwarka (J): duże pole z bursztynowym podkreśleniem */
+  .search-page__header { margin-bottom: 32px; padding-bottom: 0; border-bottom: 0; }
+  .search-form {
+    display: flex; align-items: center; gap: 16px; max-width: 760px; margin-bottom: 20px;
+    border-bottom: 2px solid var(--ink); transition: border-color 0.3s;
   }
-  .search-form__input:focus { outline: none; border-color: var(--ink); }
+  .search-form:focus-within { border-color: var(--accent); }
+  .search-form__input {
+    flex: 1; min-width: 0; padding: 14px 0;
+    font-family: var(--f-disp); font-size: clamp(24px, 3vw, 34px); font-weight: 400; color: var(--ink);
+    background: transparent; border: 0; border-radius: 0; -webkit-appearance: none; appearance: none;
+  }
+  .search-form__input::placeholder { color: var(--dim); }
+  .search-form__input:focus { outline: none; }
+  .search-form__input::-webkit-search-cancel-button { display: none; }
+  .search-form__submit {
+    flex: none; padding: 8px 0; background: none; border: 0; cursor: pointer;
+    font-family: var(--f-text); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mid);
+    transition: color 0.3s;
+  }
+  .search-form__submit:hover, .search-form:focus-within .search-form__submit { color: var(--accent); }
+  .search-page__sum { margin-bottom: 48px; font-size: 14px; font-weight: 300; color: var(--mid); }
+  .search-page__sum b { font-weight: 400; color: var(--accent); }
+  .search-page .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; padding: 0; }
+  @media (max-width: 1000px) { .search-page .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 480px) { .search-page .product-grid { grid-template-columns: 1fr; } }
   .search-links { margin-top: 64px; border-top: 1px solid var(--line); }
   .search-links a {
     display: block; padding: 18px 0; border-bottom: 1px solid var(--line);
     font-size: 14px; font-weight: 300; letter-spacing: 0.04em; color: var(--ink); text-decoration: none;
   }
-  .search-links a:hover { color: var(--mid); }
+  .search-links a:hover { color: var(--accent); }
 {% endstylesheet %}
 
 {% schema %}

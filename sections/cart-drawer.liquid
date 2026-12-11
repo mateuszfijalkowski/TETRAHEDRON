@@ -8,13 +8,16 @@
     <div class="drawer__header">
       <h2 class="drawer__title" id="CartDrawer-title">
         {{- 'cart.title' | t -}}
-        {%- if cart.item_count > 0 %} <span class="drawer__count">({{ cart.item_count }})</span>{% endif -%}
+        {%- if cart.item_count > 0 %}<sup class="drawer__count">{{ cart.item_count }}</sup>{% endif -%}
       </h2>
       <button type="button" class="drawer__close" data-drawer-close aria-label="{{ 'cart.close' | t }}">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
       </button>
     </div>
 
+    {%- if cart.item_count > 0 -%}
+      <div class="drawer__progress">{% render 'cart-progress', step: 1 %}</div>
+    {%- endif -%}
     <p class="cart-error" role="alert" data-cart-error hidden></p>
     {%- if cart.item_count > 0 -%}
       <ul class="drawer__lines" role="list">
@@ -34,12 +37,17 @@
           Panel boczny pokazuje tylko produkty. Dostawę (paczkomat / kurier) klient wybiera
           na stronie koszyka — tam też są przycisk kasy i szybkie płatności.
         {%- endcomment -%}
-        <a href="{{ routes.cart_url }}#delivery" class="cart-summary__checkout">{{ 'cart.next' | t }}</a>
+        <a href="{{ routes.cart_url }}#delivery" class="btn-amber cart-summary__checkout">
+          {{- 'cart.next' | t }} <span class="btn-amber__arrow" aria-hidden="true">→</span>
+        </a>
       </div>
     {%- else -%}
       <div class="drawer__empty">
-        <p>{{ 'cart.empty' | t }}</p>
-        <a href="{{ routes.all_products_collection_url }}" class="cart-summary__link">{{ 'cart.continue' | t }} →</a>
+        <p class="cart-empty__title">{{ 'cart.empty_title_html' | t }}</p>
+        <p class="cart-empty__text">{{ 'cart.empty_text' | t }}</p>
+        <a href="{{ routes.all_products_collection_url }}" class="btn-amber cart-empty__btn">
+          {{- 'header.shop' | t }} <span class="btn-amber__arrow" aria-hidden="true">→</span>
+        </a>
       </div>
     {%- endif -%}
   </aside>
@@ -67,12 +75,14 @@
     display: flex; align-items: center; justify-content: space-between;
     height: var(--nav-h); padding: 0 24px; flex: none; border-bottom: 1px solid var(--line);
   }
-  .drawer__title { font-family: var(--f-disp); font-size: 22px; font-weight: 400; }
-  .drawer__count { font-family: var(--f-text); font-size: 13px; font-weight: 300; color: var(--mid); }
+  .drawer__title { font-family: var(--f-disp); font-size: 26px; font-weight: 400; }
+  .drawer__count { margin-left: 4px; font-family: var(--f-text); font-size: 12px; font-weight: 400; color: var(--accent); }
+  .drawer__progress { flex: none; padding: 4px 24px 16px; border-bottom: 1px solid var(--line); }
   .drawer__close { display: flex; padding: 8px; margin-right: -8px; background: none; border: none; cursor: pointer; color: var(--ink); }
   .drawer__lines { flex: 1; overflow-y: auto; list-style: none; padding: 0 24px; }
   .drawer__footer { flex: none; padding: 20px 24px 24px; border-top: 1px solid var(--line); }
-  .drawer__empty { display: grid; gap: 20px; justify-items: start; padding: 40px 24px; font-size: 14px; font-weight: 300; color: var(--mid); }
+  .drawer__empty { display: grid; gap: 14px; justify-items: start; padding: 48px 24px; }
+  .drawer__footer .cart-summary__checkout { margin-top: 4px; }
   body.drawer-open { overflow: hidden; }
   @media (prefers-reduced-motion: reduce) {
     .drawer__panel, .drawer__backdrop { transition: none; }

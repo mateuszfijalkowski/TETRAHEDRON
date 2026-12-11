@@ -109,6 +109,11 @@
       "token": "InPost Geowidget token",
       "token_info": "From the InPost account (Manager Paczek → My account → API → Geowidget), bound to the store domain. Without a token, customers type the locker code.",
       "sandbox": "Sandbox token"
+    },
+    "cart": {
+      "name": "Cart",
+      "free_shipping_threshold": "Free delivery threshold in Poland (PLN)",
+      "free_shipping_threshold_info": "The cart bar shows how much is missing for free delivery. Use the same amount as in Settings → Shipping and delivery. 0 = bar hidden."
     }
   },
   "sections": {
@@ -439,7 +444,19 @@
       }
     },
     "page": {
-      "name": "Page"
+      "name": "Page",
+      "settings": {
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "show_toc": {
+          "label": "Show information pages list"
+        },
+        "menu": {
+          "label": "List menu",
+          "info": "Empty = store policies (Settings → Policies)."
+        }
+      }
     },
     "search": {
       "name": "Search"
@@ -458,6 +475,10 @@
         },
         "show_contact": {
           "label": "Show store e-mail"
+        },
+        "show_signup": {
+          "label": "Show opening notification signup",
+          "info": "Emails go to Customers with the “newsletter” tag and email marketing consent."
         }
       }
     },

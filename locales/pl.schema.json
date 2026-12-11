@@ -109,6 +109,11 @@
       "token": "Token Geowidget InPost",
       "token_info": "Z konta InPost (Manager Paczek → Moje konto → API → Geowidget), przypisany do domeny sklepu. Bez tokenu klient wpisuje kod paczkomatu ręcznie.",
       "sandbox": "Token testowy (sandbox)"
+    },
+    "cart": {
+      "name": "Koszyk",
+      "free_shipping_threshold": "Próg darmowej dostawy w Polsce (zł)",
+      "free_shipping_threshold_info": "Pasek w koszyku pokazuje, ile brakuje do darmowej dostawy. Wpisz tę samą kwotę co w Ustawienia → Wysyłka i dostawa. 0 = pasek ukryty."
     }
   },
   "sections": {
@@ -439,7 +444,19 @@
       }
     },
     "page": {
-      "name": "Strona"
+      "name": "Strona",
+      "settings": {
+        "eyebrow": {
+          "label": "Nadtytuł"
+        },
+        "show_toc": {
+          "label": "Pokaż spis stron informacyjnych"
+        },
+        "menu": {
+          "label": "Menu spisu",
+          "info": "Puste = polityki sklepu (Ustawienia → Zasady)."
+        }
+      }
     },
     "search": {
       "name": "Wyszukiwarka"
@@ -458,6 +475,10 @@
         },
         "show_contact": {
           "label": "Pokaż e-mail sklepu"
+        },
+        "show_signup": {
+          "label": "Pokaż zapis na wiadomość o otwarciu",
+          "info": "Adresy trafiają do Klienci z tagiem „newsletter” i zgodą na marketing e-mail."
         }
       }
     },

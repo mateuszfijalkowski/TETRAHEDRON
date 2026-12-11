@@ -13,12 +13,14 @@
   endif
 -%}
 <div class="shop-page notfound">
-  <p class="notfound__code" aria-hidden="true">404</p>
+  <p class="notfound__code" aria-hidden="true">4<em>0</em>4</p>
   <h1 class="notfound__title">{{ heading }}</h1>
   <p class="notfound__text">{{ text }}</p>
   <div class="notfound__actions">
-    <a href="{{ routes.root_url }}" class="button">{{ '404.home' | t }}</a>
-    <a href="{{ routes.all_products_collection_url }}" class="button button--ghost">{{ '404.back_to_shopping' | t }}</a>
+    <a href="{{ routes.all_products_collection_url }}" class="btn-amber notfound__btn">
+      {{- 'header.shop' | t }} <span class="btn-amber__arrow" aria-hidden="true">→</span>
+    </a>
+    <a href="{{ routes.root_url }}" class="btn-outline notfound__btn">{{ '404.home' | t }}</a>
   </div>
 </div>
 
@@ -28,8 +30,11 @@
     font-family: var(--f-disp); font-size: clamp(96px, 18vw, 200px); line-height: 0.9;
     color: transparent; -webkit-text-stroke: 1px var(--dim);
   }
+  .notfound__code em { font-style: normal; -webkit-text-stroke-color: var(--accent); }
+  @supports not (-webkit-text-stroke: 1px black) { .notfound__code { color: var(--dim); } .notfound__code em { color: var(--accent); } }
   .notfound__title { margin-top: 24px; font-family: var(--f-disp); font-size: clamp(26px, 4vw, 40px); font-weight: 400; }
-  .notfound__text { max-width: 440px; margin-top: 14px; font-size: 14px; font-weight: 300; line-height: 1.7; color: var(--mid); }
+  .notfound__text { max-width: 460px; margin-top: 14px; font-size: 15px; font-weight: 300; line-height: 1.7; color: var(--mid); }
+  .notfound__btn { height: 56px; padding: 0 36px; }
   .notfound__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 40px; }
 {% endstylesheet %}
 
