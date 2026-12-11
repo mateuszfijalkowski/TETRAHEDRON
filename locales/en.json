@@ -58,7 +58,20 @@
         "courier": "Courier",
         "courier_eu": "Courier — European Union"
       }
-    }
+    },
+    "steps": {
+      "cart": "Cart",
+      "delivery": "Delivery",
+      "payment": "Payment"
+    },
+    "free": {
+      "done": "You have free delivery in Poland.",
+      "missing_html": "Add <b>{{ amount }}</b> more for free delivery in Poland."
+    },
+    "empty_title_html": "Your cart is <em>empty.</em>",
+    "empty_text": "Visit the shop and pick something from the studio.",
+    "eyebrow": "Your order",
+    "summary": "Summary"
   },
   "customers": {
     "login": {
@@ -112,7 +125,12 @@
     "owner": "Owner access",
     "error": "Incorrect password.",
     "heading": "Opening soon",
-    "text": "We are preparing a new edition of the TETRAHEDRON studio and shop."
+    "text": "We are preparing a new edition of the TETRAHEDRON studio and shop.",
+    "email": "Your email",
+    "signup": "Notify me",
+    "signup_done": "Thank you — we will write when the shop opens.",
+    "signup_error": "Check your email address and try again.",
+    "consent": "By signing up you agree to receive emails from TETRAHEDRON. You can unsubscribe at any time."
   },
   "search": {
     "title": "Search",
@@ -123,7 +141,8 @@
     "count": {
       "one": "{{ count }} result",
       "other": "{{ count }} results"
-    }
+    },
+    "for": "for “{{ terms }}”"
   },
   "accessibility": {
     "skip_to_content": "Skip to content",
@@ -214,5 +233,8 @@
     "zoom_hint": "Click the image to zoom",
     "view_object": "View object",
     "related_all": "Shop all"
+  },
+  "general": {
+    "info_pages": "Information pages"
   }
 }

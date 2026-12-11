@@ -125,6 +125,18 @@
     ]
   },
   {
+    "name": "t:settings.cart.name",
+    "settings": [
+      {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "t:settings.cart.free_shipping_threshold",
+        "info": "t:settings.cart.free_shipping_threshold_info",
+        "default": 500
+      }
+    ]
+  },
+  {
     "name": "t:settings.inpost.name",
     "settings": [
       {

@@ -1,0 +1,48 @@
+{%- comment -%}
+  Kroki zakupu i pasek darmowej dostawy (panel boczny i strona koszyka).
+  1 Koszyk = panel boczny, 2 Dostawa = strona koszyka (wybór paczkomatu / kuriera), 3 Płatność = kasa Shopify.
+  Parametr: step (1 lub 2).
+  Próg darmowej dostawy: Ustawienia motywu → Koszyk (ten sam co w Ustawienia → Wysyłka i dostawa).
+  Pasek pokazujemy tylko w walucie sklepu — próg jest w złotych.
+{%- endcomment -%}
+<ol class="cart-steps" role="list">
+  <li class="cart-steps__item{% if step == 1 %} is-current{% else %} is-done{% endif %}"{% if step == 1 %} aria-current="step"{% endif %}>
+    <span class="cart-steps__n" aria-hidden="true">{% if step == 1 %}1{% else %}✓{% endif %}</span>
+    {{- 'cart.steps.cart' | t -}}
+  </li>
+  <li class="cart-steps__item{% if step == 2 %} is-current{% endif %}"{% if step == 2 %} aria-current="step"{% endif %}>
+    <span class="cart-steps__n" aria-hidden="true">2</span>
+    {%- if step == 1 -%}
+      <a href="{{ routes.cart_url }}#delivery">{{ 'cart.steps.delivery' | t }}</a>
+    {%- else -%}
+      {{- 'cart.steps.delivery' | t -}}
+    {%- endif -%}
+  </li>
+  <li class="cart-steps__item">
+    <span class="cart-steps__n" aria-hidden="true">3</span>
+    {{- 'cart.steps.payment' | t -}}
+  </li>
+</ol>
+
+{%- liquid
+  assign threshold = settings.free_shipping_threshold | default: 0 | times: 100
+  assign show_bar = false
+  if threshold > 0 and cart.requires_shipping and cart.currency.iso_code == shop.currency
+    assign show_bar = true
+  endif
+-%}
+{%- if show_bar -%}
+  {%- liquid
+    assign missing = threshold | minus: cart.total_price
+    assign pct = cart.total_price | times: 100 | divided_by: threshold | at_most: 100
+  -%}
+  <div class="free-bar{% if missing <= 0 %} is-done{% endif %}">
+    {%- if missing <= 0 -%}
+      <p><b aria-hidden="true">✓</b> {{ 'cart.free.done' | t }}</p>
+    {%- else -%}
+      {%- assign missing_money = missing | money -%}
+      <p>{{ 'cart.free.missing_html' | t: amount: missing_money }}</p>
+      <span class="free-bar__track" aria-hidden="true"><span style="width: {{ pct }}%"></span></span>
+    {%- endif -%}
+  </div>
+{%- endif -%}
