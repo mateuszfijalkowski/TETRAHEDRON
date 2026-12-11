@@ -299,6 +299,26 @@
     },
     "cart_drawer": {
       "name": "Cart drawer"
+    },
+    "notfound": {
+      "name": "404 page",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Text"
+        }
+      }
+    },
+    "page": {
+      "name": "Page"
+    },
+    "search": {
+      "name": "Search"
+    },
+    "collections": {
+      "name": "Collection list"
     }
   }
 }
