@@ -57,6 +57,45 @@
   };
   initReveal();
 
+  // ── Bursztynowy przycisk: wnętrze bursztynu odsłaniane w miejscu kursora
+  document.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const btn = e.target instanceof Element && e.target.closest('.btn-amber');
+    if (!btn) return;
+    const r = btn.getBoundingClientRect();
+    btn.style.setProperty('--amb-x', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+    btn.style.setProperty('--amb-y', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+  }, { passive: true });
+
+  // ── Pływający „Sklep”: widoczny, gdy na ekranie nie ma hero ani sekcji sklepu
+  let floatIo = null;
+  const initFloatShop = () => {
+    floatIo?.disconnect();
+    const btn = document.querySelector('[data-float-shop]');
+    const zones = document.querySelectorAll('[data-float-hide]');
+    if (!btn || !('IntersectionObserver' in window)) return;
+    const seen = new Set();
+    floatIo = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
+      btn.classList.toggle('is-visible', seen.size === 0);
+    }, { threshold: 0, rootMargin: "-" + ($("nav")?.offsetHeight || 60) + "px 0px 0px 0px" }); // część pod nagłówkiem się nie liczy
+    zones.forEach((z) => floatIo.observe(z));
+  };
+  initFloatShop();
+  document.addEventListener('shopify:section:load', initFloatShop);
+
+  // ── Gablota w sekcji sklepu: najechanie / fokus na wierszu podmienia duże zdjęcie
+  const showcasePick = (e) => {
+    const row = e.target instanceof Element && e.target.closest('[data-showcase] [data-row]');
+    if (!row) return;
+    const box = row.closest('[data-showcase]');
+    const i = row.dataset.row;
+    box.querySelectorAll('[data-row]').forEach((r) => r.classList.toggle('is-active', r.dataset.row === i));
+    box.querySelectorAll('[data-i]').forEach((img) => img.classList.toggle('is-active', img.dataset.i === i));
+  };
+  document.addEventListener('pointerover', showcasePick, { passive: true });
+  document.addEventListener('focusin', showcasePick);
+
   // ── Portfolio: filtr kategorii
   document.addEventListener('click', (e) => {
     const pill = e.target.closest('[data-filter]');

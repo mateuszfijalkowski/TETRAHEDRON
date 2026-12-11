@@ -80,7 +80,10 @@
       "bg": "Tło",
       "ink": "Tekst i akcenty",
       "mid": "Tekst pomocniczy",
-      "dim": "Etykiety i podpisy"
+      "dim": "Etykiety i podpisy",
+      "accent": "Bursztyn — przyciski i akcenty",
+      "accent_info": "Kolor przycisków „Sklep” i wyróżnień w nagłówkach.",
+      "accent_light": "Bursztyn na ciemnym tle"
     },
     "layout": {
       "name": "Układ",
@@ -112,8 +115,12 @@
     "related_products": {
       "name": "Podobne produkty",
       "settings": {
-        "heading": { "label": "Nagłówek" },
-        "limit": { "label": "Liczba produktów" },
+        "heading": {
+          "label": "Nagłówek"
+        },
+        "limit": {
+          "label": "Liczba produktów"
+        },
         "fallback_collection": {
           "label": "Kolekcja zapasowa",
           "info": "Gdy Shopify nie ma jeszcze rekomendacji, pokazujemy produkty z tej kolekcji. Puste = wszystkie produkty."
@@ -180,6 +187,25 @@
         "heading": {
           "label": "Ukryty nagłówek H1 (SEO)",
           "info": "Niewidoczny, ale czytany przez wyszukiwarki i czytniki ekranu."
+        },
+        "subtitle": {
+          "label": "Podtytuł pod podpisem"
+        },
+        "animate_signature": {
+          "label": "Podpis pisany piórem (animacja)"
+        },
+        "portfolio_label": {
+          "label": "Tekst linku do portfolio"
+        },
+        "cta_label": {
+          "label": "Tekst przycisku sklepu"
+        },
+        "cta_link": {
+          "label": "Link przycisku sklepu",
+          "info": "Puste = wszystkie produkty."
+        },
+        "show_float": {
+          "label": "Pływający przycisk „Sklep” w rogu ekranu"
         }
       }
     },
@@ -216,7 +242,13 @@
         },
         "collection": {
           "label": "Kolekcja",
-          "info": "Pokazywane są 4 pierwsze produkty. Puste = wszystkie produkty."
+          "info": "Puste = produkty z zaznaczonym polem „Pokaż na stronie głównej” (kolekcja „Strona główna”), a gdy takich nie ma — najnowsze produkty."
+        },
+        "eyebrow": {
+          "label": "Nadtytuł"
+        },
+        "limit": {
+          "label": "Liczba produktów"
         }
       }
     },
@@ -364,6 +396,28 @@
         },
         "show_contact": {
           "label": "Pokaż e-mail sklepu"
+        }
+      }
+    },
+    "page_tiles": {
+      "name": "Kafelki nawigacji",
+      "blocks": {
+        "tile": {
+          "name": "Kafelek"
+        }
+      },
+      "settings": {
+        "title": {
+          "label": "Tytuł"
+        },
+        "text": {
+          "label": "Opis"
+        },
+        "link": {
+          "label": "Link"
+        },
+        "dark": {
+          "label": "Wyróżniony (ciemny)"
         }
       }
     }

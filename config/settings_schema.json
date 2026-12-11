@@ -37,6 +37,19 @@
         "id": "color_dim",
         "label": "t:settings.colors.dim",
         "default": "#b0aca6"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "t:settings.colors.accent",
+        "info": "t:settings.colors.accent_info",
+        "default": "#9c5a17"
+      },
+      {
+        "type": "color",
+        "id": "color_accent_light",
+        "label": "t:settings.colors.accent_light",
+        "default": "#e0a04a"
       }
     ]
   },

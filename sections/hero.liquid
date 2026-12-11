@@ -1,11 +1,14 @@
 {%- comment -%}
-  Hero: pełnoekranowe zdjęcie z przyciemnieniem, logotyp TETRAHEDRON i podpis.
+  Hero: pełnoekranowe zdjęcie z przyciemnieniem, logotyp TETRAHEDRON i podpis pisany piórem.
+  Na dole: link do portfolio i bursztynowy przycisk sklepu. Opcjonalnie pływający przycisk „Sklep”
+  (pokazuje się po zjechaniu z hero, chowa się w sekcji sklepu — theme.js, [data-float-shop]).
 {%- endcomment -%}
 {%- liquid
   assign anchor = section.settings.anchor | handleize | default: section.id
   assign overlay = section.settings.overlay | divided_by: 100.0
+  assign cta_link = section.settings.cta_link | default: routes.all_products_collection_url
 -%}
-<section id="{{ anchor }}" class="hero full-width" style="--hero-overlay: {{ overlay }};">
+<section id="{{ anchor }}" class="hero full-width" style="--hero-overlay: {{ overlay }};" data-float-hide>
   {%- if section.settings.image -%}
     {{
       section.settings.image
@@ -22,8 +25,38 @@
   <div class="hero__center">
     <h1 class="visually-hidden">{{ section.settings.heading | default: shop.name | escape }}</h1>
     {%- if section.settings.show_logo -%}{% render 'logo-hero', class: 'hero__logo' %}{%- endif -%}
-    {%- if section.settings.show_signature -%}{% render 'signature', class: 'hero__signature' %}{%- endif -%}
+    {%- if section.settings.show_signature -%}
+      {%- if section.settings.animate_signature -%}
+        {% render 'signature-animated', class: 'hero__signature hero__signature--write', id: 'hero-signature-mask' %}
+      {%- else -%}
+        {% render 'signature', class: 'hero__signature' %}
+      {%- endif -%}
+    {%- endif -%}
+    {%- if section.settings.subtitle != blank -%}
+      <p class="hero__subtitle hero__late">{{ section.settings.subtitle | escape }}</p>
+    {%- endif -%}
   </div>
+
+  {%- if section.settings.portfolio_label != blank or section.settings.cta_label != blank -%}
+    <div class="hero__bar hero__late">
+      {%- if section.settings.portfolio_label != blank -%}
+        <a class="hero__down" href="#portfolio">{{ section.settings.portfolio_label | escape }} <span aria-hidden="true">↓</span></a>
+      {%- else -%}
+        <span></span>
+      {%- endif -%}
+      {%- if section.settings.cta_label != blank -%}
+        <a class="btn-amber btn-amber--alt hero__cta" href="{{ cta_link }}">
+          {{- section.settings.cta_label | escape }} <span class="btn-amber__arrow" aria-hidden="true">→</span>
+        </a>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  {%- if section.settings.show_float and section.settings.cta_label != blank -%}
+    <a class="btn-amber float-shop" href="{{ cta_link }}" data-float-shop>
+      {{- section.settings.cta_label | escape }} <span class="btn-amber__arrow" aria-hidden="true">→</span>
+    </a>
+  {%- endif -%}
 </section>
 
 {% stylesheet %}
@@ -31,7 +64,7 @@
     position: relative;
     min-height: calc(100svh - var(--nav-h));
     display: flex; align-items: center; justify-content: center;
-    padding: 60px 6%;
+    padding: 60px 6% 140px;
     background: var(--ink);
     border-bottom: 1px solid var(--line);
     overflow: hidden;
@@ -39,6 +72,7 @@
   .hero__bg {
     position: absolute; inset: 0; z-index: 0;
     width: 100%; height: 100%; object-fit: cover; object-position: center;
+    animation: hero-zoom 2.6s var(--t-ease) both;
   }
   .hero::before {
     content: ''; position: absolute; inset: 0; z-index: 1;
@@ -57,18 +91,54 @@
   }
   .hero__logo { display: block; width: 92%; max-width: 1280px; height: auto; fill: #fff; }
   .hero__signature { display: block; width: 78%; max-width: 1060px; height: auto; }
-  .hero__signature path { fill: rgb(248 247 245 / 0.92); }
+  .hero__signature > path, .hero__signature > g > path { fill: rgb(248 247 245 / 0.92); }
+
+  /* Podpis pisany piórem: kontury maski odsłaniane kreska po kresce (czasy w snippecie). */
+  .hero__signature--write .signature-animated__pen path {
+    stroke-dasharray: 1 1; stroke-dashoffset: 1; fill-opacity: 0;
+    animation:
+      sig-draw var(--d) var(--t) cubic-bezier(0.42, 0.08, 0.4, 1) forwards,
+      sig-fill 0.12s calc(var(--t) + var(--d) * 0.9) forwards;
+  }
+  @keyframes sig-draw { to { stroke-dashoffset: 0; } }
+  @keyframes sig-fill { to { fill-opacity: 1; } }
+
+  .hero__subtitle {
+    margin: 0; text-align: center;
+    font-size: 12px; font-weight: 300; letter-spacing: 0.32em; text-transform: uppercase;
+    color: rgb(248 247 245 / 0.85);
+  }
+  .hero__late { animation: hero-fade 1s 2.7s both; }
+
+  .hero__bar {
+    position: absolute; z-index: 3; left: 48px; right: 48px; bottom: 36px;
+    display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap;
+  }
+  .hero__down {
+    display: inline-flex; gap: 12px; align-items: center;
+    font-size: 11px; font-weight: 300; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--bg); text-decoration: none; opacity: 0.85; transition: opacity 0.25s;
+  }
+  .hero__down:hover { opacity: 1; }
+  .hero__cta { height: 58px; padding: 0 52px; }
+
   @keyframes hero-in {
     from { opacity: 0; transform: translateY(20px); }
     to { opacity: 1; transform: none; }
   }
+  @keyframes hero-zoom { from { transform: scale(1.08); } to { transform: none; } }
+  @keyframes hero-fade { from { opacity: 0; } to { opacity: 1; } }
   @media (prefers-reduced-motion: reduce) {
-    .hero__center { animation: none; }
+    .hero__center, .hero__bg, .hero__late { animation: none; }
+    .hero__signature--write .signature-animated__pen path { animation: none; stroke-dashoffset: 0; fill-opacity: 1; }
   }
   @media (max-width: 768px) {
-    .hero { padding: 48px 24px; }
+    .hero { padding: 48px 24px 132px; }
     .hero__logo { width: 100%; }
     .hero__signature { width: 92%; }
+    .hero__subtitle { font-size: 10px; letter-spacing: 0.24em; }
+    .hero__bar { left: 24px; right: 24px; bottom: 28px; }
+    .hero__cta { height: 52px; padding: 0 32px; }
   }
 {% endstylesheet %}
 
@@ -85,6 +155,12 @@
     },
     { "type": "checkbox", "id": "show_logo", "label": "t:sections.hero.settings.show_logo.label", "default": true },
     { "type": "checkbox", "id": "show_signature", "label": "t:sections.hero.settings.show_signature.label", "default": true },
+    { "type": "checkbox", "id": "animate_signature", "label": "t:sections.hero.settings.animate_signature.label", "default": true },
+    { "type": "text", "id": "subtitle", "label": "t:sections.hero.settings.subtitle.label", "default": "Projektant · biżuteria i obiekty · Gdańsk" },
+    { "type": "text", "id": "portfolio_label", "label": "t:sections.hero.settings.portfolio_label.label", "default": "Portfolio" },
+    { "type": "text", "id": "cta_label", "label": "t:sections.hero.settings.cta_label.label", "default": "Sklep" },
+    { "type": "url", "id": "cta_link", "label": "t:sections.hero.settings.cta_link.label", "info": "t:sections.hero.settings.cta_link.info" },
+    { "type": "checkbox", "id": "show_float", "label": "t:sections.hero.settings.show_float.label", "default": true },
     { "type": "text", "id": "heading", "label": "t:sections.hero.settings.heading.label", "info": "t:sections.hero.settings.heading.info" },
     { "type": "text", "id": "anchor", "label": "t:sections.all.anchor.label", "info": "t:sections.all.anchor.info", "default": "hero" }
   ],
