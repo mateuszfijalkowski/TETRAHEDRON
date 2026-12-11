@@ -1,20 +1,143 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
-    "main": {
-      "type": "hello-world",
-      "settings": {}
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "image": "shopify://shop_images/tytulowa-tetra-608367c8542b4.webp",
+        "overlay": 60,
+        "show_logo": true,
+        "show_signature": true,
+        "heading": "TETRAHEDRON — Sławomir Fijałkowski",
+        "anchor": "hero"
+      }
+    },
+    "about": {
+      "type": "about",
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "label": "Uczelnia",
+            "value": "ASP Gdańsk - Wydział Wzornictwa"
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "label": "Materiały",
+            "value": "Bursztyn bałtycki, złoto, tytan, srebro, corian, ..."
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "label": "Nagrody",
+            "value": "Inhorgenta Award 2011, Monachium, ..."
+          }
+        },
+        "fact_4": {
+          "type": "fact",
+          "settings": {
+            "label": "Wystawy",
+            "value": "Mediolan, Monachium, Szanghaj, Hongkong, Paryż, Pekin, ..."
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3",
+        "fact_4"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/slawomir-fijalkowski-o-mnie.jpg",
+        "heading": "Jestem projektantem poszukującym",
+        "heading_2": "<em>wyjątków od reguły!</em>",
+        "text": "<p>Moje autorskie obiekty nie powstają bez istotnego - najczęściej pozakomercyjnego - powodu. Studiowałem projektowanie biżuterii, wciąż traktując ten rodzaj doświadczenia jako idealny pretekst twórczych poszukiwań także w innych obszarach materialnej lub wizualnej rzeczywistości; na styku sztuki, wzornictwa, mody, tradycyjnego rzemiosła i technologii CAD / CAM.</p><p>Obecnie sam jestem nauczycielem akademickim - profesorem sztuk plastycznych. W Akademii Sztuk Pięknych w Gdańsku prowadzę Pracownię Designu Eksperymentalnego, w której staramy się wnikliwie analizować kierunek ewolucji przemysłów kreatywnych i nie podążać łatwą ścieżką wyłącznie funkcjonalnych lub marketingowych konieczności. Jestem także: kuratorem Międzynarodowego Konkursu Sztuki Złotniczej w Legnicy i targów jubilerskich Amberif w Gdańsku, autorem publikacji i opracowań teoretycznych o współczesnym wzornictwie, krytycznym obserwatorem trendów konsumenckich oraz fanem (a niekiedy nawet współuczestnikiem) subwersywnych nurtów kontrkultury.</p><p><strong>Zapraszam na crash-test z prawdziwie eksperymentalnym designem!</strong></p>",
+        "anchor": "about"
+      }
+    },
+    "shop_strip": {
+      "type": "shop-strip",
+      "settings": {
+        "heading": "SKLEP",
+        "heading_2": "TETRAHEDRON",
+        "text": "Unikatowe przedmioty użytkowe i biżuteria — tworzone ręcznie w pracowni.",
+        "link_label": "Otwórz sklep →",
+        "link": "",
+        "anchor": "shop"
+      }
+    },
+    "portfolio": {
+      "type": "portfolio",
+      "settings": {
+        "heading": "Portfolio",
+        "show_filters": true,
+        "categories": "Pierścionki, Naszyjniki, Obiekty",
+        "columns": 5,
+        "anchor": "portfolio"
+      }
+    },
+    "studio": {
+      "type": "studio",
+      "settings": {
+        "heading": "Studio Projektowe",
+        "text": "<p>TETRAHEDRON jest miejscem, w którym chcemy przywracać jakość i znaczenie kultury materialnej.</p><p>O tym, czy produkt zyska zaufanie odbiorców decyduje wiele subiektywnych czynników. Naturalnym oczekiwaniem jest niezawodność, funkcjonalność, komfort, ale także to, czy rzeczy, którymi się otaczamy budzą naszą sympatię, pozwalają się lubić, czy skłonni jesteśmy się z nimi identyfikować?</p><p>Projektując przedmioty codziennego i niecodziennego użytku formułujemy strategie działania w oparciu o analizę sytuacji a nie analizę konkurencji. Nie boimy się dwuznacznie interpretowanego określenia \"life-style\" rozumiejąc je dosłownie - jako styl życia, w którym celebracja codzienności wymaga dopracowanych produktów, wykonanych z naturalnych materiałów, z dbałością o ich trwałość, kontekst użytkowy, taktylną jakość oraz ponadczasową stylistykę.</p><p><strong>Oferujemy współpracę w zakresie projektowania produktu w oparciu o uważną analizę otoczenia socjo-kulturowego. Realizujemy audyty i strategie wzornicze w ramach programu 2.3.5 - Design dla Przedsiębiorców..</strong></p>",
+        "anchor": "studio"
+      }
+    },
+    "contact": {
+      "type": "contact",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "label": "Email",
+            "value": "office@tetrahedron.pl"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "label": "Lokalizacja",
+            "value": "Gdańsk, Polska"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "label": "Uczelnia",
+            "value": "ASP Gdańsk"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "label": "Odpowiedź",
+            "value": "do 48 h"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4"
+      ],
+      "settings": {
+        "heading": "Zapraszam",
+        "heading_2": "do <em>współpracy</em>",
+        "show_social": true,
+        "anchor": "contact"
+      }
     }
   },
   "order": [
-    "main"
+    "hero",
+    "about",
+    "shop_strip",
+    "portfolio",
+    "studio",
+    "contact"
   ]
 }

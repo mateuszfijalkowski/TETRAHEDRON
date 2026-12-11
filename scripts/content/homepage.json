@@ -1,0 +1,371 @@
+{
+  "portfolio_item": [
+    {
+      "handle": "p01-pumba-first",
+      "position": 1,
+      "title": "Pumba First",
+      "description": "Pierścionek unikatowy · bursztyn bałtycki, złoto",
+      "category": "Pierścionki",
+      "badge": "Award ★",
+      "image": "7-pumba-first-608404f3b5c74.webp",
+      "alt": "Pumba First"
+    },
+    {
+      "handle": "p02-bad-time-for-democracy",
+      "position": 2,
+      "title": "Bad time for democracy",
+      "description": "Pierścionek + postument · bursztyn bałtycki, złoto",
+      "category": "Pierścionki",
+      "badge": "Muzeum",
+      "image": "8-bad-time-for-democracy-609da1902544e.webp",
+      "alt": "Bad time for democracy"
+    },
+    {
+      "handle": "p03-bloody-cherry",
+      "position": 3,
+      "title": "Bloody Cherry",
+      "description": "Wisior · bursztyn bałtycki, stal",
+      "category": "Naszyjniki",
+      "badge": "Muzeum",
+      "image": "02l-60836bee0aeae.webp",
+      "alt": "Bloody Cherry"
+    },
+    {
+      "handle": "p04-pumba-xl",
+      "position": 4,
+      "title": "Pumba XL",
+      "description": "Pierścionek unikatowy · bursztyn bałtycki, corian",
+      "category": "Pierścionki",
+      "badge": "",
+      "image": "8-pumba-xl-608405869c522.webp",
+      "alt": "Pumba XL"
+    },
+    {
+      "handle": "p05-pumba-next",
+      "position": 5,
+      "title": "Pumba Next",
+      "description": "Pierścionek unikatowy · bursztyn bałtycki, złoto",
+      "category": "Pierścionki",
+      "badge": "",
+      "image": "9-pumba-next-60840611955da.webp",
+      "alt": "Pumba Next"
+    },
+    {
+      "handle": "p06-pumba-giant",
+      "position": 6,
+      "title": "Pumba Giant",
+      "description": "Pierścionek unikatowy · bursztyn bałtycki, srebro złocone",
+      "category": "Pierścionki",
+      "badge": "",
+      "image": "10-pumba-giant-p-6084069971615.webp",
+      "alt": "Pumba Giant"
+    },
+    {
+      "handle": "p07-pearlhub",
+      "position": 7,
+      "title": "Pearlhub",
+      "description": "Naszyjnik · perły, srebro",
+      "category": "Naszyjniki",
+      "badge": "",
+      "image": "4-xxx-6083d9e1a8689.webp",
+      "alt": "Pearlhub"
+    },
+    {
+      "handle": "p08-loupe",
+      "position": 8,
+      "title": "Loupe",
+      "description": "Naszyjnik · bursztyn bałtycki, stal",
+      "category": "Naszyjniki",
+      "badge": "",
+      "image": "13-loupe-608ab3afaef2d.webp",
+      "alt": "Loupe"
+    },
+    {
+      "handle": "p09-drop",
+      "position": 9,
+      "title": "Drop",
+      "description": "Naszyjnik · bursztyn bałtycki, onyks",
+      "category": "Naszyjniki",
+      "badge": "",
+      "image": "14-drop-drop-drop-608ab788275d9.webp",
+      "alt": "Drop"
+    },
+    {
+      "handle": "p10-inversio-et-convexio",
+      "position": 10,
+      "title": "Inversio et Convexio",
+      "description": "Pierścionki unikatowe · bursztyn bałtycki, złoto",
+      "category": "Pierścionki",
+      "badge": "",
+      "image": "15-inversio-et-convexio-608ab8421089b.webp",
+      "alt": "Inversio et Convexio"
+    },
+    {
+      "handle": "p11-i-m-busy",
+      "position": 11,
+      "title": "I'm busy!",
+      "description": "Talizman kieszonkowy · corian",
+      "category": "Obiekty",
+      "badge": "",
+      "image": "01-60836a8297bf2.webp",
+      "alt": "I'm busy!"
+    },
+    {
+      "handle": "p12-rozewie-5449-57-6-n-1820-11-9-e",
+      "position": 12,
+      "title": "Rozewie - 54°49'57.6\"N 18°20'11.9\"E",
+      "description": "Siekiery, kamień, drewno · ready made",
+      "category": "Obiekty",
+      "badge": "",
+      "image": "5-ax-60836e7800d14.webp",
+      "alt": "Rozewie"
+    },
+    {
+      "handle": "p13-scyzoryk",
+      "position": 13,
+      "title": "Scyzoryk",
+      "description": "Krzemień pasiasty, tworzywo sztuczne, stal",
+      "category": "Obiekty",
+      "badge": "",
+      "image": "6-liroy-609da0e4e7f8f.webp",
+      "alt": "Scyzoryk"
+    },
+    {
+      "handle": "p14-smartwatch",
+      "position": 14,
+      "title": "Smartwatch",
+      "description": "Bransoleta · stal, skóra",
+      "category": "Obiekty",
+      "badge": "",
+      "image": "7-rolleks-632f73da3fe8f.webp",
+      "alt": "Smartwatch"
+    },
+    {
+      "handle": "p15-augmented-anatomy",
+      "position": 15,
+      "title": "Augmented anatomy",
+      "description": "Pierścionki · aluminium anodowane",
+      "category": "Pierścionki",
+      "badge": "",
+      "image": "16-zwischnfingerringe-60a4304202b2b.webp",
+      "alt": "Augmented anatomy"
+    },
+    {
+      "handle": "p16-first-temptation",
+      "position": 16,
+      "title": "First Temptation",
+      "description": "Bransoleta XXS · tworzywo sztuczne, złoto",
+      "category": "Obiekty",
+      "badge": "",
+      "image": "17-first-temptation-60a431080469b.webp",
+      "alt": "First Temptation"
+    },
+    {
+      "handle": "p17-victory",
+      "position": 17,
+      "title": "VICTORY!",
+      "description": "Szablon anatomiczny · srebro",
+      "category": "Obiekty",
+      "badge": "",
+      "image": "18-victory-60a43b1225d53.webp",
+      "alt": "VICTORY!"
+    },
+    {
+      "handle": "p18-transmutatio",
+      "position": 18,
+      "title": "Transmutatio",
+      "description": "Pierścionek · ołów, złoto",
+      "category": "Pierścionki",
+      "badge": "",
+      "image": "21-transmutatio-60cf944a032e2.webp",
+      "alt": "Transmutatio"
+    },
+    {
+      "handle": "p19-human-gems",
+      "position": 19,
+      "title": "Human Gems",
+      "description": "Pierścionki · srebro, kamienie (usunięte chirurgicznie z woreczka żółciowego dorosłej kobiety)",
+      "category": "Pierścionki",
+      "badge": "",
+      "image": "20-surgical-removed-gems-60c3f56253fa0.webp",
+      "alt": "Human Gems"
+    },
+    {
+      "handle": "p20-full-blue-definition",
+      "position": 20,
+      "title": "FULL BLUE DEFINITION",
+      "description": "Wisiorki · flokowany styrodur",
+      "category": "Obiekty",
+      "badge": "",
+      "image": "19-mayby-60a438bb6f939.webp",
+      "alt": "FULL BLUE DEFINITION"
+    },
+    {
+      "handle": "p21-trzy-myszy",
+      "position": 21,
+      "title": "Trzy myszy",
+      "description": "Wisiorki · suszona pietruszka, srebro",
+      "category": "Obiekty",
+      "badge": "",
+      "image": "24-mice-60a435e41706a.webp",
+      "alt": "Trzy myszy"
+    },
+    {
+      "handle": "p22-juz-niedlugo",
+      "position": 22,
+      "title": "Już niedługo!",
+      "description": "Obiekt voo-doo · żywica, trytytka, projekcja marzeń 25.04.2021",
+      "category": "Obiekty",
+      "badge": "",
+      "image": "03-60836cb2614d4.webp",
+      "alt": "Już niedługo!"
+    }
+  ],
+  "studio_project": [
+    {
+      "handle": "s01-semi-santoku",
+      "position": 1,
+      "title": "Semi-santoku",
+      "materials": "Noże kuchenne · tytan",
+      "note": "TETRAHEDRON - produkcja limitowana",
+      "image": "noze-tit-60a6d1c6c2efe.webp",
+      "alt": "Semi-santoku"
+    },
+    {
+      "handle": "s02-kirigami",
+      "position": 2,
+      "title": "kirigami",
+      "materials": "Tace · anodowane aluminium, srebro",
+      "note": "TETRAHEDRON - produkcja limitowana",
+      "image": "tacki-60c126d63dbe0.webp",
+      "alt": "kirigami"
+    },
+    {
+      "handle": "s03-flat-white",
+      "position": 3,
+      "title": "flat white",
+      "materials": "Komplet do kawy · srebro",
+      "note": "TETRAHEDRON - produkcja limitowana",
+      "image": "coffe-set-60c12836ae6a1.webp",
+      "alt": "flat white"
+    },
+    {
+      "handle": "s04-pad-thai-na-wynos",
+      "position": 4,
+      "title": "Pad Thai na wynos",
+      "materials": "Mosiądz srebrzony",
+      "note": "TETRAHEDRON - produkcja limitowana",
+      "image": "krewetki-60a4420256741.webp",
+      "alt": "Pad Thai na wynos"
+    },
+    {
+      "handle": "s05-sztucce",
+      "position": 5,
+      "title": "sztućce",
+      "materials": "Tytan · druk 3D / DMLS",
+      "note": "FADO Sp. z o.o. - prototyp",
+      "image": "sztucce-60c3a67fbea2e.webp",
+      "alt": "sztućce"
+    },
+    {
+      "handle": "s06-cheeeeers",
+      "position": 6,
+      "title": "Cheeeeers!",
+      "materials": "Szklanki do drinków · szkło",
+      "note": "Puck-Glas - prototypy",
+      "image": "cheeeeers-60c907510f627.webp",
+      "alt": "Cheeeeers!"
+    },
+    {
+      "handle": "s07-zegarek-binarny",
+      "position": 7,
+      "title": "zegarek binarny",
+      "materials": "Wizualizacja",
+      "note": "Swarovski AG",
+      "image": "swarovski-2-60a41cee7af7f.webp",
+      "alt": "zegarek binarny"
+    },
+    {
+      "handle": "s08-fractal-geometry",
+      "position": 8,
+      "title": "fractal geometry",
+      "materials": "Broszki · wizualizacja",
+      "note": "Swarovski AG",
+      "image": "swarovski-60a41dfa2ff79.webp",
+      "alt": "fractal geometry"
+    },
+    {
+      "handle": "s09-jade-amber",
+      "position": 9,
+      "title": "Jade & Amber | 翡翠和琥珀",
+      "materials": "Komplet biżuterii · jadeit, bursztyn, złoto, diament",
+      "note": "Loupe, Chow Tai Fook Jewellery Group, Hongkong",
+      "image": "dzejd-60c12908eb83a.webp",
+      "alt": "Jade & Amber"
+    },
+    {
+      "handle": "s10-saturn-constellation",
+      "position": 10,
+      "title": "Saturn Constellation",
+      "materials": "Kolia · bursztyn, perły, złoto",
+      "note": "S&A Jewellery Design",
+      "image": "sampa-60c129c5b330a.webp",
+      "alt": "Saturn Constellation"
+    }
+  ],
+  "texts": {
+    "about_heading": "Jestem projektantem poszukującym<br><em>wyjątków od reguły!</em>",
+    "about_paras": [
+      "Moje autorskie obiekty nie powstają bez istotnego - najczęściej pozakomercyjnego - powodu. Studiowałem projektowanie biżuterii, wciąż traktując ten rodzaj doświadczenia jako idealny pretekst twórczych poszukiwań także w innych obszarach materialnej lub wizualnej rzeczywistości; na styku sztuki, wzornictwa, mody, tradycyjnego rzemiosła i technologii CAD&nbsp;/&nbsp;CAM.",
+      "Obecnie sam jestem nauczycielem akademickim - profesorem sztuk plastycznych. W Akademii Sztuk Pięknych w Gdańsku prowadzę Pracownię Designu Eksperymentalnego, w której staramy się wnikliwie analizować kierunek ewolucji przemysłów kreatywnych i nie podążać łatwą ścieżką wyłącznie funkcjonalnych lub marketingowych konieczności. Jestem także: kuratorem Międzynarodowego Konkursu Sztuki Złotniczej w Legnicy i targów jubilerskich Amberif w Gdańsku, autorem publikacji i opracowań teoretycznych o współczesnym wzornictwie, krytycznym obserwatorem trendów konsumenckich oraz fanem (a niekiedy nawet współuczestnikiem) subwersywnych nurtów kontrkultury.",
+      "<strong style=\"color:var(--ink);font-weight:400;\">Zapraszam na crash-test z prawdziwie eksperymentalnym designem!</strong>"
+    ],
+    "about_facts": [
+      [
+        "Uczelnia",
+        "ASP Gdańsk - Wydział Wzornictwa"
+      ],
+      [
+        "Materiały",
+        "Bursztyn bałtycki, złoto, tytan, srebro, corian, ..."
+      ],
+      [
+        "Nagrody",
+        "Inhorgenta Award 2011, Monachium, ..."
+      ],
+      [
+        "Wystawy",
+        "Mediolan, Monachium, Szanghaj, Hongkong, Paryż, Pekin, ..."
+      ]
+    ],
+    "studio_paras": [
+      "TETRAHEDRON jest miejscem, w którym chcemy przywracać jakość i znaczenie kultury materialnej.",
+      "O tym, czy produkt zyska zaufanie odbiorców decyduje wiele subiektywnych czynników. Naturalnym oczekiwaniem jest niezawodność, funkcjonalność, komfort, ale także to, czy rzeczy, którymi się otaczamy budzą naszą sympatię, pozwalają się lubić, czy skłonni jesteśmy się z nimi identyfikować?",
+      "Projektując przedmioty codziennego i niecodziennego użytku formułujemy strategie działania w oparciu o analizę sytuacji a nie analizę konkurencji. Nie boimy się dwuznacznie interpretowanego określenia \"life-style\" rozumiejąc je dosłownie - jako styl życia, w którym celebracja codzienności wymaga dopracowanych produktów, wykonanych z naturalnych materiałów, z dbałością o ich trwałość, kontekst użytkowy, taktylną jakość oraz ponadczasową stylistykę.",
+      "<strong style=\"color:var(--ink);font-weight:400;\">Oferujemy współpracę w zakresie projektowania produktu w oparciu o uważną analizę otoczenia socjo-kulturowego. Realizujemy audyty i strategie wzornicze w ramach programu 2.3.5 - Design dla Przedsiębiorców..</strong>"
+    ],
+    "shop": {
+      "h": "SKLEP<br>TETRAHEDRON",
+      "p": "Unikatowe przedmioty użytkowe i biżuteria — tworzone ręcznie w pracowni."
+    },
+    "contact_heading": "Zapraszam<br>do <em>współpracy</em>",
+    "contact_rows": [
+      [
+        "Email",
+        "office@tetrahedron.pl"
+      ],
+      [
+        "Lokalizacja",
+        "Gdańsk, Polska"
+      ],
+      [
+        "Uczelnia",
+        "ASP Gdańsk"
+      ],
+      [
+        "Odpowiedź",
+        "do 48 h"
+      ]
+    ]
+  }
+}

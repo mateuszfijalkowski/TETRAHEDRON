@@ -125,6 +125,135 @@
         "copyright_info": "Bieżący rok dodaje się automatycznie. Zostaw puste, aby użyć tekstu domyślnego.",
         "show_payment_icons": "Pokaż ikony płatności"
       }
+    },
+    "all": {
+      "heading": {
+        "label": "Nagłówek"
+      },
+      "heading_2": {
+        "label": "Nagłówek — druga linia",
+        "info": "Pochylenie (kursywa) wyświetla się w kolorze szarym."
+      },
+      "text": {
+        "label": "Tekst"
+      },
+      "anchor": {
+        "label": "Kotwica (adres #)",
+        "info": "Linki w menu typu „/#about” przewijają do tej sekcji."
+      }
+    },
+    "hero": {
+      "name": "Hero",
+      "settings": {
+        "image": {
+          "label": "Zdjęcie w tle",
+          "info": "Najlepiej poziome, min. 2400 px szerokości."
+        },
+        "overlay": {
+          "label": "Przyciemnienie zdjęcia"
+        },
+        "show_logo": {
+          "label": "Pokaż logotyp TETRAHEDRON"
+        },
+        "show_signature": {
+          "label": "Pokaż podpis"
+        },
+        "heading": {
+          "label": "Ukryty nagłówek H1 (SEO)",
+          "info": "Niewidoczny, ale czytany przez wyszukiwarki i czytniki ekranu."
+        }
+      }
+    },
+    "about": {
+      "name": "O mnie",
+      "settings": {
+        "image": {
+          "label": "Zdjęcie (4:5)"
+        }
+      },
+      "blocks": {
+        "fact": {
+          "name": "Fakt",
+          "settings": {
+            "label": {
+              "label": "Etykieta"
+            },
+            "value": {
+              "label": "Wartość"
+            }
+          }
+        }
+      }
+    },
+    "shop_strip": {
+      "name": "Pasek sklepu",
+      "settings": {
+        "link_label": {
+          "label": "Tekst linku"
+        },
+        "link": {
+          "label": "Link",
+          "info": "Puste = wszystkie produkty."
+        },
+        "collection": {
+          "label": "Kolekcja",
+          "info": "Pokazywane są 4 pierwsze produkty. Puste = wszystkie produkty."
+        }
+      }
+    },
+    "portfolio": {
+      "name": "Portfolio",
+      "settings": {
+        "info": {
+          "content": "Prace dodajesz i edytujesz w panelu: Treści → Metaobiekty → Portfolio — praca. Kolejność ustala pole „Kolejność”."
+        },
+        "show_filters": {
+          "label": "Pokaż filtry kategorii"
+        },
+        "categories": {
+          "label": "Kategorie filtrów (po przecinku)",
+          "info": "Ustala kolejność przycisków. Puste = kategorie z prac."
+        },
+        "columns": {
+          "label": "Kolumny na komputerze"
+        }
+      }
+    },
+    "studio": {
+      "name": "Studio projektowe",
+      "settings": {
+        "info": {
+          "content": "Projekty dodajesz i edytujesz w panelu: Treści → Metaobiekty → Studio — projekt."
+        }
+      }
+    },
+    "contact": {
+      "name": "Kontakt",
+      "settings": {
+        "show_social": {
+          "label": "Pokaż linki social"
+        },
+        "form_info": {
+          "content": "Wiadomości z formularza trafiają na e-mail sklepu (Ustawienia → Informacje o sklepie)."
+        }
+      },
+      "blocks": {
+        "row": {
+          "name": "Wiersz",
+          "settings": {
+            "label": {
+              "label": "Etykieta"
+            },
+            "value": {
+              "label": "Wartość"
+            },
+            "link": {
+              "label": "Link (opcjonalnie)",
+              "info": "Adres e-mail zamienia się w link automatycznie."
+            }
+          }
+        }
+      }
     }
   }
 }

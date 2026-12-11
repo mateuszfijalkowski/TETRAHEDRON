@@ -57,6 +57,46 @@
   };
   initReveal();
 
+  // ── Portfolio: filtr kategorii
+  document.addEventListener('click', (e) => {
+    const pill = e.target.closest('[data-filter]');
+    if (!pill) return;
+    const root = pill.closest('[data-portfolio]');
+    if (!root) return;
+    const f = pill.dataset.filter;
+    root.querySelectorAll('[data-filter]').forEach((b) => {
+      const on = b === pill;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    root.querySelectorAll('[data-category]').forEach((card) => {
+      card.hidden = !(f === 'all' || card.dataset.category === f);
+    });
+  });
+
+  // ── Okno potwierdzenia wysłania formularza kontaktowego
+  const closeModal = (modal) => {
+    if (!modal) return;
+    modal.classList.remove('is-open');
+    document.body.classList.remove('modal-open');
+    setTimeout(() => modal.remove(), 300);
+  };
+  const initModal = () => {
+    const modal = document.querySelector('[data-contact-modal].is-open');
+    if (!modal) return;
+    document.body.classList.add('modal-open');
+    modal.querySelector('[data-modal-close]')?.focus();
+  };
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-modal-close]') || e.target.matches('[data-modal-backdrop]')) {
+      closeModal(e.target.closest('[data-contact-modal]'));
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal(document.querySelector('[data-contact-modal].is-open'));
+  });
+  initModal();
+
   // W edytorze motywu sekcje są przeładowywane osobno — trzeba je ponownie zainicjować.
   document.addEventListener('shopify:section:load', (e) => initReveal(e.target));
 })();

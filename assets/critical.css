@@ -132,12 +132,29 @@ p:empty { display: none; }
 #btt.show { opacity: 1; pointer-events: auto; }
 #btt:hover { background: var(--ink); color: var(--bg); }
 
+/* ── SEKCJE STRONY GŁÓWNEJ ─────────────────────────── */
+.t-section { padding-block: 96px; border-bottom: 1px solid var(--line); }
+.t-inner { width: 100%; max-width: var(--page-width); margin-inline: auto; padding-inline: var(--page-margin); }
+.facts { margin-top: 40px; border-top: 1px solid var(--line); }
+.facts__row {
+  display: grid; grid-template-columns: 130px 1fr;
+  padding: 14px 0; border-bottom: 1px solid var(--line);
+  font-size: 13px; font-weight: 300;
+}
+.facts__row dt { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--dim); padding-top: 2px; }
+.facts__row a { color: var(--ink); text-decoration: none; }
+.facts__row a:hover { color: var(--mid); }
+.body-text strong { color: var(--ink); font-weight: 400; }
+.editor-hint { padding: 24px var(--page-margin); font-size: 13px; color: var(--mid); background: #fff; border: 1px dashed var(--dim); }
+
 /* ── RWD ───────────────────────────────────────────── */
 @media (max-width: 768px) {
   .shopify-section { --page-margin: var(--page-margin-mobile); }
+  .t-section { padding-block: 64px; }
 }
 @media (max-width: 480px) {
   html { font-size: 15px; }
   .section-h2 { font-size: clamp(24px, 7vw, 32px); }
+  .facts__row { grid-template-columns: 92px 1fr; }
   #btt { bottom: 18px; right: 18px; }
 }
