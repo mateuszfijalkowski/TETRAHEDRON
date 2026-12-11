@@ -79,11 +79,12 @@
 >
 
 <title>
-  {{ page_title }}
+  {%- comment -%} Strona z hasłem nie ma page_title — wtedy sama nazwa sklepu (zamiast „– TETRAHEDRON SHOP”). {%- endcomment -%}
+  {{ page_title | default: shop.name }}
   {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
   {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
   {%- comment -%} Strona główna: sam tytuł z Preferencji (jak na starej stronie), bez nazwy sklepu. {%- endcomment -%}
-  {%- unless page_title contains shop.name or request.page_type == 'index' %} &ndash; {{ shop.name }}{% endunless -%}
+  {%- unless page_title == blank or page_title contains shop.name or request.page_type == 'index' %} &ndash; {{ shop.name }}{% endunless -%}
 </title>
 
 <link

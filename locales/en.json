@@ -25,16 +25,11 @@
     "discount": "Discount",
     "taxes_shipping": "Taxes included. Shipping calculated at checkout.",
     "express": "or pay with",
-    "view_cart": "View cart",
     "close": "Close cart",
     "quantity_for": "Quantity: {{ title }}",
     "inpost": {
-      "label": "InPost Paczkomat (Poland)",
-      "intro": "Delivery to an InPost parcel locker in Poland? Choose it before checkout.",
       "choose": "Choose a parcel locker",
       "change": "Change",
-      "clear": "Remove",
-      "hint": "At checkout, select the “Paczkomat InPost” delivery method.",
       "title": "Choose an InPost parcel locker",
       "close": "Close",
       "code_label": "Parcel locker code",
@@ -42,7 +37,20 @@
       "save": "Save",
       "code_error": "Enter a parcel locker code, e.g. GDA01M.",
       "find": "Find a parcel locker on the InPost map",
-      "saving": "Saving…"
+      "chosen": "Selected parcel locker"
+    },
+    "next": "Next — delivery",
+    "delivery": {
+      "title": "Delivery",
+      "locker": "InPost parcel locker",
+      "locker_desc": "Poland · choose a locker on the map",
+      "courier": "Courier",
+      "courier_desc": "Poland · delivery to your address",
+      "courier_eu": "Courier abroad",
+      "courier_eu_desc": "European Union countries",
+      "required": "Choose a delivery method to continue to checkout.",
+      "locker_required": "Choose a parcel locker to continue to checkout.",
+      "checkout_hint": "At checkout, select the same delivery method: “{{ method }}”."
     }
   },
   "customers": {

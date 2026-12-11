@@ -18,6 +18,26 @@
       </ul>
 
       <div class="cart-page__summary">
+        {%- comment -%}
+          Do kasy można przejść dopiero po wyborze dostawy (a przy paczkomacie — punktu).
+          Szybkie płatności też dopiero wtedy: omijają koszyk, więc wybór musi już być zapisany.
+        {%- endcomment -%}
+        {%- liquid
+          assign delivery_method = cart.attributes['Dostawa']
+          assign delivery_point = cart.attributes['Paczkomat InPost']
+          assign delivery_ok = false
+          if delivery_method == 'Kurier' or delivery_method == 'Kurier — Unia Europejska'
+            assign delivery_ok = true
+          elsif delivery_method == 'Paczkomat InPost' and delivery_point != blank and settings.inpost_enabled
+            assign delivery_ok = true
+          endif
+          unless cart.requires_shipping
+            assign delivery_ok = true
+          endunless
+        -%}
+        {%- if cart.requires_shipping -%}
+          {% render 'cart-delivery', method: delivery_method, point: delivery_point, ok: delivery_ok %}
+        {%- endif -%}
         {%- if cart.total_discount > 0 -%}
           <p class="cart-summary__row"><span>{{ 'cart.discount' | t }}</span><span>−{{ cart.total_discount | money }}</span></p>
         {%- endif -%}
@@ -25,10 +45,11 @@
           <span>{{ 'cart.subtotal' | t }}</span><span>{{ cart.total_price | money }}</span>
         </p>
         <p class="cart-summary__note">{{ 'cart.taxes_shipping' | t }}</p>
-        {% render 'inpost-picker' %}
         <button type="submit" name="update" class="cart-page__update">{{ 'cart.update' | t }}</button>
-        <button type="submit" name="checkout" class="cart-summary__checkout">{{ 'cart.checkout' | t }}</button>
-        {% render 'cart-express' %}
+        <button type="submit" name="checkout" class="cart-summary__checkout{% unless delivery_ok %} is-blocked{% endunless %}" data-checkout data-delivery-ok="{{ delivery_ok }}">{{ 'cart.checkout' | t }}</button>
+        {%- if delivery_ok -%}
+          {% render 'cart-express' %}
+        {%- endif -%}
       </div>
     </form>
   {%- else -%}

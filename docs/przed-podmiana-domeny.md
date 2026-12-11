@@ -25,10 +25,15 @@ Stan na 2026-12-11: [x] = zrobione w sklepie docelowym.
 - [x] Wysyłka: `node scripts/shipping.mjs --store <sklep>` (podgląd), potem z `--yes`; kwoty z klientem.
       *(stawki jak w sklepie testowym; poprzednie strefy klienta zastąpione)*
       Odbiór osobisty włączany tylko na czas targów.
-- [ ] Paczkomaty: token Geowidget z konta InPost klienta wpisany w ustawieniach motywu → Dostawa —
-      Paczkomaty InPost. *(Token przeniesiony; jest wydany dla tetrahedron.pl i www, więc po podmianie
-      domeny mapa zadziała. Do testów przed podmianą dopisać w panelu InPost domenę
-      `tetrahedron-shop.myshopify.com`.)*
+- [x] Paczkomaty: token Geowidget z konta InPost klienta wpisany w ustawieniach motywu → Dostawa —
+      Paczkomaty InPost. *(Nowy token wydany dla tetrahedron.pl, www, tetrahedron-shop.myshopify.com,
+      jpdrzs-a0.myshopify.com i tetrahedron-dev.myshopify.com — mapa działa przed i po podmianie.)*
+- [x] Wybór dostawy przed kasą: krok „Dostawa” na stronie koszyka (paczkomat / kurier / kurier UE);
+      kasa dostępna dopiero po wyborze, a przy paczkomacie — po wskazaniu punktu. Punkt widać w kasie
+      pod produktem i w zamówieniu („Dodatkowe szczegóły”). Nazwy stawek w Ustawienia → Wysyłka i dostawa
+      muszą zostać: „Paczkomat InPost”, „Kurier”, „Kurier — Unia Europejska”.
+- [ ] Shopify Flow: alarm „SPRAWDŹ DOSTAWĘ”, gdy dostawa z koszyka nie zgadza się z dostawą z kasy
+      (np. szybkie płatności Apple Pay / Google Pay, w których klient wybiera dostawę w okienku portfela).
 - [ ] Targi: aplikacja Shopify POS na telefonie klienta + rodzaj płatności „Terminal Revolut”.
 - [ ] Produkty testowe (tag `test`) usunięte, prawdziwe produkty i zdjęcia od klienta dodane.
 - [ ] Domena tetrahedron.pl podłączona w Shopify (Ustawienia → Domeny) — rekordy DNS przekazane

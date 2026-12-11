@@ -1,0 +1,65 @@
+{%- comment -%}
+  Krok „Dostawa” na stronie koszyka. Klient wybiera sposób dostawy, zanim przejdzie do kasy
+  (kasy Shopify na planie Basic nie da się zmienić, więc wybór robimy tutaj).
+
+  Zapis: atrybut koszyka „Dostawa” = nazwa stawki z Ustawienia → Wysyłka i dostawa
+  („Paczkomat InPost”, „Kurier”, „Kurier — Unia Europejska”), a przy paczkomacie
+  także atrybut „Paczkomat InPost” = wybrany punkt. Oba trafiają do zamówienia
+  („Dodatkowe szczegóły”), więc łatwo porównać je z dostawą wybraną w kasie.
+  Logika: assets/theme.js (sekcja „Dostawa w koszyku”).
+
+  Parametry: method (atrybut „Dostawa”), point (atrybut „Paczkomat InPost”), ok (czy można iść do kasy).
+{%- endcomment -%}
+{%- liquid
+  assign m_locker = 'Paczkomat InPost'
+  assign m_courier = 'Kurier'
+  assign m_eu = 'Kurier — Unia Europejska'
+-%}
+<fieldset class="delivery" id="delivery" data-delivery>
+  <legend class="delivery__title">{{ 'cart.delivery.title' | t }}</legend>
+
+  {%- if settings.inpost_enabled -%}
+    <label class="delivery__option">
+      <input type="radio" name="attributes[Dostawa]" value="{{ m_locker }}" data-delivery-method{% if method == m_locker %} checked{% endif %}>
+      <span class="delivery__text">
+        <span class="delivery__name">{{ 'cart.delivery.locker' | t }}</span>
+        <span class="delivery__desc">{{ 'cart.delivery.locker_desc' | t }}</span>
+      </span>
+    </label>
+    {%- if method == m_locker -%}
+      <div class="delivery__point" data-inpost>
+        {%- if point != blank -%}
+          <p class="delivery__point-label">{{ 'cart.inpost.chosen' | t }}</p>
+          <p class="delivery__point-value">{{ point | escape }}</p>
+          <button type="button" class="inpost__link" data-inpost-open>{{ 'cart.inpost.change' | t }}</button>
+        {%- else -%}
+          <button type="button" class="button button--ghost inpost__choose" data-inpost-open>{{ 'cart.inpost.choose' | t }}</button>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+
+  <label class="delivery__option">
+    <input type="radio" name="attributes[Dostawa]" value="{{ m_courier }}" data-delivery-method{% if method == m_courier %} checked{% endif %}>
+    <span class="delivery__text">
+      <span class="delivery__name">{{ 'cart.delivery.courier' | t }}</span>
+      <span class="delivery__desc">{{ 'cart.delivery.courier_desc' | t }}</span>
+    </span>
+  </label>
+
+  <label class="delivery__option">
+    <input type="radio" name="attributes[Dostawa]" value="{{ m_eu }}" data-delivery-method{% if method == m_eu %} checked{% endif %}>
+    <span class="delivery__text">
+      <span class="delivery__name">{{ 'cart.delivery.courier_eu' | t }}</span>
+      <span class="delivery__desc">{{ 'cart.delivery.courier_eu_desc' | t }}</span>
+    </span>
+  </label>
+
+  {%- if ok -%}
+    <p class="delivery__hint">{{ 'cart.delivery.checkout_hint' | t: method: method }}</p>
+  {%- elsif method == m_locker -%}
+    <p class="delivery__hint delivery__hint--todo" data-delivery-todo>{{ 'cart.delivery.locker_required' | t }}</p>
+  {%- else -%}
+    <p class="delivery__hint delivery__hint--todo" data-delivery-todo>{{ 'cart.delivery.required' | t }}</p>
+  {%- endif -%}
+</fieldset>
