@@ -113,6 +113,25 @@ p:empty { display: none; }
   .js .up { opacity: 1; transform: none; transition: none; }
 }
 
+/* ── PRZEJŚCIA MIĘDZY STRONAMI (View Transitions) ──── */
+/* Lekkie przenikanie stron; zdjęcie produktu przechodzi z karty w galerię (skrypt w layout/theme.liquid). */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  #nav { view-transition-name: site-nav; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation-duration: 0.35s; animation-timing-function: ease; }
+  ::view-transition-group(product-hero) { animation-duration: 0.55s; animation-timing-function: var(--t-ease); }
+  ::view-transition-old(product-hero),
+  ::view-transition-new(product-hero) { height: 100%; object-fit: cover; }
+}
+
+/* ── MIKROINTERAKCJE ───────────────────────────────── */
+:is(.button, .product-form__submit, .cart-summary__checkout, .cf__submit, .pill):active:not(:disabled) { transform: scale(0.985); }
+@keyframes badge-bump { 40% { transform: scale(1.35); } }
+@media (prefers-reduced-motion: no-preference) {
+  .cart-icon__count.is-bumped { animation: badge-bump 0.45s var(--t-ease); }
+}
+
 /* ── PASEK POSTĘPU PRZEWIJANIA ─────────────────────── */
 #prog {
   position: fixed; top: 0; left: 0; z-index: 200;

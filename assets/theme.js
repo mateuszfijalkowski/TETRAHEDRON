@@ -123,7 +123,14 @@
           badge.setAttribute('aria-hidden', 'true');
           icon.appendChild(badge);
         }
+        const grew = count > Number(badge.textContent || 0);
         badge.textContent = count;
+        if (grew) {
+          // „podskok” licznika po dodaniu do koszyka (restart animacji)
+          badge.classList.remove('is-bumped');
+          void badge.offsetWidth;
+          badge.classList.add('is-bumped');
+        }
       } else if (badge) {
         badge.remove();
       }
