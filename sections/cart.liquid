@@ -25,6 +25,7 @@
           <span>{{ 'cart.subtotal' | t }}</span><span>{{ cart.total_price | money }}</span>
         </p>
         <p class="cart-summary__note">{{ 'cart.taxes_shipping' | t }}</p>
+        {% render 'inpost-picker' %}
         <button type="submit" name="update" class="cart-page__update">{{ 'cart.update' | t }}</button>
         <button type="submit" name="checkout" class="cart-summary__checkout">{{ 'cart.checkout' | t }}</button>
       </div>

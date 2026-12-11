@@ -48,8 +48,14 @@
         "id": "max_page_width",
         "label": "t:settings.layout.page_width",
         "options": [
-          { "value": "90rem", "label": "t:settings.layout.page_width_narrow" },
-          { "value": "120rem", "label": "t:settings.layout.page_width_wide" }
+          {
+            "value": "90rem",
+            "label": "t:settings.layout.page_width_narrow"
+          },
+          {
+            "value": "120rem",
+            "label": "t:settings.layout.page_width_wide"
+          }
         ],
         "default": "120rem"
       },
@@ -102,6 +108,33 @@
         "id": "social_pinterest_link",
         "label": "Pinterest",
         "default": "https://pl.pinterest.com/slawomir_fijalkowski/_saved/"
+      }
+    ]
+  },
+  {
+    "name": "t:settings.inpost.name",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "t:settings.inpost.info"
+      },
+      {
+        "type": "checkbox",
+        "id": "inpost_enabled",
+        "label": "t:settings.inpost.enabled",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "inpost_token",
+        "label": "t:settings.inpost.token",
+        "info": "t:settings.inpost.token_info"
+      },
+      {
+        "type": "checkbox",
+        "id": "inpost_sandbox",
+        "label": "t:settings.inpost.sandbox",
+        "default": false
       }
     ]
   }

@@ -26,7 +26,23 @@
     "taxes_shipping": "Podatki wliczone w cenę. Koszt dostawy obliczany przy kasie.",
     "view_cart": "Zobacz koszyk",
     "close": "Zamknij koszyk",
-    "quantity_for": "Ilość: {{ title }}"
+    "quantity_for": "Ilość: {{ title }}",
+    "inpost": {
+      "label": "Paczkomat InPost",
+      "intro": "Dostawa w Polsce do Paczkomatu? Wybierz punkt przed przejściem do kasy.",
+      "choose": "Wybierz paczkomat",
+      "change": "Zmień",
+      "clear": "Usuń",
+      "hint": "W kasie wybierz dostawę „Paczkomat InPost”.",
+      "title": "Wybierz Paczkomat InPost",
+      "close": "Zamknij",
+      "code_label": "Kod paczkomatu",
+      "code_placeholder": "np. GDA01M",
+      "save": "Zapisz",
+      "code_error": "Wpisz kod paczkomatu, np. GDA01M.",
+      "find": "Znajdź paczkomat na mapie InPost",
+      "saving": "Zapisywanie…"
+    }
   },
   "customers": {
     "login": {

@@ -1,0 +1,21 @@
+{
+  "_opis": "Strefy i stawki wysyłki. Kwoty przykładowe — klient może je potem zmieniać w panelu (Ustawienia → Wysyłka i dostawa). Nazwa stawki „Paczkomat InPost” musi zgadzać się z tekstem w koszyku. Odbioru osobistego na targach nie ma tutaj: włącza się go w panelu (Ustawienia → Wysyłka i dostawa → Odbiór osobisty) tylko na czas targów.",
+  "currency": "PLN",
+  "zones": [
+    {
+      "name": "Polska",
+      "countries": ["PL"],
+      "rates": [
+        { "name": "Paczkomat InPost", "price": "16.00", "freeFrom": "500.00" },
+        { "name": "Kurier", "price": "22.00", "freeFrom": "500.00" }
+      ]
+    },
+    {
+      "name": "Unia Europejska",
+      "countries": ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PT","RO","SK","SI","ES","SE"],
+      "rates": [
+        { "name": "Kurier — Unia Europejska", "price": "60.00", "freeFrom": "1500.00" }
+      ]
+    }
+  ]
+}
