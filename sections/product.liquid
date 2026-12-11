@@ -112,17 +112,31 @@
 
     {%- comment -%} Informacje {%- endcomment -%}
     <div class="product-info">
-      {%- if section.settings.eyebrow != blank -%}
-        <p class="product-info__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- liquid
+        assign eyebrow = product.type
+        if eyebrow == blank
+          assign eyebrow = section.settings.eyebrow
+        endif
+        assign is_mto = false
+        if product.metafields.custom.na_zamowienie.value == true
+          assign is_mto = true
+        endif
+      -%}
+      {%- if eyebrow != blank -%}
+        <p class="product-info__eyebrow">{{ eyebrow | escape }}</p>
       {%- endif -%}
       <h1 class="product-info__title">{{ product.title | escape }}</h1>
-      <div class="product-info__divider"></div>
-      <p class="product-info__price" data-price>
-        <span data-price-current>{{ current_variant.price | money }}</span>
-        <s class="product-info__compare" data-price-compare{% unless current_variant.compare_at_price > current_variant.price %} hidden{% endunless %}>
-          {{- current_variant.compare_at_price | money -}}
-        </s>
-      </p>
+      <div class="product-info__price-row">
+        <p class="product-info__price" data-price>
+          <span data-price-current>{{ current_variant.price | money }}</span>
+          <s class="product-info__compare" data-price-compare{% unless current_variant.compare_at_price > current_variant.price %} hidden{% endunless %}>
+            {{- current_variant.compare_at_price | money -}}
+          </s>
+        </p>
+        {%- if is_mto -%}
+          <span class="product-info__badge">{{ 'products.made_to_order.badge' | t }}</span>
+        {%- endif -%}
+      </div>
 
       {%- if product.description != blank -%}
         <div class="product-info__desc">{{ product.description }}</div>
@@ -132,7 +146,7 @@
         Metapole produktu custom.na_zamowienie (tak/nie): rzecz wykonywana według wskazań kupującego,
         wyłączona z prawa odstąpienia — informacja musi być widoczna przed dodaniem do koszyka.
       {%- endcomment -%}
-      {%- if product.metafields.custom.na_zamowienie.value == true -%}
+      {%- if is_mto -%}
         <div class="product-mto">
           <p class="product-mto__title">{{ 'products.made_to_order.title' | t }}</p>
           <p class="product-mto__text">{{ 'products.made_to_order.text' | t }}</p>
@@ -153,7 +167,7 @@
             -%}
             <fieldset class="variant-group">
               <legend class="variant-group__label">
-                {{- option.name | escape -}}
+                <span>{{ option.name | escape }}</span>
                 {%- if is_size and size_page != blank -%}
                   <button type="button" class="variant-group__guide" data-dialog-open="{{ size_dialog_id }}">
                     {{- 'products.size_guide' | t -}}
@@ -194,29 +208,31 @@
           {%- endfor -%}
         {%- endunless -%}
 
-        <div class="product-form__qty">
-          <label class="variant-group__label" for="{{ form_id }}-qty">{{ 'products.quantity' | t }}</label>
-          {%- assign qty_id = form_id | append: '-qty' -%}
-          {% render 'quantity-input', id: qty_id, name: 'quantity', value: 1, min: 1 %}
+        <div class="product-form__row">
+          <div class="product-form__qty">
+            {%- assign qty_id = form_id | append: '-qty' -%}
+            <label class="visually-hidden" for="{{ qty_id }}">{{ 'products.quantity' | t }}</label>
+            {% render 'quantity-input', id: qty_id, name: 'quantity', value: 1, min: 1 %}
+          </div>
+          <div class="product-form__buy" data-buy>
+            <button
+              type="submit"
+              name="add"
+              class="btn-amber product-form__submit"
+              data-add-button
+              {% unless current_variant.available %}disabled{% endunless %}
+            >
+              <span data-add-label>
+                {%- if current_variant.available -%}
+                  {{ 'products.add_to_cart' | t }}
+                {%- else -%}
+                  {{ 'products.sold_out' | t }}
+                {%- endif -%}
+              </span>
+            </button>
+          </div>
         </div>
-
-        <div class="product-form__buy" data-buy>
-          <button
-            type="submit"
-            name="add"
-            class="product-form__submit"
-            data-add-button
-            {% unless current_variant.available %}disabled{% endunless %}
-          >
-            {%- if current_variant.available -%}
-              {{ 'products.add_to_cart' | t }}
-            {%- else -%}
-              {{ 'products.sold_out' | t }}
-            {%- endif -%}
-          </button>
-          <p class="product-form__error" role="alert" data-add-error hidden></p>
-        </div>
-
+        <p class="product-form__error" role="alert" data-add-error hidden></p>
       {%- endform -%}
 
       {%- if section.settings.show_ask -%}
@@ -225,15 +241,56 @@
         </button>
       {%- endif -%}
 
-      {%- if section.blocks.size > 0 -%}
+      {%- liquid
+        assign notes = section.blocks | where: 'type', 'note'
+        assign panels = section.blocks | where: 'type', 'accordion'
+        assign metas = section.blocks | where: 'type', 'meta'
+      -%}
+      {%- if notes.size > 0 -%}
+        <ul class="product-notes" role="list">
+          {%- for block in notes -%}
+            {%- if block.settings.text != blank -%}
+              <li {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      {%- if panels.size > 0 -%}
+        <div class="product-acc">
+          {%- for block in panels -%}
+            {%- liquid
+              assign panel_body = block.settings.content
+              if panel_body == blank and block.settings.page != blank
+                assign panel_body = block.settings.page.content
+              endif
+            -%}
+            {%- if block.settings.title != blank and panel_body != blank -%}
+              <details class="product-acc__item" {{ block.shopify_attributes }}{% if block.settings.open %} open{% endif %}>
+                <summary class="product-acc__head">{{ block.settings.title | escape }}</summary>
+                <div class="product-acc__body rte">{{ panel_body }}</div>
+              </details>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      {%- if metas.size > 0 -%}
         <dl class="product-meta">
-          {%- for block in section.blocks -%}
+          {%- for block in metas -%}
             <div class="product-meta__row" {{ block.shopify_attributes }}>
               <dt>{{ block.settings.label | escape }}</dt>
               <dd>{{ block.settings.value }}</dd>
             </div>
           {%- endfor -%}
         </dl>
+      {%- endif -%}
+
+      {%- if section.settings.signature_name != blank -%}
+        <p class="product-sig">
+          <b>{{ section.settings.signature_name | escape }}</b>
+          {%- if section.settings.signature_text != blank %} <span>{{ section.settings.signature_text | escape }}</span>{% endif -%}
+        </p>
       {%- endif -%}
     </div>
   </div>
@@ -307,27 +364,32 @@
 </div>
 
 {% stylesheet %}
-  .product-page { padding: 48px 0 120px; }
+  /* Karta obiektu (H1): galeria z miniaturami z boku, jasny panel informacji;
+     bursztyn przy cenie, wyborze wariantu i „Dodaj do koszyka”. */
+  .product-page { padding: 32px 0 96px; }
   .breadcrumb {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 48px;
-    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 28px;
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mid);
   }
-  .breadcrumb a { color: var(--dim); text-decoration: none; transition: color 0.2s; }
-  .breadcrumb a:hover { color: var(--ink); }
+  .breadcrumb a { color: var(--mid); text-decoration: none; transition: color 0.2s; }
+  .breadcrumb a:hover { color: var(--accent); }
+  .breadcrumb [aria-current] { color: var(--ink); }
 
   .product-layout {
-    display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 100px); align-items: start;
+    display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 5vw, 64px); align-items: start;
   }
 
   .gallery { min-width: 0; }
+  .gallery:has(.gallery__thumbs) { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 16px; align-items: start; }
   .gallery__track {
+    grid-column: -2; grid-row: 1;
     display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
     scrollbar-width: none; overscroll-behavior-x: contain; outline: none;
   }
   .gallery__track::-webkit-scrollbar { display: none; }
   .gallery__slide {
     flex: 0 0 100%; aspect-ratio: 4 / 5; padding: 0; border: 0; overflow: hidden;
-    scroll-snap-align: start; background: #e8e5e0; cursor: zoom-in;
+    scroll-snap-align: start; background: #ecebe7; cursor: zoom-in;
   }
   .gallery__slide img,
   .gallery__placeholder { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--t-ease); }
@@ -335,13 +397,15 @@
   .gallery__slide:hover img { transform: scale(1.03); }
   .gallery__dots { display: none; justify-content: center; gap: 6px; margin-top: 12px; }
   .gallery__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--dim); opacity: 0.5; transition: opacity 0.2s, background 0.2s; }
-  .gallery__dot.is-active { background: var(--ink); opacity: 1; }
-  .gallery__thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+  .gallery__dot.is-active { background: var(--accent); opacity: 1; }
+  .gallery__thumbs { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; gap: 12px; }
   .gallery__thumb {
     aspect-ratio: 4 / 5; padding: 0; overflow: hidden; cursor: pointer;
-    background: #e8e5e0; border: none; opacity: 0.65; transition: opacity 0.2s;
+    background: #ecebe7; border: none; opacity: 0.7; transition: opacity 0.3s, box-shadow 0.3s;
   }
   .gallery__thumb:hover, .gallery__thumb.is-active { opacity: 1; }
+  .gallery__thumb.is-active { box-shadow: 0 0 0 2px var(--accent); }
+  .gallery__thumb:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .gallery__thumb img { width: 100%; height: 100%; object-fit: cover; }
 
   .lightbox {
@@ -385,61 +449,110 @@
     font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim);
   }
 
-  .product-info { position: sticky; top: calc(var(--nav-h) + 32px); }
+  .product-info { position: sticky; top: calc(var(--nav-h) + 32px); min-width: 0; }
   .product-info__eyebrow {
-    margin-bottom: 16px;
-    font-size: 10px; font-weight: 300; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim);
+    margin-bottom: 14px;
+    font-size: 11px; font-weight: 300; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mid);
   }
   .product-info__title {
-    font-family: var(--f-disp); font-size: clamp(28px, 3.5vw, 44px); font-weight: 400; line-height: 1.15;
+    font-family: var(--f-disp); font-size: clamp(36px, 4.2vw, 60px); font-weight: 400; line-height: 1.05;
   }
-  .product-info__divider { height: 1px; margin: 24px 0; background: var(--line); }
-  .product-info__price { margin-bottom: 32px; font-size: 22px; font-weight: 300; letter-spacing: 0.02em; }
+  .product-info__price-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 24px 0; }
+  .product-info__price { font-size: 24px; font-weight: 300; letter-spacing: 0.02em; color: var(--accent); }
   .product-info__compare { margin-left: 12px; font-size: 16px; color: var(--dim); }
-  .product-info__desc { margin-bottom: 40px; font-size: 14px; font-weight: 300; line-height: 1.85; color: var(--mid); }
+  .product-info__badge {
+    padding: 6px 10px; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent);
+  }
+  .product-info__desc { margin-bottom: 28px; font-size: 16px; font-weight: 300; line-height: 1.7; color: var(--mid); }
   .product-info__desc p + p { margin-top: 12px; }
 
-  .variant-group { margin: 0 0 32px; padding: 0; border: none; }
+  .variant-group { margin: 0 0 24px; padding: 0; border: none; }
   .variant-group__label {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 16px; width: 100%;
     margin-bottom: 12px; padding: 0;
-    font-size: 10px; font-weight: 300; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim);
+    font-size: 11px; font-weight: 300; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mid);
   }
   .variant-group__values { display: flex; flex-wrap: wrap; gap: 8px; }
   .variant-btn {
-    padding: 8px 20px; cursor: pointer;
-    font-size: 12px; font-weight: 300; letter-spacing: 0.08em; color: var(--ink);
-    border: 1px solid var(--line); transition: border-color 0.2s, background 0.2s, color 0.2s;
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 46px; min-width: 58px; padding: 0 16px; cursor: pointer;
+    font-size: 13px; font-weight: 300; color: var(--ink);
+    border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+    transition: border-color 0.3s, color 0.3s, box-shadow 0.3s;
   }
   .variant-btn:hover { border-color: var(--ink); }
   .variant-btn.is-unavailable { color: var(--dim); text-decoration: line-through; }
-  input:checked + .variant-btn { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-  input:focus-visible + .variant-btn { outline: 2px solid var(--ink); outline-offset: 2px; }
-
-  .product-form__qty { margin-bottom: 24px; }
-  .product-form__qty .variant-group__label { display: block; }
-  .product-form__submit {
-    width: 100%; padding: 16px 24px; cursor: pointer;
-    font-family: var(--f-text); font-size: 11px; font-weight: 300; letter-spacing: 0.2em; text-transform: uppercase;
-    background: var(--ink); color: var(--bg); border: 1px solid var(--ink);
-    transition: background 0.25s, border-color 0.25s;
-  }
-  .product-form__submit:hover:not(:disabled) { background: var(--mid); border-color: var(--mid); }
-  .product-form__submit:disabled { background: var(--dim); border-color: var(--dim); cursor: not-allowed; }
-  .product-form__error { margin-top: 12px; font-size: 12px; color: var(--error); }
+  input:checked + .variant-btn { color: var(--accent); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  input:focus-visible + .variant-btn { outline: 2px solid var(--accent); outline-offset: 2px; }
   .variant-group__guide {
-    margin-left: 14px; padding: 0; font: inherit; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
-    color: var(--mid); background: none; border: 0; border-bottom: 1px solid var(--line); cursor: pointer;
+    padding: 0 0 2px; font: inherit; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--ink); background: none; border: 0; border-bottom: 1px solid currentColor; cursor: pointer;
+    transition: color 0.3s;
   }
-  .variant-group__guide:hover { color: var(--ink); border-color: var(--ink); }
+  .variant-group__guide:hover { color: var(--accent); }
+
+  .product-form__row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; }
+  .product-form__row .qty { height: 58px; border-color: color-mix(in srgb, var(--ink) 18%, transparent); }
+  .product-form__row .qty__btn { width: 40px; color: var(--mid); }
+  .product-form__row .qty__btn:hover { background: none; color: var(--accent); }
+  .product-form__row .qty__input { border-inline: 0; }
+  .product-form__submit { width: 100%; height: 58px; padding: 0 20px; border: 0; cursor: pointer; font-family: var(--f-text); }
+  .product-form__submit:disabled { background: var(--dim); box-shadow: none; cursor: not-allowed; text-shadow: none; }
+  .product-form__submit:disabled::after { display: none; }
+  .product-form__error { margin-top: 12px; font-size: 12px; color: var(--error); }
+
   .product-ask {
-    margin-top: 20px; padding: 0 0 2px; cursor: pointer;
-    font-family: var(--f-text); font-size: 11px; font-weight: 300; letter-spacing: 0.16em; text-transform: uppercase;
-    color: var(--mid); background: none; border: 0; border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: center; width: 100%; height: 52px; margin-top: 12px;
+    padding: 0 20px; cursor: pointer;
+    font-family: var(--f-text); font-size: 12px; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--ink); background: none; border: 0; box-shadow: inset 0 0 0 1px var(--ink);
+    transition: background 0.3s, color 0.3s;
   }
-  .product-ask:hover { color: var(--ink); border-color: var(--ink); }
-  .product-mto { margin: -8px 0 32px; padding: 14px 16px; border-left: 2px solid var(--ink); background: rgb(20 20 20 / 0.04); }
-  .product-mto__title { margin: 0 0 4px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink); }
+  .product-ask:hover { background: var(--ink); color: var(--bg); }
+  .product-ask:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .product-mto {
+    margin: -4px 0 28px; padding: 14px 16px;
+    border-left: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 6%, transparent);
+  }
+  .product-mto__title { margin: 0 0 4px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
   .product-mto__text { margin: 0; font-size: 13px; font-weight: 300; line-height: 1.6; color: var(--mid); }
+
+  .product-notes { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 24px 0 0; padding: 0; list-style: none; font-size: 12px; color: var(--mid); }
+  .product-notes li::before { content: '✓'; margin-right: 6px; font-weight: 500; color: var(--accent); }
+
+  .product-acc { margin-top: 28px; border-top: 1px solid var(--line); interpolate-size: allow-keywords; }
+  .product-acc__item { border-bottom: 1px solid var(--line); }
+  .product-acc__head {
+    display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0;
+    list-style: none; cursor: pointer;
+    font-size: 12px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink);
+    transition: color 0.3s;
+  }
+  .product-acc__head::-webkit-details-marker { display: none; }
+  .product-acc__head::after { content: '+'; font-size: 18px; font-weight: 300; line-height: 1; color: var(--accent); transition: transform 0.4s var(--t-ease); }
+  .product-acc__item[open] .product-acc__head::after { transform: rotate(45deg); }
+  .product-acc__head:hover { color: var(--accent); }
+  .product-acc__item::details-content {
+    block-size: 0; overflow: hidden;
+    transition: block-size 0.5s var(--t-ease), content-visibility 0.5s allow-discrete;
+  }
+  .product-acc__item[open]::details-content { block-size: auto; }
+  .product-acc__body { padding-bottom: 20px; font-size: 15px; font-weight: 300; line-height: 1.7; color: var(--mid); }
+  .product-acc__body p + p { margin-top: 10px; }
+
+  .product-meta { margin-top: 28px; display: grid; gap: 10px; }
+  .product-meta__row { display: flex; gap: 16px; font-size: 12px; font-weight: 300; }
+  .product-meta__row dt { min-width: 80px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); }
+  .product-meta__row dd { color: var(--mid); }
+
+  .product-sig {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-top: 28px; padding-top: 20px;
+    border-top: 1px solid var(--line); font-size: 13px; font-weight: 300; color: var(--mid);
+  }
+  .product-sig b { font-family: var(--f-disp); font-size: 22px; font-weight: 400; color: var(--ink); }
+
   @keyframes product-info-in { from { opacity: 0; transform: translateY(14px); } }
   @media (prefers-reduced-motion: no-preference) {
     .product-info > * { animation: product-info-in 0.7s var(--t-ease) both; }
@@ -449,18 +562,18 @@
     .product-info > :nth-child(5) { animation-delay: 0.2s; }
     .product-info > :nth-child(n + 6) { animation-delay: 0.25s; }
   }
-  .product-meta { margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--line); display: grid; gap: 10px; }
-  .product-meta__row { display: flex; gap: 16px; font-size: 12px; font-weight: 300; }
-  .product-meta__row dt { min-width: 80px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); }
-  .product-meta__row dd { color: var(--mid); }
+  @media (prefers-reduced-motion: reduce) {
+    .product-acc__item::details-content, .product-acc__head::after { transition: none; }
+  }
 
   @media (max-width: 768px) {
+    .gallery:has(.gallery__thumbs) { display: block; }
     .gallery__dots { display: flex; }
     .gallery__thumbs { display: none; }
     .lightbox__nav { display: none; }
-    .product-page { padding-top: 32px; }
-    .breadcrumb { margin-bottom: 28px; }
-    .product-layout { grid-template-columns: 1fr; gap: 32px; }
+    .product-page { padding-top: 24px; }
+    .breadcrumb { margin-bottom: 20px; }
+    .product-layout { grid-template-columns: 1fr; gap: 28px; }
     .product-info { position: static; }
   }
 {% endstylesheet %}
@@ -470,16 +583,45 @@
   "name": "t:sections.product.name",
   "tag": "section",
   "class": "section-product",
-  "max_blocks": 6,
+  "max_blocks": 12,
   "settings": [
     {
       "type": "page", "id": "size_guide_page", "label": "t:sections.product.settings.size_guide_page.label",
       "info": "t:sections.product.settings.size_guide_page.info"
     },
     { "type": "checkbox", "id": "show_ask", "label": "t:sections.product.settings.show_ask.label", "default": true },
-    { "type": "text", "id": "eyebrow", "label": "t:sections.product.settings.eyebrow.label", "default": "TETRAHEDRON · Kolekcja" }
+    {
+      "type": "text", "id": "eyebrow", "label": "t:sections.product.settings.eyebrow.label",
+      "info": "t:sections.product.settings.eyebrow.info", "default": "TETRAHEDRON · Kolekcja"
+    },
+    { "type": "header", "content": "t:sections.product.settings.signature_header" },
+    { "type": "text", "id": "signature_name", "label": "t:sections.product.settings.signature_name.label", "default": "Sławomir Fijałkowski" },
+    {
+      "type": "text", "id": "signature_text", "label": "t:sections.product.settings.signature_text.label",
+      "default": "projekt i wykonanie · pracownia TETRAHEDRON, Gdańsk"
+    }
   ],
   "blocks": [
+    {
+      "type": "note",
+      "name": "t:sections.product.blocks.note.name",
+      "settings": [
+        { "type": "text", "id": "text", "label": "t:sections.product.blocks.note.settings.text.label", "default": "Darmowa dostawa w Polsce od 500 zł" }
+      ]
+    },
+    {
+      "type": "accordion",
+      "name": "t:sections.product.blocks.accordion.name",
+      "settings": [
+        { "type": "text", "id": "title", "label": "t:sections.product.blocks.accordion.settings.title.label", "default": "Dostawa i zwrot" },
+        { "type": "richtext", "id": "content", "label": "t:sections.product.blocks.accordion.settings.content.label" },
+        {
+          "type": "page", "id": "page", "label": "t:sections.product.blocks.accordion.settings.page.label",
+          "info": "t:sections.product.blocks.accordion.settings.page.info"
+        },
+        { "type": "checkbox", "id": "open", "label": "t:sections.product.blocks.accordion.settings.open.label", "default": false }
+      ]
+    },
     {
       "type": "meta",
       "name": "t:sections.product.blocks.meta.name",

@@ -12,15 +12,18 @@
       {%- assign cover = collection.featured_image | default: collection.products.first.featured_media.preview_image -%}
       <li>
         <a href="{{ collection.url }}" class="product-card">
-          <div class="product-card__thumb" data-label="{{ 'products.view' | t }}">
+          <div class="product-card__thumb">
             {%- if cover -%}
               {{ cover | image_url: width: 1100 | image_tag: widths: '400, 700, 1100', sizes: '(max-width: 480px) 100vw, (max-width: 768px) 50vw, 33vw', loading: 'lazy', alt: collection.title }}
             {%- else -%}
               {{ 'collection-1' | placeholder_svg_tag: 'product-card__placeholder' }}
             {%- endif -%}
+            <span class="product-card__go" aria-hidden="true">{{ 'products.view' | t }} <b>→</b></span>
           </div>
-          <p class="product-card__name">{{ collection.title | escape }}</p>
-          <p class="product-card__price">{{ 'collections.count' | t: count: collection.all_products_count }}</p>
+          <div class="product-card__meta">
+            <p class="product-card__name">{{ collection.title | escape }}</p>
+            <p class="product-card__price">{{ 'collections.count' | t: count: collection.all_products_count }}</p>
+          </div>
         </a>
       </li>
     {%- endfor -%}

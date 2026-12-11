@@ -166,6 +166,9 @@
       "anchor": {
         "label": "Anchor (# link)",
         "info": "Menu links like “/#about” scroll to this section."
+      },
+      "accent_em": {
+        "info": "Select a word and use italics — it shows in amber."
       }
     },
     "hero": {
@@ -311,7 +314,7 @@
       "settings": {
         "all_heading": {
           "label": "Heading for all products",
-          "info": "For /collections/all. Other collections show their own title."
+          "info": "For /collections/all. Other collections show their own name. Italics = amber."
         },
         "show_count": {
           "label": "Show product count"
@@ -328,6 +331,31 @@
         },
         "per_page": {
           "label": "Products per page"
+        },
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "all_intro": {
+          "label": "All products intro",
+          "info": "Other collections show their description from Shopify admin."
+        },
+        "show_numbers": {
+          "label": "Number the objects (01, 02…)"
+        },
+        "band_header": "Band below the products",
+        "band_heading": {
+          "label": "Band heading",
+          "info": "Empty = band hidden. Italics = amber."
+        },
+        "band_text": {
+          "label": "Band text"
+        },
+        "band_label": {
+          "label": "Button label"
+        },
+        "band_link": {
+          "label": "Button link",
+          "info": "Empty = Contact section on the home page."
         }
       }
     },
@@ -342,7 +370,15 @@
           "label": "Show “Ask about this product”"
         },
         "eyebrow": {
-          "label": "Text above product title"
+          "label": "Text above product title",
+          "info": "Shown when the product has no product type (the product type takes priority)."
+        },
+        "signature_header": "Designer signature",
+        "signature_name": {
+          "label": "Name"
+        },
+        "signature_text": {
+          "label": "Description"
         }
       },
       "blocks": {
@@ -354,6 +390,32 @@
             },
             "value": {
               "label": "Value"
+            }
+          }
+        },
+        "note": {
+          "name": "Short note (✓)",
+          "settings": {
+            "text": {
+              "label": "Text"
+            }
+          }
+        },
+        "accordion": {
+          "name": "Collapsible information",
+          "settings": {
+            "title": {
+              "label": "Title"
+            },
+            "content": {
+              "label": "Content"
+            },
+            "page": {
+              "label": "Or content from a page",
+              "info": "Used when “Content” is empty."
+            },
+            "open": {
+              "label": "Open by default"
             }
           }
         }

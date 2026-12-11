@@ -117,7 +117,8 @@
     transition: color 0.25s, border-color 0.25s, background 0.25s;
   }
   .nav-shop-link:hover { color: var(--accent); }
-  .nav-shop-link.is-active { color: var(--bg); background: var(--ink); border: 0; padding: 6px 14px; }
+  /* Na stronach sklepu: bursztynowy napis z tym samym podkreśleniem (zamiast czarnej pigułki) */
+  .nav-shop-link.is-active { color: var(--accent); }
 
   .cart-icon { position: relative; display: flex; align-items: center; color: var(--mid); transition: color 0.25s; }
   .cart-icon:hover { color: var(--ink); }
@@ -126,7 +127,7 @@
     position: absolute; top: -6px; right: -8px;
     width: 16px; height: 16px; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
-    background: var(--ink); color: var(--bg); font-size: 9px; font-weight: 400;
+    background: var(--accent); color: #fff; font-size: 9px; font-weight: 400;
   }
 
   /* Hamburger i menu mobilne — ukryte na desktopie */
@@ -176,7 +177,7 @@
     .mm-link:active { color: var(--mid); }
     .mm-shop {
       margin-top: 14px; padding: 16px; border: none; text-align: center;
-      background: var(--ink); color: var(--bg);
+      background: var(--accent); color: #fff;
       font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase;
     }
     .mm-bottom { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 22px; }
