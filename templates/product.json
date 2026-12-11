@@ -1,17 +1,30 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
     "main": {
       "type": "product",
-      "settings": {}
+      "blocks": {
+        "meta_1": {
+          "type": "meta",
+          "settings": {
+            "label": "Dostawa",
+            "value": "Polska i Europa"
+          }
+        },
+        "meta_2": {
+          "type": "meta",
+          "settings": {
+            "label": "Studio",
+            "value": "TETRAHEDRON, Gdańsk"
+          }
+        }
+      },
+      "block_order": [
+        "meta_1",
+        "meta_2"
+      ],
+      "settings": {
+        "eyebrow": "TETRAHEDRON · Kolekcja"
+      }
     }
   },
   "order": [

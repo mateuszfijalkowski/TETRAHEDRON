@@ -97,6 +97,239 @@
   });
   initModal();
 
+  // ════════════════════════════════════════════════════════════
+  //  SKLEP
+  // ════════════════════════════════════════════════════════════
+  const routes = (window.theme && window.theme.routes) || { cart: '/cart', cartAdd: '/cart/add', cartChange: '/cart/change' };
+
+  // ── Pole ilości „− 1 +”
+  document.addEventListener('click', (e) => {
+    const step = e.target.closest('[data-qty-step]');
+    if (!step) return;
+    const input = step.closest('[data-qty]').querySelector('[data-qty-input]');
+    const min = Number(input.min || 0);
+    input.value = Math.max(min, (Number(input.value) || 0) + Number(step.dataset.qtyStep));
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+
+  // ── Liczniki koszyka w nagłówku
+  const setCartCount = (count) => {
+    document.querySelectorAll('[data-cart-icon]').forEach((icon) => {
+      let badge = icon.querySelector('.cart-icon__count');
+      if (count > 0) {
+        if (!badge) {
+          badge = document.createElement('span');
+          badge.className = 'cart-icon__count';
+          badge.setAttribute('aria-hidden', 'true');
+          icon.appendChild(badge);
+        }
+        badge.textContent = count;
+      } else if (badge) {
+        badge.remove();
+      }
+    });
+  };
+
+  // ── Podmiana sekcji wyrenderowanych przez Shopify (Section Rendering API)
+  const cartSectionIds = () => {
+    const ids = ['cart-drawer'];
+    document.querySelectorAll('[data-cart-section]').forEach((el) => ids.push(el.dataset.cartSection));
+    return ids;
+  };
+  const renderSections = (sections) => {
+    if (!sections) return;
+    Object.entries(sections).forEach(([id, html]) => {
+      const target = document.getElementById(`shopify-section-${id}`);
+      if (!target || !html) return;
+      const fresh = new DOMParser().parseFromString(html, 'text/html').getElementById(`shopify-section-${id}`);
+      if (!fresh) return;
+      if (id === 'cart-drawer') {
+        // zachowaj stan otwarcia panelu
+        const panel = fresh.querySelector('[data-cart-drawer]');
+        const open = target.querySelector('[data-cart-drawer]')?.classList.contains('is-open');
+        if (panel && open) { panel.classList.add('is-open'); panel.removeAttribute('inert'); panel.setAttribute('aria-hidden', 'false'); }
+      }
+      target.innerHTML = fresh.innerHTML;
+    });
+    const drawer = document.querySelector('[data-cart-drawer]');
+    if (drawer) setCartCount(Number(drawer.dataset.cartCount));
+  };
+
+  // ── Panel boczny koszyka
+  let lastFocus = null;
+  const drawerEl = () => document.querySelector('[data-cart-drawer]');
+  const openDrawer = () => {
+    const d = drawerEl();
+    if (!d) return false;
+    lastFocus = document.activeElement;
+    d.classList.add('is-open');
+    d.removeAttribute('inert');
+    d.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('drawer-open');
+    setMenuOpen(false);
+    d.querySelector('.drawer__panel')?.focus();
+    return true;
+  };
+  const closeDrawer = () => {
+    const d = drawerEl();
+    if (!d || !d.classList.contains('is-open')) return;
+    d.classList.remove('is-open');
+    d.setAttribute('inert', '');
+    d.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('drawer-open');
+    lastFocus?.focus?.();
+  };
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-drawer-close]')) { closeDrawer(); return; }
+    const icon = e.target.closest('[data-cart-icon]');
+    if (icon && !(window.theme && window.theme.isCartPage) && openDrawer()) e.preventDefault();
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrawer(); });
+
+  // ── Zmiana ilości / usunięcie pozycji koszyka
+  const showCartError = (message) => {
+    document.querySelectorAll('[data-cart-error]').forEach((el) => {
+      el.textContent = message;
+      el.hidden = !message;
+    });
+  };
+  const refreshCart = async () => {
+    const res = await fetch(`${routes.root}?sections=${cartSectionIds().join(',')}`);
+    renderSections(await res.json());
+  };
+  const changeLine = async (key, quantity) => {
+    const busy = document.querySelectorAll('[data-cart-drawer], [data-cart-section]');
+    busy.forEach((el) => el.setAttribute('data-cart-busy', ''));
+    try {
+      const res = await fetch(`${routes.cartChange}.js`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ id: key, quantity, sections: cartSectionIds() }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        // np. brak tylu sztuk na stanie — pokaż komunikat Shopify i odśwież koszyk
+        await refreshCart();
+        showCartError(data.description || data.message || '');
+        return;
+      }
+      renderSections(data.sections);
+    } catch (err) {
+      window.location.href = routes.cart;
+    } finally {
+      document.querySelectorAll('[data-cart-drawer], [data-cart-section]').forEach((el) => el.removeAttribute('data-cart-busy'));
+    }
+  };
+  let qtyTimer;
+  document.addEventListener('change', (e) => {
+    const input = e.target.closest('[data-qty-input]');
+    const wrap = input && input.closest('[data-cart-key]');
+    if (!wrap) return;
+    clearTimeout(qtyTimer);
+    qtyTimer = setTimeout(() => changeLine(wrap.dataset.cartKey, Math.max(0, Number(input.value) || 0)), 350);
+  });
+  document.addEventListener('click', (e) => {
+    const remove = e.target.closest('[data-cart-remove]');
+    if (!remove) return;
+    e.preventDefault();
+    changeLine(remove.dataset.cartRemove, 0);
+  });
+
+  // ── Strona produktu: galeria, warianty, dodawanie do koszyka
+  const formatMoney = (cents, format) => {
+    const value = (cents / 100);
+    const fmt = (n, dec, thou, sep) => {
+      const [i, d] = n.toFixed(dec).split('.');
+      return i.replace(/\B(?=(\d{3})+(?!\d))/g, thou) + (d ? sep + d : '');
+    };
+    return (format || '{{amount}}').replace(/\{\{\s*(\w+)\s*\}\}/, (_, k) => ({
+      amount: fmt(value, 2, ',', '.'),
+      amount_no_decimals: fmt(value, 0, ',', '.'),
+      amount_with_comma_separator: fmt(value, 2, '.', ','),
+      amount_no_decimals_with_comma_separator: fmt(value, 0, '.', ','),
+      amount_with_space_separator: fmt(value, 2, ' ', ','),
+      amount_no_decimals_with_space_separator: fmt(value, 0, ' ', ','),
+      amount_with_apostrophe_separator: fmt(value, 2, "'", '.'),
+    })[k] ?? fmt(value, 2, ',', '.'));
+  };
+
+  const showMedia = (root, thumb) => {
+    const main = root.querySelector('[data-gallery-main]');
+    if (!main || !thumb) return;
+    main.src = thumb.dataset.src;
+    main.srcset = thumb.dataset.srcset;
+    main.alt = thumb.dataset.alt;
+    root.querySelectorAll('.gallery__thumb').forEach((t) => t.classList.toggle('is-active', t === thumb));
+  };
+  document.addEventListener('click', (e) => {
+    const thumb = e.target.closest('.gallery__thumb');
+    if (thumb) showMedia(thumb.closest('[data-product]'), thumb);
+  });
+
+  const productData = (root) => {
+    if (!root._data) root._data = JSON.parse(root.querySelector('[data-product-json]').textContent);
+    return root._data;
+  };
+  const setButton = (button, variant, texts) => {
+    const ok = variant && variant.available;
+    button.disabled = !ok;
+    button.textContent = !variant ? texts.unavailable : ok ? texts.add : texts.soldOut;
+  };
+
+  document.addEventListener('change', (e) => {
+    const radio = e.target.closest('[data-option-index]');
+    const root = radio && radio.closest('[data-product]');
+    if (!root) return;
+    const data = productData(root);
+    const selected = [...root.querySelectorAll('[data-option-index]:checked')].map((r) => r.value);
+    const variant = data.variants.find((v) => v.options.every((o, i) => o === selected[i]));
+    const form = root.querySelector('[data-product-form]');
+    setButton(form.querySelector('[data-add-button]'), variant, data.texts);
+    form.querySelector('[data-add-error]').hidden = true;
+    if (!variant) return;
+    form.querySelector('[data-variant-id]').value = variant.id;
+    root.querySelector('[data-price-current]').textContent = formatMoney(variant.price, data.moneyFormat);
+    const compare = root.querySelector('[data-price-compare]');
+    compare.hidden = !(variant.compare_at_price > variant.price);
+    if (!compare.hidden) compare.textContent = formatMoney(variant.compare_at_price, data.moneyFormat);
+    if (variant.featured_media) showMedia(root, root.querySelector(`.gallery__thumb[data-media-id="${variant.featured_media.id}"]`));
+    const url = new URL(window.location.href);
+    url.searchParams.set('variant', variant.id);
+    window.history.replaceState({}, '', url);
+  });
+
+  document.addEventListener('submit', async (e) => {
+    const form = e.target.closest('[data-product-form]');
+    if (!form || !drawerEl()) return;
+    e.preventDefault();
+    const root = form.closest('[data-product]');
+    const texts = productData(root).texts;
+    const button = form.querySelector('[data-add-button]');
+    const error = form.querySelector('[data-add-error]');
+    error.hidden = true;
+    button.disabled = true;
+    button.textContent = texts.adding;
+    const body = new FormData(form);
+    body.append('sections', cartSectionIds().join(','));
+    try {
+      const res = await fetch(`${routes.cartAdd}.js`, { method: 'POST', headers: { Accept: 'application/json' }, body });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.description || data.message || texts.error);
+      renderSections(data.sections);
+      openDrawer();
+    } catch (err) {
+      error.textContent = err.message || texts.error;
+      error.hidden = false;
+    } finally {
+      button.disabled = false;
+      button.textContent = texts.add;
+    }
+  });
+
+  document.addEventListener('shopify:section:load', (e) => {
+    if (e.target.id === 'shopify-section-cart-drawer') document.body.classList.remove('drawer-open');
+  });
+
   // W edytorze motywu sekcje są przeładowywane osobno — trzeba je ponownie zainicjować.
   document.addEventListener('shopify:section:load', (e) => initReveal(e.target));
 })();

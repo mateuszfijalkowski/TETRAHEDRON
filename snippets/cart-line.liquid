@@ -1,0 +1,41 @@
+{%- comment -%}
+  Jedna pozycja koszyka (panel boczny i strona koszyka).
+  Parametry: item (pozycja koszyka), id_prefix (unikalny prefiks id pól).
+{%- endcomment -%}
+{%- assign qty_label = 'cart.quantity_for' | t: title: item.product.title -%}
+{%- assign qty_id = id_prefix | append: '-qty-' | append: forloop_index -%}
+<li class="cart-line" data-cart-line="{{ item.key }}">
+  <a href="{{ item.url }}" class="cart-line__img" tabindex="-1" aria-hidden="true">
+    {%- if item.image -%}
+      {{ item.image | image_url: width: 240 | image_tag: loading: 'lazy', alt: '' }}
+    {%- endif -%}
+  </a>
+  <div class="cart-line__info">
+    <a href="{{ item.url }}" class="cart-line__title">{{ item.product.title | escape }}</a>
+    {%- unless item.product.has_only_default_variant -%}
+      <p class="cart-line__variant">{{ item.variant.title | escape }}</p>
+    {%- endunless -%}
+    {%- for property in item.properties -%}
+      {%- unless property.first contains '_' or property.last == blank -%}
+        <p class="cart-line__variant">{{ property.first | escape }}: {{ property.last | escape }}</p>
+      {%- endunless -%}
+    {%- endfor -%}
+    <div class="cart-line__row">
+      {% render 'quantity-input',
+        id: qty_id,
+        name: 'updates[]',
+        value: item.quantity,
+        min: 0,
+        key: item.key,
+        label: qty_label
+      %}
+      <a href="{{ item.url_to_remove }}" class="cart-line__remove" data-cart-remove="{{ item.key }}">{{ 'cart.remove' | t }}</a>
+    </div>
+  </div>
+  <div class="cart-line__price">
+    {%- if item.original_line_price > item.final_line_price -%}
+      <s>{{ item.original_line_price | money }}</s>
+    {%- endif -%}
+    {{ item.final_line_price | money }}
+  </div>
+</li>

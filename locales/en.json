@@ -17,7 +17,15 @@
     "checkout": "Checkout",
     "title": "Cart",
     "update": "Update",
-    "remove": "Remove"
+    "remove": "Remove",
+    "empty": "Your cart is empty.",
+    "continue": "Continue shopping",
+    "subtotal": "Total",
+    "discount": "Discount",
+    "taxes_shipping": "Taxes included. Shipping calculated at checkout.",
+    "view_cart": "View cart",
+    "close": "Close cart",
+    "quantity_for": "Quantity: {{ title }}"
   },
   "customers": {
     "login": {
@@ -28,7 +36,13 @@
     }
   },
   "collections": {
-    "title": "Collections"
+    "title": "Collections",
+    "count": {
+      "one": "{{ count }} item",
+      "other": "{{ count }} items"
+    },
+    "pagination": "Pages",
+    "empty": "Collection coming soon."
   },
   "gift_card": {
     "add_to_apple_wallet": "Add to Apple Wallet",
@@ -99,5 +113,19 @@
       "success_text": "Your message has been sent. We will reply by email as soon as possible.",
       "close": "Close"
     }
+  },
+  "products": {
+    "view": "View",
+    "sold_out": "Sold out",
+    "unavailable": "Unavailable",
+    "price_from": "from {{ price }}",
+    "breadcrumb": "Breadcrumb",
+    "show_image": "Show image {{ number }}",
+    "add_to_cart": "Add to cart",
+    "adding": "Adding…",
+    "add_error": "Could not add the product. Please try again.",
+    "quantity": "Quantity",
+    "decrease": "Decrease quantity",
+    "increase": "Increase quantity"
   }
 }

@@ -254,6 +254,51 @@
           }
         }
       }
+    },
+    "collection": {
+      "name": "Kolekcja",
+      "settings": {
+        "all_heading": {
+          "label": "Nagłówek listy wszystkich produktów",
+          "info": "Dla adresu /collections/all. Inne kolekcje pokazują swoją nazwę."
+        },
+        "show_count": {
+          "label": "Pokaż liczbę produktów"
+        },
+        "show_description": {
+          "label": "Pokaż opis kolekcji"
+        },
+        "per_page": {
+          "label": "Produktów na stronę"
+        }
+      }
+    },
+    "product": {
+      "name": "Produkt",
+      "settings": {
+        "eyebrow": {
+          "label": "Napis nad nazwą produktu"
+        }
+      },
+      "blocks": {
+        "meta": {
+          "name": "Informacja",
+          "settings": {
+            "label": {
+              "label": "Etykieta"
+            },
+            "value": {
+              "label": "Wartość"
+            }
+          }
+        }
+      }
+    },
+    "cart": {
+      "name": "Koszyk"
+    },
+    "cart_drawer": {
+      "name": "Panel koszyka"
     }
   }
 }

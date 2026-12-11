@@ -1,0 +1,89 @@
+{%- comment -%}
+  Koszyk w panelu bocznym. Renderowany w layout/theme.liquid; po każdej zmianie koszyka
+  theme.js pobiera jego świeżą wersję (?sections=cart-drawer) i podmienia zawartość.
+{%- endcomment -%}
+<div class="drawer" id="CartDrawer" data-cart-drawer data-cart-count="{{ cart.item_count }}" aria-hidden="true" inert>
+  <div class="drawer__backdrop" data-drawer-close></div>
+  <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="CartDrawer-title" tabindex="-1">
+    <div class="drawer__header">
+      <h2 class="drawer__title" id="CartDrawer-title">
+        {{- 'cart.title' | t -}}
+        {%- if cart.item_count > 0 %} <span class="drawer__count">({{ cart.item_count }})</span>{% endif -%}
+      </h2>
+      <button type="button" class="drawer__close" data-drawer-close aria-label="{{ 'cart.close' | t }}">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+    </div>
+
+    <p class="cart-error" role="alert" data-cart-error hidden></p>
+    {%- if cart.item_count > 0 -%}
+      <ul class="drawer__lines" role="list">
+        {%- for item in cart.items -%}
+          {% render 'cart-line', item: item, id_prefix: 'CartDrawer', forloop_index: forloop.index %}
+        {%- endfor -%}
+      </ul>
+      <div class="drawer__footer">
+        {%- if cart.total_discount > 0 -%}
+          <p class="cart-summary__row"><span>{{ 'cart.discount' | t }}</span><span>−{{ cart.total_discount | money }}</span></p>
+        {%- endif -%}
+        <p class="cart-summary__row cart-summary__row--total">
+          <span>{{ 'cart.subtotal' | t }}</span><span>{{ cart.total_price | money }}</span>
+        </p>
+        <p class="cart-summary__note">{{ 'cart.taxes_shipping' | t }}</p>
+        <form action="{{ routes.cart_url }}" method="post">
+          <button type="submit" name="checkout" class="cart-summary__checkout">{{ 'cart.checkout' | t }}</button>
+        </form>
+        <a href="{{ routes.cart_url }}" class="cart-summary__link">{{ 'cart.view_cart' | t }}</a>
+      </div>
+    {%- else -%}
+      <div class="drawer__empty">
+        <p>{{ 'cart.empty' | t }}</p>
+        <a href="{{ routes.all_products_collection_url }}" class="cart-summary__link">{{ 'cart.continue' | t }} →</a>
+      </div>
+    {%- endif -%}
+  </aside>
+</div>
+
+{% stylesheet %}
+  /* ── Panel boczny ── */
+  .drawer { position: fixed; inset: 0; z-index: 400; pointer-events: none; }
+  .drawer.is-open { pointer-events: auto; }
+  .drawer__backdrop {
+    position: absolute; inset: 0; background: rgb(20 20 20 / 0.4);
+    opacity: 0; transition: opacity 0.35s var(--t-ease);
+  }
+  .drawer.is-open .drawer__backdrop { opacity: 1; }
+  .drawer__panel {
+    position: absolute; top: 0; right: 0; bottom: 0;
+    display: flex; flex-direction: column;
+    width: min(440px, 100%); background: var(--bg);
+    box-shadow: -20px 0 60px rgb(0 0 0 / 0.08);
+    transform: translateX(100%); transition: transform 0.42s var(--t-ease);
+    outline: none;
+  }
+  .drawer.is-open .drawer__panel { transform: none; }
+  .drawer__header {
+    display: flex; align-items: center; justify-content: space-between;
+    height: var(--nav-h); padding: 0 24px; flex: none; border-bottom: 1px solid var(--line);
+  }
+  .drawer__title { font-family: var(--f-disp); font-size: 22px; font-weight: 400; }
+  .drawer__count { font-family: var(--f-text); font-size: 13px; font-weight: 300; color: var(--mid); }
+  .drawer__close { display: flex; padding: 8px; margin-right: -8px; background: none; border: none; cursor: pointer; color: var(--ink); }
+  .drawer__lines { flex: 1; overflow-y: auto; list-style: none; padding: 0 24px; }
+  .drawer__footer { flex: none; padding: 20px 24px 24px; border-top: 1px solid var(--line); }
+  .drawer__empty { display: grid; gap: 20px; justify-items: start; padding: 40px 24px; font-size: 14px; font-weight: 300; color: var(--mid); }
+  body.drawer-open { overflow: hidden; }
+  @media (prefers-reduced-motion: reduce) {
+    .drawer__panel, .drawer__backdrop { transition: none; }
+  }
+
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.cart_drawer.name",
+  "tag": "div",
+  "class": "section-cart-drawer",
+  "settings": []
+}
+{% endschema %}

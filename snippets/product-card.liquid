@@ -1,0 +1,40 @@
+{%- comment -%}
+  Karta produktu na liście (kolekcja, wyszukiwanie).
+  Parametry: product (wymagany), sizes (opcjonalnie, atrybut sizes obrazka).
+{%- endcomment -%}
+{%- liquid
+  assign image = product.featured_media.preview_image
+  assign sizes = sizes | default: '(min-width: 1100px) 25vw, (min-width: 769px) 33vw, (min-width: 481px) 50vw, 100vw'
+-%}
+<a href="{{ product.url }}" class="product-card">
+  <div class="product-card__thumb" data-label="{{ 'products.view' | t }}">
+    {%- if image -%}
+      {{
+        image
+        | image_url: width: 900
+        | image_tag:
+          widths: '300, 450, 600, 900',
+          sizes: sizes,
+          loading: 'lazy',
+          alt: image.alt | default: product.title
+      }}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'product-card__placeholder' }}
+    {%- endif -%}
+    {%- unless product.available -%}
+      <span class="product-card__badge">{{ 'products.sold_out' | t }}</span>
+    {%- endunless -%}
+  </div>
+  <p class="product-card__name">{{ product.title | escape }}</p>
+  <p class="product-card__price">
+    {%- if product.price_varies -%}
+      {%- assign price_min = product.price_min | money -%}
+      {{ 'products.price_from' | t: price: price_min }}
+    {%- else -%}
+      {{ product.price | money }}
+    {%- endif -%}
+    {%- if product.compare_at_price > product.price -%}
+      <s class="product-card__compare">{{ product.compare_at_price | money }}</s>
+    {%- endif -%}
+  </p>
+</a>
