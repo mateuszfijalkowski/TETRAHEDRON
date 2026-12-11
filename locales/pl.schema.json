@@ -109,6 +109,17 @@
     }
   },
   "sections": {
+    "related_products": {
+      "name": "Podobne produkty",
+      "settings": {
+        "heading": { "label": "Nagłówek" },
+        "limit": { "label": "Liczba produktów" },
+        "fallback_collection": {
+          "label": "Kolekcja zapasowa",
+          "info": "Gdy Shopify nie ma jeszcze rekomendacji, pokazujemy produkty z tej kolekcji. Puste = wszystkie produkty."
+        }
+      }
+    },
     "header": {
       "name": "Nagłówek",
       "settings": {
@@ -291,6 +302,13 @@
     "product": {
       "name": "Produkt",
       "settings": {
+        "size_guide_page": {
+          "label": "Strona z tabelą rozmiarów",
+          "info": "Link „Tabela rozmiarów” pojawia się przy opcji o nazwie „Rozmiar” lub „Size”. Treść edytujesz w Sklep online → Strony."
+        },
+        "show_ask": {
+          "label": "Pokaż „Zapytaj o ten produkt”"
+        },
         "eyebrow": {
           "label": "Napis nad nazwą produktu"
         }

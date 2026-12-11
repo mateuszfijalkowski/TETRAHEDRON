@@ -152,7 +152,7 @@
               <label for="{{ sort_id }}">{{ 'collections.sort' | t }}</label>
               <select id="{{ sort_id }}" name="sort_by">
                 {%- for option in collection.sort_options -%}
-                  {%- if option.value == 'relevance' -%}{%- continue -%}{%- endif -%}
+                  {%- if option.value == 'most-relevant' or option.value == 'relevance' -%}{%- continue -%}{%- endif -%}
                   <option value="{{ option.value }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>
                 {%- endfor -%}
               </select>

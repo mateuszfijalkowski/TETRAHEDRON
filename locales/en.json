@@ -150,6 +150,18 @@
     }
   },
   "products": {
+    "size_guide": "Size guide",
+    "dialog_close": "Close",
+    "ask": {
+      "open": "Ask about this product",
+      "title": "Ask about the product",
+      "lead": "Have a question about “{{ title }}” — size, material, lead time? We will reply by email.",
+      "body": "Hello, I have a question about “{{ title }}”: ",
+      "success": "Thank you — your message has been sent. We will reply as soon as possible.",
+      "field_product": "Product",
+      "field_variant": "Variant",
+      "field_link": "Link"
+    },
     "view": "View",
     "sold_out": "Sold out",
     "unavailable": "Unavailable",

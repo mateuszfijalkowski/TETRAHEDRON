@@ -621,6 +621,49 @@
     if (document.querySelector('[data-collection]')) renderCollection(window.location.href, false);
   });
 
+  // ── Okna <dialog> (tabela rozmiarów, zapytanie o produkt).
+  // Przeglądarka sama obsługuje Escape, fokus i tło; tu tylko otwieranie i zamykanie.
+  document.addEventListener('click', (e) => {
+    const opener = e.target.closest('[data-dialog-open]');
+    if (opener) {
+      const dialog = document.getElementById(opener.dataset.dialogOpen);
+      if (dialog && !dialog.open) dialog.showModal();
+      return;
+    }
+    if (e.target.closest('[data-dialog-close]')) { e.target.closest('dialog')?.close(); return; }
+    // kliknięcie w przyciemnione tło (poza oknem) zamyka okno
+    if (e.target instanceof HTMLDialogElement && e.target.open) {
+      const r = e.target.getBoundingClientRect();
+      const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      if (!inside) e.target.close();
+    }
+  });
+  // po wysłaniu formularza (sukces lub błąd) strona wraca z otwartym oknem
+  document.querySelectorAll('[data-dialog-autoopen]').forEach((el) => el.closest('dialog')?.showModal());
+
+  // Zapytanie o produkt: dopisz aktualnie wybrany wariant tuż przed wysłaniem
+  document.addEventListener('submit', (e) => {
+    const form = e.target.closest('[data-ask-form]');
+    if (!form) return;
+    const field = form.querySelector('[data-ask-variant]');
+    const product = form.closest('[data-product]');
+    if (!field || !product) return;
+    const values = [...product.querySelectorAll('[data-product-form] input[type="radio"]:checked')].map((i) => i.value);
+    if (values.length) field.value = values.join(' / ');
+  });
+
+  // ── Podobne produkty: rekomendacje Shopify zamiast kolekcji zapasowej, jeśli są
+  document.querySelectorAll('[data-related][data-url]').forEach(async (root) => {
+    try {
+      const res = await fetch(root.dataset.url);
+      if (!res.ok) return;
+      const fresh = new DOMParser().parseFromString(await res.text(), 'text/html').querySelector('[data-related]');
+      if (!fresh?.querySelector('[data-related-grid]')) return; // brak rekomendacji — zostaje kolekcja zapasowa
+      root.replaceChildren(...fresh.childNodes);
+      initReveal(root);
+    } catch (_) { /* zostaje kolekcja zapasowa */ }
+  });
+
   // W edytorze motywu sekcje są przeładowywane osobno — trzeba je ponownie zainicjować.
   document.addEventListener('shopify:section:load', (e) => initReveal(e.target));
 })();
