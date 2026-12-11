@@ -10,6 +10,8 @@
     --mid: {{ settings.color_mid }};
     --dim: {{ settings.color_dim }};
     --line: {{ settings.color_ink | color_modify: 'alpha', 0.1 }};
+    --accent: {{ settings.color_accent | default: '#9c5a17' }};
+    --accent-light: {{ settings.color_accent_light | default: '#e0a04a' }};
     --white: #ffffff;
     --error: #c0392b;
 

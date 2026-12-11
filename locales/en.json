@@ -127,7 +127,8 @@
   },
   "accessibility": {
     "skip_to_content": "Skip to content",
-    "back_to_top": "Back to top"
+    "back_to_top": "Back to top",
+    "on_this_page": "On this page"
   },
   "header": {
     "navigation": "Main navigation",

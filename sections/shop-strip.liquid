@@ -1,112 +1,189 @@
 {%- comment -%}
-  Pasek sklepu: ciemny blok z zaproszeniem + 4 produkty z wybranej kolekcji.
+  Sekcja sklepu na stronie głównej — „gablota”: duże zdjęcie wybranego produktu i lista
+  z miniaturami (widać wszystkie produkty naraz). Najechanie na wiersz podmienia duże zdjęcie (theme.js).
+  Produkty: kolekcja wybrana w ustawieniach sekcji, a jeśli pusta — automatyczna kolekcja
+  „Strona główna” (handle: strona-glowna; produkty z zaznaczonym polem „Pokaż na stronie głównej”),
+  a jeśli i ta nic nie ma — najnowsze produkty sklepu.
+  [data-float-hide]: pływający przycisk „Sklep” chowa się, gdy ta sekcja jest na ekranie.
 {%- endcomment -%}
 {%- liquid
   assign anchor = section.settings.anchor | handleize | default: section.id
-  assign collection = section.settings.collection | default: collections.all
   assign link = section.settings.link | default: routes.all_products_collection_url
+  assign limit = section.settings.limit | default: 6
+  assign home = collections['strona-glowna']
+  if section.settings.collection != blank
+    assign source = section.settings.collection
+  elsif home != blank and home.products_count > 0
+    assign source = home
+  else
+    assign source = collections.all
+  endif
 -%}
-<section id="{{ anchor }}" class="shop-strip full-width">
-  <div class="shop-strip__intro up">
-    {%- if section.settings.heading != blank or section.settings.heading_2 != blank -%}
-      <h2>
-        {{- section.settings.heading -}}
-        {%- if section.settings.heading_2 != blank -%}<br>{{ section.settings.heading_2 }}{%- endif -%}
-      </h2>
-    {%- endif -%}
-    {%- if section.settings.text != blank -%}<p>{{ section.settings.text }}</p>{%- endif -%}
-    {%- if section.settings.link_label != blank -%}
-      <a href="{{ link }}">{{ section.settings.link_label | escape }}</a>
-    {%- endif -%}
-  </div>
-  <div class="shop-strip__grid">
-    {%- for product in collection.products limit: 4 -%}
-      <a href="{{ product.url }}" class="shop-strip__item">
-        {%- if product.featured_image -%}
-          {{
-            product.featured_image
-            | image_url: width: 900
-            | image_tag:
-              widths: '300, 450, 600, 900',
-              sizes: '(min-width: 769px) 25vw, 50vw',
-              loading: 'lazy',
-              alt: product.featured_image.alt | default: product.title
-          }}
+<section id="{{ anchor }}" class="shop-strip full-width" data-float-hide>
+  <div class="shop-strip__inner">
+    <div class="shop-strip__head up">
+      <div class="shop-strip__intro">
+        {%- if section.settings.eyebrow != blank -%}
+          <span class="shop-strip__eyebrow">{{ section.settings.eyebrow | escape }}</span>
         {%- endif -%}
-        <span class="shop-strip__label">
-          <span class="shop-strip__name">{{ product.title | escape }}</span>
-          <span class="shop-strip__price">
-            {%- if product.price_varies -%}
-              {%- assign price_min = product.price_min | money -%}
-              {{ 'home.shop_strip.price_from' | t: price: price_min }}
-            {%- else -%}
-              {{ product.price | money }}
-            {%- endif -%}
-          </span>
-        </span>
-      </a>
-    {%- else -%}
-      {%- for i in (1..4) -%}
-        {%- assign placeholder_key = 'home.shop_strip.placeholder_' | append: i -%}
-        <a href="{{ link }}" class="shop-strip__item">
-          <span class="shop-strip__label">{{ placeholder_key | t }}</span>
+        {%- if section.settings.heading != blank or section.settings.heading_2 != blank -%}
+          <h2 class="shop-strip__title">
+            {{- section.settings.heading -}}
+            {%- if section.settings.heading_2 != blank %} {{ section.settings.heading_2 }}{%- endif -%}
+          </h2>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}<p class="shop-strip__text">{{ section.settings.text }}</p>{%- endif -%}
+      </div>
+      {%- if section.settings.link_label != blank -%}
+        <a class="btn-amber shop-strip__cta" href="{{ link }}">
+          {{- section.settings.link_label | escape }} <span class="btn-amber__arrow" aria-hidden="true">→</span>
         </a>
-      {%- endfor -%}
-    {%- endfor -%}
+      {%- endif -%}
+    </div>
+
+    {%- if source.products.size > 0 -%}
+      <div class="showcase up" data-showcase>
+        <div class="showcase__stage" aria-hidden="true">
+          {%- for product in source.products limit: limit -%}
+            <a href="{{ product.url }}" class="showcase__img{% if forloop.first %} is-active{% endif %}" data-i="{{ forloop.index0 }}" tabindex="-1">
+              {%- if product.featured_image -%}
+                {{
+                  product.featured_image
+                  | image_url: width: 1400
+                  | image_tag:
+                    widths: '500, 700, 900, 1100, 1400',
+                    sizes: '(min-width: 901px) 52vw, 1px',
+                    loading: 'lazy',
+                    alt: ''
+                }}
+              {%- endif -%}
+            </a>
+          {%- endfor -%}
+        </div>
+        <ol class="showcase__list">
+          {%- for product in source.products limit: limit -%}
+            <li>
+              <a href="{{ product.url }}" class="showcase__row{% if forloop.first %} is-active{% endif %}" data-row="{{ forloop.index0 }}">
+                <span class="showcase__thumb">
+                  {%- if product.featured_image -%}
+                    {{
+                      product.featured_image
+                      | image_url: width: 240
+                      | image_tag: widths: '120, 180, 240', sizes: '(min-width: 901px) 76px, 72px', loading: 'lazy', alt: ''
+                    }}
+                  {%- endif -%}
+                </span>
+                <span class="showcase__n">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+                <span class="showcase__name">{{ product.title | escape }}</span>
+                <span class="showcase__price">
+                  {%- if product.price_varies -%}
+                    {%- assign price_min = product.price_min | money -%}
+                    {{ 'home.shop_strip.price_from' | t: price: price_min }}
+                  {%- else -%}
+                    {{ product.price | money }}
+                  {%- endif -%}
+                </span>
+              </a>
+            </li>
+          {%- endfor -%}
+        </ol>
+      </div>
+    {%- else -%}
+      <ol class="showcase__list showcase__list--empty">
+        {%- for i in (1..4) -%}
+          {%- assign placeholder_key = 'home.shop_strip.placeholder_' | append: i -%}
+          <li><a href="{{ link }}" class="showcase__row"><span class="showcase__thumb"></span><span class="showcase__n">0{{ i }}</span><span class="showcase__name">{{ placeholder_key | t }}</span><span></span></a></li>
+        {%- endfor -%}
+      </ol>
+    {%- endif -%}
   </div>
 </section>
 
 {% stylesheet %}
   .shop-strip {
-    display: grid; grid-template-columns: 1fr 1fr;
+    background: var(--ink); color: var(--bg);
+    padding: 110px 0 96px;
     border-bottom: 1px solid var(--line);
   }
-  .shop-strip__intro {
-    background: var(--ink); color: var(--bg);
-    padding: 64px 56px;
-    display: flex; flex-direction: column; justify-content: center; gap: 24px;
+  .shop-strip__inner {
+    max-width: var(--page-width); margin: 0 auto; padding: 0 var(--page-margin);
+    display: flex; flex-direction: column; gap: 56px;
   }
-  .shop-strip__intro h2 {
-    font-family: var(--f-disp); font-size: clamp(28px, 3.5vw, 48px); font-weight: 400; line-height: 1.1;
+  .shop-strip__head {
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; flex-wrap: wrap;
   }
-  .shop-strip__intro p {
-    font-size: 14px; font-weight: 300; line-height: 1.8; color: rgb(248 247 245 / 0.55); max-width: 400px;
+  .shop-strip__intro { display: flex; flex-direction: column; gap: 20px; max-width: 760px; }
+  .shop-strip__eyebrow {
+    font-size: 11px; font-weight: 300; letter-spacing: 0.16em; text-transform: uppercase;
+    color: rgb(248 247 245 / 0.6);
   }
-  .shop-strip__intro a {
-    align-self: flex-start;
-    font-size: 11px; font-weight: 300; letter-spacing: 0.2em; text-transform: uppercase;
+  .shop-strip__title {
+    margin: 0; font-family: var(--f-disp); font-weight: 400;
+    font-size: clamp(40px, 4.6vw, 64px); line-height: 1;
+  }
+  .shop-strip__title em { color: var(--accent-light); }
+  .shop-strip__text {
+    margin: 0; max-width: 520px;
+    font-size: 16px; font-weight: 300; line-height: 1.7; color: rgb(248 247 245 / 0.78);
+  }
+  .shop-strip__cta { flex: none; }
+
+  /* Gablota: duże zdjęcie + lista z miniaturami */
+  .showcase { display: grid; grid-template-columns: 7fr 6fr; gap: 56px; align-items: stretch; }
+  .showcase__stage { position: relative; overflow: hidden; aspect-ratio: 1 / 1; max-height: min(78vh, 760px); width: 100%; background: #ecebe7; }
+  .showcase__img { position: absolute; inset: 0; display: block; opacity: 0; pointer-events: none; transition: opacity 0.7s var(--t-ease); }
+  .showcase__img.is-active { opacity: 1; pointer-events: auto; }
+  .showcase__img img {
+    width: 100%; height: 100%; object-fit: cover;
+    transform: scale(1.04); transition: transform 1.4s var(--t-ease);
+  }
+  .showcase__img.is-active img { transform: none; }
+
+  .showcase__list {
+    list-style: none; margin: 0; padding: 0;
+    display: flex; flex-direction: column;
+    border-top: 1px solid rgb(248 247 245 / 0.14);
+  }
+  .showcase__list > li { flex: 1; display: flex; }
+  .showcase__row {
+    flex: 1; display: grid; grid-template-columns: 76px 36px 1fr auto; align-items: center; gap: 18px;
+    padding: 10px 0; border-bottom: 1px solid rgb(248 247 245 / 0.14);
     color: var(--bg); text-decoration: none;
-    border-bottom: 1px solid rgb(248 247 245 / 0.3); padding-bottom: 2px;
-    transition: border-color 0.2s;
   }
-  .shop-strip__intro a:hover { border-color: var(--bg); }
-  .shop-strip__grid {
-    display: grid; grid-template-columns: 1fr 1fr;
-    gap: 1px; background: var(--line);
+  .showcase__thumb { display: block; width: 76px; aspect-ratio: 4 / 5; overflow: hidden; background: #ecebe7; }
+  .showcase__thumb img {
+    width: 100%; height: 100%; object-fit: cover;
+    opacity: 0.82; filter: saturate(0.85);
+    transition: opacity 0.5s, filter 0.5s, transform 0.6s var(--t-ease);
   }
-  .shop-strip__item {
-    position: relative; display: block; overflow: hidden;
-    aspect-ratio: 4 / 5; background: #e6e3de; text-decoration: none;
+  .showcase__n { font-size: 11px; font-weight: 300; letter-spacing: 0.14em; color: rgb(248 247 245 / 0.4); transition: color 0.4s; }
+  .showcase__name {
+    font-family: var(--f-disp); font-size: clamp(22px, 2.1vw, 30px); line-height: 1.1;
+    color: rgb(248 247 245 / 0.5); transition: color 0.4s, transform 0.5s var(--t-ease);
   }
-  .shop-strip__item img {
-    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-    transition: transform 0.5s var(--t-ease);
+  .showcase__price { font-size: 13px; font-weight: 300; color: rgb(248 247 245 / 0.5); transition: color 0.4s; white-space: nowrap; }
+  .showcase__row.is-active .showcase__name { color: var(--bg); transform: translateX(8px); }
+  .showcase__row.is-active .showcase__n,
+  .showcase__row.is-active .showcase__price { color: var(--accent-light); }
+  .showcase__row.is-active .showcase__thumb img { opacity: 1; filter: none; transform: scale(1.04); }
+  .showcase__row:focus-visible { outline: 2px solid var(--accent-light); outline-offset: 4px; }
+
+  @media (max-width: 900px) {
+    .shop-strip { padding: 72px 0 64px; }
+    .shop-strip__inner { gap: 40px; }
+    .shop-strip__cta { height: 56px; padding: 0 40px; }
+    .showcase { display: block; }
+    .showcase__stage { display: none; }
+    .showcase__row { grid-template-columns: 72px 1fr; grid-template-rows: auto auto; column-gap: 16px; row-gap: 4px; padding: 12px 0; }
+    .showcase__thumb { width: 72px; grid-row: 1 / span 2; }
+    .showcase__n { display: none; }
+    .showcase__name { align-self: end; color: var(--bg); font-size: 20px; }
+    .showcase__price { align-self: start; color: var(--accent-light); }
+    .showcase__row .showcase__thumb img { opacity: 1; filter: none; }
+    .showcase__row.is-active .showcase__name { transform: none; }
   }
-  .shop-strip__item:hover img { transform: scale(1.04); }
-  .shop-strip__label {
-    position: absolute; bottom: 12px; left: 12px;
-    display: flex; flex-direction: column; gap: 2px;
-    padding: 6px 12px;
-    background: rgb(248 247 245 / 0.92); backdrop-filter: blur(4px);
-    font-size: 10px; font-weight: 300; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink);
-  }
-  .shop-strip__price {
-    font-family: var(--f-disp); font-style: italic; font-size: 13px;
-    letter-spacing: 0; text-transform: none; color: var(--mid);
-  }
-  @media (max-width: 768px) {
-    .shop-strip { grid-template-columns: 1fr; }
-    .shop-strip__intro { padding: 48px 24px; }
+  @media (prefers-reduced-motion: reduce) {
+    .showcase__img, .showcase__img img, .showcase__thumb img, .showcase__name { transition: none; }
   }
 {% endstylesheet %}
 
@@ -116,12 +193,14 @@
   "tag": "div",
   "class": "section-shop-strip",
   "settings": [
+    { "type": "text", "id": "eyebrow", "label": "t:sections.shop_strip.settings.eyebrow.label" },
     { "type": "inline_richtext", "id": "heading", "label": "t:sections.all.heading.label" },
     { "type": "inline_richtext", "id": "heading_2", "label": "t:sections.all.heading_2.label", "info": "t:sections.all.heading_2.info" },
     { "type": "text", "id": "text", "label": "t:sections.all.text.label" },
     { "type": "text", "id": "link_label", "label": "t:sections.shop_strip.settings.link_label.label" },
     { "type": "url", "id": "link", "label": "t:sections.shop_strip.settings.link.label", "info": "t:sections.shop_strip.settings.link.info" },
     { "type": "collection", "id": "collection", "label": "t:sections.shop_strip.settings.collection.label", "info": "t:sections.shop_strip.settings.collection.info" },
+    { "type": "range", "id": "limit", "label": "t:sections.shop_strip.settings.limit.label", "min": 3, "max": 8, "step": 1, "default": 6 },
     { "type": "text", "id": "anchor", "label": "t:sections.all.anchor.label", "info": "t:sections.all.anchor.info", "default": "shop" }
   ],
   "presets": [{ "name": "t:sections.shop_strip.name" }]

@@ -8,8 +8,49 @@
         "show_logo": true,
         "show_signature": true,
         "heading": "TETRAHEDRON — Sławomir Fijałkowski",
-        "anchor": "hero"
+        "anchor": "hero",
+        "animate_signature": true,
+        "subtitle": "Projektant · biżuteria i obiekty · Gdańsk",
+        "portfolio_label": "Portfolio",
+        "cta_label": "Sklep",
+        "show_float": true
       }
+    },
+    "page_tiles": {
+      "type": "page-tiles",
+      "blocks": {
+        "tile_portfolio": {
+          "type": "tile",
+          "settings": {
+            "title": "Portfolio",
+            "text": "Biżuteria i obiekty autorskie",
+            "link": "/#portfolio"
+          }
+        },
+        "tile_shop": {
+          "type": "tile",
+          "settings": {
+            "title": "Sklep",
+            "text": "Unikaty z pracowni",
+            "link": "shopify://collections/all",
+            "dark": true
+          }
+        },
+        "tile_studio": {
+          "type": "tile",
+          "settings": {
+            "title": "Studio",
+            "text": "Projektowanie i audyty dla firm",
+            "link": "/#studio"
+          }
+        }
+      },
+      "block_order": [
+        "tile_portfolio",
+        "tile_shop",
+        "tile_studio"
+      ],
+      "settings": {}
     },
     "about": {
       "type": "about",
@@ -60,12 +101,13 @@
     "shop_strip": {
       "type": "shop-strip",
       "settings": {
-        "heading": "SKLEP",
-        "heading_2": "TETRAHEDRON",
+        "heading": "Obiekty, które możesz",
+        "heading_2": "<em>mieć u siebie.</em>",
         "text": "Unikatowe przedmioty użytkowe i biżuteria — tworzone ręcznie w pracowni.",
-        "link_label": "Otwórz sklep →",
+        "link_label": "Sklep",
         "link": "",
-        "anchor": "shop"
+        "anchor": "shop",
+        "eyebrow": "Sklep TETRAHEDRON"
       }
     },
     "portfolio": {
@@ -134,6 +176,7 @@
   },
   "order": [
     "hero",
+    "page_tiles",
     "about",
     "shop_strip",
     "portfolio",

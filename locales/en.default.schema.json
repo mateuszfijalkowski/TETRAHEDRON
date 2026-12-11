@@ -80,7 +80,10 @@
       "bg": "Background",
       "ink": "Text and accents",
       "mid": "Secondary text",
-      "dim": "Labels and captions"
+      "dim": "Labels and captions",
+      "accent": "Amber — buttons and accents",
+      "accent_info": "Color of the “Shop” buttons and heading highlights.",
+      "accent_light": "Amber on dark backgrounds"
     },
     "layout": {
       "name": "Layout",
@@ -112,8 +115,12 @@
     "related_products": {
       "name": "Related products",
       "settings": {
-        "heading": { "label": "Heading" },
-        "limit": { "label": "Number of products" },
+        "heading": {
+          "label": "Heading"
+        },
+        "limit": {
+          "label": "Number of products"
+        },
         "fallback_collection": {
           "label": "Fallback collection",
           "info": "When Shopify has no recommendations yet, products from this collection are shown. Empty = all products."
@@ -180,6 +187,25 @@
         "heading": {
           "label": "Hidden H1 heading (SEO)",
           "info": "Not visible, but read by search engines and screen readers."
+        },
+        "subtitle": {
+          "label": "Subtitle under the signature"
+        },
+        "animate_signature": {
+          "label": "Hand-written signature (animation)"
+        },
+        "portfolio_label": {
+          "label": "Portfolio link text"
+        },
+        "cta_label": {
+          "label": "Shop button text"
+        },
+        "cta_link": {
+          "label": "Shop button link",
+          "info": "Empty = all products."
+        },
+        "show_float": {
+          "label": "Floating “Shop” button in the corner"
         }
       }
     },
@@ -216,7 +242,13 @@
         },
         "collection": {
           "label": "Collection",
-          "info": "Shows the first 4 products. Empty = all products."
+          "info": "Empty = products marked “Show on homepage” (the “Strona główna” collection), or the newest products if none are marked."
+        },
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "limit": {
+          "label": "Number of products"
         }
       }
     },
@@ -364,6 +396,28 @@
         },
         "show_contact": {
           "label": "Show store e-mail"
+        }
+      }
+    },
+    "page_tiles": {
+      "name": "Navigation tiles",
+      "blocks": {
+        "tile": {
+          "name": "Tile"
+        }
+      },
+      "settings": {
+        "title": {
+          "label": "Title"
+        },
+        "text": {
+          "label": "Description"
+        },
+        "link": {
+          "label": "Link"
+        },
+        "dark": {
+          "label": "Highlighted (dark)"
         }
       }
     }

@@ -131,7 +131,8 @@
   },
   "accessibility": {
     "skip_to_content": "Przejdź do treści",
-    "back_to_top": "Wróć na górę"
+    "back_to_top": "Wróć na górę",
+    "on_this_page": "Na tej stronie"
   },
   "header": {
     "navigation": "Nawigacja główna",
