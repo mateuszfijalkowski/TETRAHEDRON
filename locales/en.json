@@ -71,7 +71,9 @@
   "password": {
     "title": "This shop is private",
     "password": "Password",
-    "enter": "Enter"
+    "enter": "Enter",
+    "owner": "Owner access",
+    "error": "Incorrect password."
   },
   "search": {
     "title": "Search",

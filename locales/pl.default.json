@@ -73,7 +73,9 @@
   "password": {
     "title": "Sklep jest chwilowo niedostępny",
     "password": "Hasło",
-    "enter": "Wejdź"
+    "enter": "Wejdź",
+    "owner": "Wejście dla właściciela",
+    "error": "Nieprawidłowe hasło."
   },
   "search": {
     "title": "Wyszukiwanie",

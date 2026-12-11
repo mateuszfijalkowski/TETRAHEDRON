@@ -327,6 +327,20 @@
     },
     "collections": {
       "name": "Collection list"
+    },
+    "password": {
+      "name": "Password page",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Text (if no message in Preferences)"
+        },
+        "show_contact": {
+          "label": "Show store e-mail"
+        }
+      }
     }
   }
 }

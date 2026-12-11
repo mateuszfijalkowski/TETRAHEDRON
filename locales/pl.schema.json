@@ -327,6 +327,20 @@
     },
     "collections": {
       "name": "Lista kolekcji"
+    },
+    "password": {
+      "name": "Strona z hasłem",
+      "settings": {
+        "heading": {
+          "label": "Nagłówek"
+        },
+        "text": {
+          "label": "Tekst (gdy brak komunikatu w Preferencjach)"
+        },
+        "show_contact": {
+          "label": "Pokaż e-mail sklepu"
+        }
+      }
     }
   }
 }
