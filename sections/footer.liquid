@@ -1,56 +1,104 @@
-<footer>
-  <div class="footer__copyright">
-    &copy;
-    {{ 'now' | date: '%Y' }}
-    {{ shop.name | link_to: routes.root_url }}, {{ powered_by_link }}
+{%- liquid
+  assign copyright = section.settings.copyright
+  if copyright == blank
+    assign copyright = 'footer.copyright' | t
+  endif
+-%}
+
+<footer class="site-footer full-width">
+  <a class="f-wordmark" href="{{ routes.root_url }}">{{ section.settings.wordmark | default: shop.name | escape }}</a>
+
+  <div class="f-links">
+    {%- if section.settings.show_social -%}
+      {% render 'social-links', style: 'text' %}
+    {%- endif -%}
+
+    {%- if section.settings.menu != blank and section.settings.menu.links.size > 0 -%}
+      {%- for link in section.settings.menu.links -%}
+        <a href="{{ link.url }}">{{ link.title | escape }}</a>
+      {%- endfor -%}
+    {%- else -%}
+      {%- comment -%} Brak menu — pokaż polityki sklepu (Ustawienia → Zasady) {%- endcomment -%}
+      {%- for policy in shop.policies -%}
+        <a href="{{ policy.url }}">{{ policy.title | escape }}</a>
+      {%- endfor -%}
+    {%- endif -%}
   </div>
 
-  <div class="footer__links">
-    {% for link in section.settings.menu.links %}
-      {{ link.title | link_to: link.url }}
-    {% endfor %}
-  </div>
-
-  <div class="footer__payment">
-    {% if section.settings.show_payment_icons %}
-      {% for type in shop.enabled_payment_types %}
-        {{ type | payment_type_svg_tag }}
-      {% endfor %}
-    {% endif %}
+  <div class="f-meta">
+    {%- if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 -%}
+      <div class="f-payment">
+        {%- for type in shop.enabled_payment_types -%}
+          {{ type | payment_type_svg_tag }}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+    <span class="f-copy">{{ copyright }} {{ 'now' | date: '%Y' }}</span>
   </div>
 </footer>
 
 {% stylesheet %}
-  footer {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 2rem;
+  .site-footer {
+    display: grid; grid-template-columns: 200px 1fr auto; align-items: center; gap: 40px;
+    padding: 28px 48px;
+    border-top: 1px solid var(--line);
   }
-  footer a {
-    text-decoration: none;
-    color: var(--color-foreground);
+  .f-wordmark { font-size: 13px; font-weight: 200; letter-spacing: 0.3em; text-transform: uppercase; color: var(--ink); }
+  .f-links { display: flex; flex-wrap: wrap; gap: 12px 28px; }
+  .f-links a {
+    font-size: 11px; font-weight: 300; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--mid); transition: color 0.25s;
   }
-  footer .footer__links,
-  footer .footer__payment {
-    display: flex;
-    gap: 1rem;
+  .f-links a:hover { color: var(--ink); }
+  .f-meta { display: flex; align-items: center; gap: 20px; }
+  .f-payment { display: flex; gap: 6px; }
+  .f-payment svg { width: 32px; height: auto; }
+  .f-copy { font-size: 10px; color: var(--dim); letter-spacing: 0.05em; }
+
+  @media (max-width: 768px) {
+    .site-footer {
+      grid-template-columns: 1fr; justify-items: center; gap: 18px;
+      padding: 28px 24px; text-align: center;
+    }
+    .f-links { justify-content: center; gap: 14px 22px; }
+    .f-meta { flex-direction: column; gap: 12px; }
   }
 {% endstylesheet %}
 
 {% schema %}
 {
-  "name": "t:general.footer",
+  "name": "t:sections.footer.name",
+  "class": "section-footer",
   "settings": [
+    {
+      "type": "text",
+      "id": "wordmark",
+      "label": "t:sections.footer.settings.wordmark",
+      "default": "TETRAHEDRON"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social",
+      "label": "t:sections.footer.settings.show_social",
+      "default": true
+    },
     {
       "type": "link_list",
       "id": "menu",
-      "label": "t:labels.menu"
+      "label": "t:sections.footer.settings.menu",
+      "info": "t:sections.footer.settings.menu_info"
+    },
+    {
+      "type": "text",
+      "id": "copyright",
+      "label": "t:sections.footer.settings.copyright",
+      "info": "t:sections.footer.settings.copyright_info"
     },
     {
       "type": "checkbox",
       "id": "show_payment_icons",
-      "label": "t:labels.show_payment_icons",
-      "default": true
+      "label": "t:sections.footer.settings.show_payment_icons",
+      "default": false
     }
   ]
 }

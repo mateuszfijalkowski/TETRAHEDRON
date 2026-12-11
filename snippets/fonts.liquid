@@ -1,0 +1,81 @@
+{%- comment -%}
+  Fonty hostowane w motywie (Fontsource, licencja SIL OFL 1.1 — patrz FONTS-LICENSE-*.txt).
+  DM Sans: font zmienny (oś wagi 100–1000 i oś optycznego rozmiaru), DM Serif Display: 400.
+  Podzbiory latin + latin-ext — latin-ext zawiera polskie znaki (ą, ę, ł, ś, ż…).
+  Bez Google Fonts: brak przesyłania IP odwiedzających do Google (RODO).
+{%- endcomment -%}
+
+{%- liquid
+  assign range_latin = 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD'
+  assign range_latin_ext = 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF'
+-%}
+
+{{ 'dm-sans-latin-opsz-normal.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: true }}
+{{ 'dm-serif-display-latin-400-normal.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: true }}
+
+{% style %}
+  @font-face {
+    font-family: 'DM Sans';
+    font-style: normal;
+    font-weight: 100 1000;
+    font-display: swap;
+    src: url({{ 'dm-sans-latin-ext-opsz-normal.woff2' | asset_url }}) format('woff2');
+    unicode-range: {{ range_latin_ext }};
+  }
+  @font-face {
+    font-family: 'DM Sans';
+    font-style: normal;
+    font-weight: 100 1000;
+    font-display: swap;
+    src: url({{ 'dm-sans-latin-opsz-normal.woff2' | asset_url }}) format('woff2');
+    unicode-range: {{ range_latin }};
+  }
+  @font-face {
+    font-family: 'DM Sans';
+    font-style: italic;
+    font-weight: 100 1000;
+    font-display: swap;
+    src: url({{ 'dm-sans-latin-ext-opsz-italic.woff2' | asset_url }}) format('woff2');
+    unicode-range: {{ range_latin_ext }};
+  }
+  @font-face {
+    font-family: 'DM Sans';
+    font-style: italic;
+    font-weight: 100 1000;
+    font-display: swap;
+    src: url({{ 'dm-sans-latin-opsz-italic.woff2' | asset_url }}) format('woff2');
+    unicode-range: {{ range_latin }};
+  }
+  @font-face {
+    font-family: 'DM Serif Display';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url({{ 'dm-serif-display-latin-ext-400-normal.woff2' | asset_url }}) format('woff2');
+    unicode-range: {{ range_latin_ext }};
+  }
+  @font-face {
+    font-family: 'DM Serif Display';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url({{ 'dm-serif-display-latin-400-normal.woff2' | asset_url }}) format('woff2');
+    unicode-range: {{ range_latin }};
+  }
+  @font-face {
+    font-family: 'DM Serif Display';
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url({{ 'dm-serif-display-latin-ext-400-italic.woff2' | asset_url }}) format('woff2');
+    unicode-range: {{ range_latin_ext }};
+  }
+  @font-face {
+    font-family: 'DM Serif Display';
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url({{ 'dm-serif-display-latin-400-italic.woff2' | asset_url }}) format('woff2');
+    unicode-range: {{ range_latin }};
+  }
+{% endstyle %}

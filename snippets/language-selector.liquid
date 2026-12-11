@@ -1,0 +1,23 @@
+{%- comment -%}
+  Przełącznik języka PL / EN — natywny mechanizm Shopify (języki opublikowane w
+  Ustawieniach → Języki). Wyświetla się tylko, gdy opublikowany jest więcej niż jeden język.
+  - id: unikalny identyfikator formularza (nagłówek ma wersję desktop i mobilną)
+{%- endcomment -%}
+{%- if localization.available_languages.size > 1 -%}
+  {%- form 'localization', id: id, class: 'nav-lang' -%}
+    {%- for language in localization.available_languages -%}
+      <button
+        type="submit"
+        name="language_code"
+        value="{{ language.iso_code }}"
+        lang="{{ language.iso_code }}"
+        title="{{ language.endonym_name | capitalize }}"
+        {% if language.iso_code == localization.language.iso_code %}
+          class="active" aria-current="true"
+        {% endif %}
+      >
+        {{- language.iso_code | upcase -}}
+      </button>
+    {%- endfor -%}
+  {%- endform -%}
+{%- endif -%}

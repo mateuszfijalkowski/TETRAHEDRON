@@ -48,5 +48,27 @@
     "submit": "Search",
     "no_results_html": "No results found for {{ terms }}",
     "results_for_html": "{{ count }} results found for {{ terms }}"
+  },
+  "accessibility": {
+    "skip_to_content": "Skip to content",
+    "back_to_top": "Back to top"
+  },
+  "header": {
+    "navigation": "Main navigation",
+    "menu": "Menu",
+    "shop": "Shop",
+    "cart_count": {
+      "one": "Cart, {{ count }} item",
+      "other": "Cart, {{ count }} items"
+    },
+    "links": {
+      "about": "About",
+      "portfolio": "Portfolio",
+      "studio": "Studio",
+      "contact": "Contact"
+    }
+  },
+  "footer": {
+    "copyright": "All rights reserved. © Sławomir Fijałkowski"
   }
 }

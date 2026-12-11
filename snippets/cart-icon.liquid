@@ -1,0 +1,14 @@
+{%- comment -%}
+  Ikona koszyka z liczbą produktów. Na razie prowadzi do strony koszyka;
+  boczny panel koszyka (szuflada) dojdzie w etapie sklepu.
+{%- endcomment -%}
+<a class="cart-icon" href="{{ routes.cart_url }}" aria-label="{{ 'header.cart_count' | t: count: cart.item_count }}" data-cart-icon>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+    <line x1="3" y1="6" x2="21" y2="6"/>
+    <path d="M16 10a4 4 0 01-8 0"/>
+  </svg>
+  {%- if cart.item_count > 0 -%}
+    <span class="cart-icon__count" aria-hidden="true">{{ cart.item_count }}</span>
+  {%- endif -%}
+</a>

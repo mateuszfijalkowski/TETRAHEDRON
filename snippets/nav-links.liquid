@@ -1,0 +1,18 @@
+{%- comment -%}
+  Lista linków nawigacji.
+  - menu:     menu z panelu (Sklep online → Nawigacja). Jeśli puste — używane są linki domyślne.
+  - fallback: klucze domyślnych linków oddzielone przecinkami, np. 'about,portfolio,studio'
+              (prowadzą do sekcji strony głównej: /#about itd.)
+  - class:    klasa CSS linku
+{%- endcomment -%}
+{%- if menu != blank and menu.links.size > 0 -%}
+  {%- for link in menu.links -%}
+    <a class="{{ class }}" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+  {%- endfor -%}
+{%- else -%}
+  {%- assign keys = fallback | split: ',' -%}
+  {%- for key in keys -%}
+    {%- assign label_key = 'header.links.' | append: key -%}
+    <a class="{{ class }}" href="{{ routes.root_url | append: '#' | append: key | replace: '//', '/' }}">{{ label_key | t }}</a>
+  {%- endfor -%}
+{%- endif -%}

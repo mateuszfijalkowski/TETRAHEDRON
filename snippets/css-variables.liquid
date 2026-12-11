@@ -1,18 +1,32 @@
+{%- comment -%}
+  Zmienne projektu TETRAHEDRON. Kolory edytowalne w: Edytor motywu → Ustawienia motywu → Kolory.
+  Nazwy zmiennych (--bg, --ink, --mid…) są takie same jak w poprzedniej wersji strony (Astro),
+  żeby style dało się przenosić bez zmian.
+{%- endcomment -%}
 {% style %}
-  {% # Loads all font variantions with display: swap %}
-  {{ settings.type_primary_font | font_face: font_display: 'swap' }}
-  {{ settings.type_primary_font | font_modify: 'weight', 'bold' | font_face: font_display: 'swap' }}
-  {{ settings.type_primary_font | font_modify: 'weight', 'bold' | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
-  {{ settings.type_primary_font | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
-
   :root {
-    --font-primary--family: {{ settings.type_primary_font.family }}, {{ settings.type_primary_font.fallback_families }};
-    --font-primary--style: {{ settings.type_primary_font.style }};
-    --font-primary--weight: {{ settings.type_primary_font.weight }};
+    --bg: {{ settings.color_bg }};
+    --ink: {{ settings.color_ink }};
+    --mid: {{ settings.color_mid }};
+    --dim: {{ settings.color_dim }};
+    --line: {{ settings.color_ink | color_modify: 'alpha', 0.1 }};
+    --white: #ffffff;
+    --error: #c0392b;
+
+    --f-text: 'DM Sans', system-ui, sans-serif;
+    --f-disp: 'DM Serif Display', Georgia, serif;
+
+    --t-ease: cubic-bezier(0.25, 0, 0.1, 1);
+    --nav-h: 60px;
+
     --page-width: {{ settings.max_page_width }};
-    --page-margin: {{ settings.min_page_margin }}px;
-    --color-background: {{ settings.background_color }};
-    --color-foreground: {{ settings.foreground_color }};
-    --style-border-radius-inputs: {{ settings.input_corner_radius }}px;
+    --page-margin: {{ settings.page_margin }}px;
+    --page-margin-mobile: 24px;
+
+    /* Zgodność ze stylami szkieletu Shopify (sekcje sklepu przebudujemy w kolejnych etapach) */
+    --color-background: var(--bg);
+    --color-foreground: var(--ink);
+    --font-primary--family: var(--f-text);
+    --style-border-radius-inputs: 0px;
   }
 {% endstyle %}
