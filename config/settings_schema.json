@@ -36,7 +36,7 @@
         "type": "color",
         "id": "color_dim",
         "label": "t:settings.colors.dim",
-        "default": "#b0aca6"
+        "default": "#75716b"
       },
       {
         "type": "color",
