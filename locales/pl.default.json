@@ -241,6 +241,10 @@
     "related_all": "Cały sklep"
   },
   "general": {
-    "info_pages": "Strony informacyjne"
+    "info_pages": "Strony informacyjne",
+    "meta": {
+      "tagged": "tag: {{ tags }}",
+      "page": "strona {{ page }}"
+    }
   }
 }

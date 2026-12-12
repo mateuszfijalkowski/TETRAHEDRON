@@ -15,3 +15,14 @@ node_modules/
 ## Release files
 release
 *.zip
+
+# Zmienne środowiskowe i sekrety
+.env
+.env.*
+!.env.example
+.dev.vars
+
+# Testy E2E — zależności i wyniki
+node_modules/
+tests/report/
+test-results/

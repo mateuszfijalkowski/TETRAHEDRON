@@ -1,160 +1,128 @@
-<h1 align="center" style="position: relative;">
-  <br>
-    <img src="./assets/shoppy-x-ray.svg" alt="logo" width="200">
-  <br>
-  Shopify Skeleton Theme
-</h1>
+# TETRAHEDRON — motyw sklepu Shopify
 
-A minimal, carefully structured Shopify theme designed to help you quickly get started. Designed with modularity, maintainability, and Shopify's best practices in mind.
+Autorski motyw Shopify (Online Store 2.0) dla pracowni projektowej TETRAHEDRON: biżuteria i obiekty autorskie, portfolio, usługi projektowe. Zastępuje wcześniejszą stronę w Astro (gałąź `main`, tag `astro-v1`). Zbudowany na bazie Shopify Skeleton Theme, bez frameworków CSS ani JS.
 
-<p align="center">
-  <a href="./LICENSE.md"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License"></a>
-  <a href="./actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Shopify/skeleton-theme/actions/workflows/ci.yml/badge.svg"></a>
-</p>
+> **Status:** sklep działa w trybie zamkniętym (strona z hasłem) i jest testowany przed otwarciem. Produkty w sklepie są testowe.
 
-## Getting started
+## Technologie
 
-### Prerequisites
+- **Liquid**: sekcje i bloki OS 2.0, szablony JSON.
+- **CSS** bez preprocesora: wspólne style w `assets/critical.css`, style każdej sekcji w jej `{% stylesheet %}`.
+- **JavaScript** bez bibliotek: `assets/theme.js`.
+- **Shopify Ajax Cart API** i **Section Rendering API**: koszyk działa bez przeładowania strony.
+- **InPost Geowidget**: wybór paczkomatu w koszyku. Token ustawia się w panelu motywu i nie trafia do repozytorium.
+- **Shopify Markets / Translate & Adapt**: polski (domyślny) i angielski (`/en`).
+- Fonty DM Sans i DM Serif Display, hostowane w motywie. Licencje OFL są w `FONTS-LICENSE-*.txt`.
 
-Before starting, ensure you have the latest Shopify CLI installed:
+## Funkcje
 
-- [Shopify CLI](https://shopify.dev/docs/api/shopify-cli) – helps you download, upload, preview themes, and streamline your workflows
+- **Strona główna:**
+  - hero z animowanym podpisem;
+  - portfolio i projekty studia z metaobiektów;
+  - kafelki, pasek sklepu i sekcja „O mnie”.
+- **Kolekcja:**
+  - filtry Shopify (Search & Discovery), sortowanie i paginacja;
+  - numerowane karty produktów.
+- **Karta produktu:**
+  - galeria z przewijaniem i podglądem pełnoekranowym;
+  - warianty z oznaczeniem wyprzedanych;
+  - ilość;
+  - „Zobacz także”.
+- **Koszyk:**
+  - panel boczny i strona `/cart`;
+  - krok „Dostawa”: Paczkomat InPost, kurier w Polsce lub kurier w UE;
+  - pasek darmowej dostawy.
+- **Pozostałe strony:**
+  - strony informacyjne ze spisem treści;
+  - wyszukiwarka i strona 404;
+  - strona z hasłem z zapisem do newslettera.
+- **Wersje językowe:** PL/EN. Wszystkie teksty interfejsu są w `locales/`.
 
-If you use VS Code:
+## Struktura
 
-- [Shopify Liquid VS Code Extension](https://shopify.dev/docs/storefronts/themes/tools/shopify-liquid-vscode) – provides syntax highlighting, linting, inline documentation, and auto-completion specifically designed for Liquid templates
-
-### Clone
-
-Clone this repository using Git or Shopify CLI:
-
-```bash
-git clone git@github.com:Shopify/skeleton-theme.git
-# or
-shopify theme init
+```
+assets/      CSS, JS, fonty, ikony
+blocks/      bloki motywu
+config/      settings_schema.json (definicje ustawień), settings_data.json (wartości — nie wypychać, patrz „Wdrażanie”)
+layout/      theme.liquid, password.liquid
+locales/     pl.default.json, en.json, *.schema.json (teksty panelu)
+sections/    sekcje, każda z własnym CSS i schematem
+snippets/    karta produktu, pozycja koszyka, meta tagi, ikony…
+templates/   szablony JSON
+scripts/     skrypty Node do konfiguracji sklepu (nie są częścią motywu, .shopifyignore)
+docs/        dokumentacja projektu (nie jest częścią motywu)
+tests/e2e/   testy Playwright
 ```
 
-### Preview
+## Wymagania
 
-Preview this theme using Shopify CLI:
+- [Shopify CLI](https://shopify.dev/docs/api/shopify-cli) 3.x i dostęp do sklepu (konto pracownika lub współpracownika).
+- Node.js 20+, potrzebny tylko do skryptów i testów. Sam motyw nie wymaga Node.
 
-```bash
-shopify theme dev
-```
-
-## Theme architecture
+## Uruchamianie lokalne
 
 ```bash
-.
-├── assets          # Stores static assets (CSS, JS, images, fonts, etc.)
-├── blocks          # Reusable, nestable, customizable UI components
-├── config          # Global theme settings and customization options
-├── layout          # Top-level wrappers for pages (layout templates)
-├── locales         # Translation files for theme internationalization
-├── sections        # Modular full-width page components
-├── snippets        # Reusable Liquid code or HTML fragments
-└── templates       # Templates combining sections to define page structures
+git clone <adres repozytorium>
+cd <katalog>
+shopify theme dev --store <sklep>.myshopify.com    # podgląd na żywo z lokalnych plików (tymczasowy motyw deweloperski)
+shopify theme check --fail-level error             # lint Liquid/JSON — musi przejść bez błędów
 ```
 
-To learn more, refer to the [theme architecture documentation](https://shopify.dev/docs/storefronts/themes/architecture).
+## Wdrażanie
 
-### Templates
+- `config/settings_data.json` jest w `.shopifyignore`. Wartości ustawień (m.in. token InPost, treści sekcji) są przechowywane w sklepie, a pełny push nadpisałby je wersją z repozytorium.
+- Zmiany wgrywa się w trzech krokach:
+  1. Wgraj pliki na nieopublikowany motyw testowy:
+     `shopify theme push --theme <ID testowego> --only <pliki>`
+  2. Sprawdź podgląd pod adresem `?preview_theme_id=<ID>`.
+  3. Wgraj te same pliki na motyw opublikowany.
+- Kod trafia do `shopify-theme` przez pull request z gałęzi `shopify-theme-dev`. Gałąź `main` to archiwalna wersja Astro.
 
-[Templates](https://shopify.dev/docs/storefronts/themes/architecture/templates#template-types) control what's rendered on each type of page in a theme.
+## Konfiguracja w panelu Shopify
 
-The Skeleton Theme scaffolds [JSON templates](https://shopify.dev/docs/storefronts/themes/architecture/templates/json-templates) to make it easy for merchants to customize their store.
+| Gdzie | Co |
+|---|---|
+| Motyw → Ustawienia motywu → Koszyk | próg darmowej dostawy (zł) |
+| Motyw → Ustawienia motywu → Dostawa — Paczkomaty InPost | token Geowidget (z panelu InPost) |
+| Treść → Metaobiekty | `portfolio_item`, `studio_project` (strona główna) |
+| Nawigacja | menu główne, menu stopki, menu stron informacyjnych |
+| Ustawienia → Zasady | regulamin, zwroty, wysyłka, prywatność — wymagane przed otwarciem sklepu |
 
-None of the template types are required, and not all of them are included in the Skeleton Theme. Refer to the [template types reference](https://shopify.dev/docs/storefronts/themes/architecture/templates#template-types) for a full list.
+## Skrypty (`scripts/`)
 
-### Sections
+Skrypty używają sesji Shopify CLI (`shopify store auth …`). W repozytorium nie ma kluczy ani tokenów. Sposób użycia opisuje nagłówek każdego pliku.
 
-[Sections](https://shopify.dev/docs/storefronts/themes/architecture/sections) are Liquid files that allow you to create reusable modules of content that can be customized by merchants. They can also include blocks which allow merchants to add, remove, and reorder content within a section.
+| Skrypt | Do czego | Próba bez zmian |
+|---|---|---|
+| `import-content.mjs` | metaobiekty portfolio i projektów studia oraz zdjęcia z `scripts/content/` | `--dry-run` |
+| `translations.mjs` | tłumaczenia EN treści sklepu ze słownika `scripts/content/translations-en.json` | `--dry-run` |
+| `redirects.mjs` | przekierowania adresów starej strony (przed przepięciem domeny) | `--dry-run` |
+| `shipping.mjs` | strefy i stawki wysyłki z `scripts/content/shipping.json`. **Usuwa i tworzy strefy od nowa.** | domyślnie (zmienia dopiero z `--yes`) |
 
-Sections are made customizable by including a `{% schema %}` in the body. For more information, refer to the [section schema documentation](https://shopify.dev/docs/storefronts/themes/architecture/sections/section-schema).
+## Testy
 
-### Blocks
+```bash
+npm install                      # @playwright/test — tylko do testów
+npx playwright install chromium
+STORE_URL=https://<sklep>.myshopify.com STORE_PASSWORD=<hasło witryny> npm run test:e2e
+# opcjonalnie PREVIEW_THEME_ID=<ID> — testy na nieopublikowanym motywie testowym
+```
 
-[Blocks](https://shopify.dev/docs/storefronts/themes/architecture/blocks) let developers create flexible layouts by breaking down sections into smaller, reusable pieces of Liquid. Each block has its own set of settings, and can be added, removed, and reordered within a section.
+- Testy przechodzą przez 10 scenariuszy:
+  1. strona główna;
+  2. katalog;
+  3. produkt;
+  4. warianty;
+  5. dodanie do koszyka;
+  6. zmiana ilości;
+  7. usunięcie;
+  8. przejście do kasy;
+  9. obsługa błędów;
+  10. menu mobilne.
+- Osobno sprawdzają brak poziomego przewijania na szerokościach od 320 do 1920 px.
+- Testy nie wpisują żadnych danych i nie składają zamówień. Test kasy kończy się po załadowaniu strony Shopify Checkout.
+- Hasło sklepu podaje się wyłącznie w zmiennej środowiskowej.
 
-Blocks are made customizable by including a `{% schema %}` in the body. For more information, refer to the [block schema documentation](https://shopify.dev/docs/storefronts/themes/architecture/blocks/theme-blocks/schema).
+## Licencja
 
-## Schemas
-
-When developing components defined by schema settings, we recommend these guidelines to simplify your code:
-
-- **Single property settings**: For settings that correspond to a single CSS property, use CSS variables:
-
-  ```liquid
-  <div class="collection" style="--gap: {{ block.settings.gap }}px">
-    ...
-  </div>
-
-  {% stylesheet %}
-    .collection {
-      gap: var(--gap);
-    }
-  {% endstylesheet %}
-
-  {% schema %}
-  {
-    "settings": [{
-      "type": "range",
-      "label": "gap",
-      "id": "gap",
-      "min": 0,
-      "max": 100,
-      "unit": "px",
-      "default": 0,
-    }]
-  }
-  {% endschema %}
-  ```
-
-- **Multiple property settings**: For settings that control multiple CSS properties, use CSS classes:
-
-  ```liquid
-  <div class="collection {{ block.settings.layout }}">
-    ...
-  </div>
-
-  {% stylesheet %}
-    .collection--full-width {
-      /* multiple styles */
-    }
-    .collection--narrow {
-      /* multiple styles */
-    }
-  {% endstylesheet %}
-
-  {% schema %}
-  {
-    "settings": [{
-      "type": "select",
-      "id": "layout",
-      "label": "layout",
-      "values": [
-        { "value": "collection--full-width", "label": "t:options.full" },
-        { "value": "collection--narrow", "label": "t:options.narrow" }
-      ]
-    }]
-  }
-  {% endschema %}
-  ```
-
-## CSS & JavaScript
-
-For CSS and JavaScript, we recommend using the [`{% stylesheet %}`](https://shopify.dev/docs/api/liquid/tags#stylesheet) and [`{% javascript %}`](https://shopify.dev/docs/api/liquid/tags/javascript) tags. They can be included multiple times, but the code will only appear once.
-
-### `critical.css`
-
-The Skeleton Theme explicitly separates essential CSS necessary for every page into a dedicated `critical.css` file.
-
-## Contributing
-
-We're excited for your contributions to the Skeleton Theme! This repository aims to remain as lean, lightweight, and fundamental as possible, and we kindly ask your contributions to align with this intention.
-
-Visit our [CONTRIBUTING.md](./CONTRIBUTING.md) for a detailed overview of our process, guidelines, and recommendations.
-
-## License
-
-Skeleton Theme is open-sourced under the [MIT](./LICENSE.md) License.
+Licencję ustala właściciel projektu. Plik `LICENSE.md` pochodzi z Shopify Skeleton Theme. Fonty mają własne licencje OFL.

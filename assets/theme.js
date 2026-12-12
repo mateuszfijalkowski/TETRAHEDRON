@@ -42,7 +42,14 @@
     if (e.target.closest('#nav-toggle')) { setMenuOpen(!$('mobile-menu')?.classList.contains('open')); return; }
     if (e.target.closest('#mobile-menu a')) setMenuOpen(false);
   });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenuOpen(false); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    // Fokus był w zamykanym menu (staje się ono „inert”) — oddajemy go przyciskowi menu
+    const menu = $('mobile-menu');
+    const hadFocus = !!menu?.classList.contains('open') && menu.contains(document.activeElement);
+    setMenuOpen(false);
+    if (hadFocus) $('nav-toggle')?.focus();
+  });
   window.matchMedia('(min-width: 901px)').addEventListener('change', (e) => { if (e.matches) setMenuOpen(false); });
   document.addEventListener('shopify:section:load', () => { setMenuOpen(false); onScroll(); });
 
@@ -254,6 +261,8 @@
     renderSections(await res.json());
   };
   const changeLine = async (key, quantity) => {
+    // Usunięcie pozycji kasuje element z fokusem — po odświeżeniu oddajemy fokus panelowi
+    const hadDrawerFocus = !!drawerEl()?.contains(document.activeElement);
     const busy = document.querySelectorAll('[data-cart-drawer], [data-cart-section]');
     busy.forEach((el) => el.setAttribute('data-cart-busy', ''));
     try {
@@ -274,15 +283,24 @@
       window.location.href = routes.cart;
     } finally {
       document.querySelectorAll('[data-cart-drawer], [data-cart-section]').forEach((el) => el.removeAttribute('data-cart-busy'));
+      const d = drawerEl();
+      if (hadDrawerFocus && d?.classList.contains('is-open') && !d.contains(document.activeElement)) {
+        d.querySelector('.drawer__panel')?.focus();
+      }
     }
   };
-  let qtyTimer;
+  // Osobny licznik dla każdej pozycji — szybka zmiana dwóch pozycji nie kasuje pierwszej
+  const qtyTimers = new Map();
   document.addEventListener('change', (e) => {
     const input = e.target.closest('[data-qty-input]');
     const wrap = input && input.closest('[data-cart-key]');
     if (!wrap) return;
-    clearTimeout(qtyTimer);
-    qtyTimer = setTimeout(() => changeLine(wrap.dataset.cartKey, Math.max(0, Number(input.value) || 0)), 350);
+    const key = wrap.dataset.cartKey;
+    clearTimeout(qtyTimers.get(key));
+    qtyTimers.set(key, setTimeout(() => {
+      qtyTimers.delete(key);
+      changeLine(key, Math.max(0, Number(input.value) || 0));
+    }, 350));
   });
   document.addEventListener('click', (e) => {
     const remove = e.target.closest('[data-cart-remove]');
@@ -576,6 +594,11 @@
       }
     }
   };
+
+  // Powrót przyciskiem „Wstecz” z kasy (bfcache, np. Safari): przycisk kasy znów aktywny
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) document.querySelectorAll('[data-checkout]').forEach((b) => { b.disabled = false; });
+  });
 
   // Przycisk kasy na stronie koszyka: bez wybranej dostawy (lub punktu) nie przepuszcza dalej.
   document.addEventListener('click', async (e) => {

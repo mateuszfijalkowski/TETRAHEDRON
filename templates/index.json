@@ -24,7 +24,7 @@
           "settings": {
             "title": "Portfolio",
             "text": "Biżuteria i obiekty autorskie",
-            "link": "/#portfolio"
+            "link": "#portfolio"
           }
         },
         "tile_shop": {
@@ -41,7 +41,7 @@
           "settings": {
             "title": "Studio",
             "text": "Projektowanie i audyty dla firm",
-            "link": "/#studio"
+            "link": "#studio"
           }
         }
       },
