@@ -17,7 +17,8 @@
     {%- endunless -%}
     {%- comment -%} „Paczkomat InPost” dopisuje theme.js tuż przed kasą, żeby punkt był widoczny w kasie — w koszyku pokazuje go krok „Dostawa”. {%- endcomment -%}
     {%- for property in item.properties -%}
-      {%- unless property.first contains '_' or property.last == blank or property.first == 'Paczkomat InPost' -%}
+      {%- assign prop_first_char = property.first | slice: 0 -%}
+      {%- unless prop_first_char == '_' or property.last == blank or property.first == 'Paczkomat InPost' -%}
         <p class="cart-line__variant">{{ property.first | escape }}: {{ property.last | escape }}</p>
       {%- endunless -%}
     {%- endfor -%}
