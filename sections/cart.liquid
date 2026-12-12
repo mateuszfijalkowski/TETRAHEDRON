@@ -127,7 +127,7 @@
   .cart-page__suggest { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding-top: 32px; }
   .cart-page__suggest .product-card__name { font-size: 19px; }
   @media (max-width: 900px) {
-    .cart-page__layout { grid-template-columns: 1fr; gap: 32px; }
+    .cart-page__layout { grid-template-columns: minmax(0, 1fr); gap: 32px; }
     .cart-page__summary { position: static; padding: 24px; }
     .cart-page__empty { grid-template-columns: 1fr; gap: 8px; }
     .cart-page__suggest { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -136,7 +136,11 @@
   @media (max-width: 768px) {
     .cart-page { padding-top: 40px; }
     .cart-page__header { flex-direction: column; align-items: flex-start; gap: 16px; }
-    .cart-page__lines .cart-line { grid-template-columns: 80px 1fr auto; gap: 16px; }
+    .cart-page__lines .cart-line { grid-template-columns: 80px minmax(0, 1fr) auto; gap: 16px; }
+  }
+  @media (max-width: 420px) {
+    .cart-page__summary { padding: 20px 16px; }
+    .cart-page__lines .cart-line { grid-template-columns: 72px minmax(0, 1fr); gap: 14px; }
   }
 {% endstylesheet %}
 
