@@ -1,0 +1,13 @@
+{
+  "name": "tetrahedron-theme-tests",
+  "private": true,
+  "description": "Testy E2E motywu TETRAHEDRON (Playwright). Sam motyw nie wymaga Node.",
+  "scripts": {
+    "test:e2e": "playwright test",
+    "test:e2e:list": "playwright test --list",
+    "theme:check": "shopify theme check --fail-level error"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.49.1"
+  }
+}
