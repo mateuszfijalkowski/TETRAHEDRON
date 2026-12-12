@@ -1,7 +1,7 @@
 // Najważniejsze ścieżki sklepu. Żaden test nie wpisuje danych osobowych ani płatniczych
 // i nie składa zamówienia — test kasy kończy się na załadowaniu strony Shopify Checkout.
 import { test, expect } from '@playwright/test';
-import { unlock, clearCart, firstAvailableVariant, expectNoHorizontalOverflow, url, PRODUCT } from './helpers.mjs';
+import { unlock, clearCart, addToCart, getCart, firstAvailableVariant, expectNoHorizontalOverflow, url, PRODUCT } from './helpers.mjs';
 
 test.beforeEach(async ({ page }) => {
   await unlock(page);
@@ -67,26 +67,26 @@ test('5. dodanie do koszyka otwiera panel koszyka', async ({ page }) => {
 test('6. zmiana ilości na stronie koszyka', async ({ page }) => {
   const { variant } = await firstAvailableVariant(page);
   test.skip(variant.inventory_management && variant.inventory_quantity < 2, 'za mało sztuk na stanie');
-  await page.request.post('/cart/add.js', { data: { id: variant.id, quantity: 2 } });
+  await addToCart(page, variant.id, 2);
   await page.goto(url('/cart'));
   const qty = page.locator('[data-cart-section] [data-qty-input]').first();
   await expect(qty).toHaveValue('2');
   await page.locator('[data-cart-section] [data-qty-step="-1"]').first().click();
-  await expect.poll(async () => (await (await page.request.get('/cart.js')).json()).item_count).toBe(1);
+  await expect.poll(async () => (await getCart(page)).item_count).toBe(1);
 });
 
 test('7. usunięcie produktu bez przeładowania strony', async ({ page }) => {
   const { variant } = await firstAvailableVariant(page);
-  await page.request.post('/cart/add.js', { data: { id: variant.id, quantity: 1 } });
+  await addToCart(page, variant.id, 1);
   await page.goto(url('/cart'));
   await page.locator('[data-cart-section] [data-cart-remove]').first().click();
   await expect(page.locator('.cart-empty__title, .cart-empty').first()).toBeVisible();
-  expect((await (await page.request.get('/cart.js')).json()).item_count).toBe(0);
+  expect((await getCart(page)).item_count).toBe(0);
 });
 
 test('8. przejście do kasy (bez danych i bez płatności)', async ({ page }) => {
   const { variant } = await firstAvailableVariant(page);
-  await page.request.post('/cart/add.js', { data: { id: variant.id, quantity: 1 } });
+  await addToCart(page, variant.id, 1);
   await page.goto(url('/cart'));
   const checkout = page.locator('[data-checkout]');
   // bez wybranej dostawy kasa jest zablokowana
@@ -112,9 +112,9 @@ test('9. obsługa błędów: 404, puste wyszukiwanie, brak sztuk', async ({ page
   // dodanie ponad stan: Shopify odrzuca nadmiar, a sklep pokazuje komunikat
   const { variant } = await firstAvailableVariant(page);
   test.skip(!variant.inventory_management, 'wariant bez śledzenia stanu');
-  const res2 = await page.request.post('/cart/add.js', { data: { id: variant.id, quantity: 999 } });
-  const cart = await (await page.request.get('/cart.js')).json();
-  expect(res2.status() === 422 || cart.item_count < 999).toBeTruthy();
+  const status2 = await addToCart(page, variant.id, 999);
+  const cart = await getCart(page);
+  expect(status2 === 422 || cart.item_count < 999).toBeTruthy();
 });
 
 test('10. nawigacja mobilna', async ({ page, isMobile }) => {
@@ -139,7 +139,7 @@ test.describe('responsywność: brak poziomego przewijania', () => {
       test.skip(isMobile, 'szerokości ustawiane w projekcie desktop');
       await page.setViewportSize({ width, height: 900 });
       const { variant } = await firstAvailableVariant(page);
-      await page.request.post('/cart/add.js', { data: { id: variant.id, quantity: 1 } });
+      await addToCart(page, variant.id, 1);
       for (const path of ['/', '/collections/all', PRODUCT, '/cart', '/search?q=a']) {
         await page.goto(url(path));
         await expectNoHorizontalOverflow(page);

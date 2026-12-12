@@ -6,12 +6,15 @@ import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
   testDir: './tests/e2e',
+  // hasło witryny wpisywane raz, poza testami i bez śladu — patrz tests/e2e/global-setup.mjs
+  globalSetup: './tests/e2e/global-setup.mjs',
   timeout: 45_000,
   retries: 1,
   workers: 1, // jeden koszyk na sesję — testy koszyka nie mogą biec równolegle
   reporter: [['list'], ['html', { open: 'never', outputFolder: 'tests/report' }]],
   use: {
     baseURL: process.env.STORE_URL || 'https://tetrahedron-shop.myshopify.com',
+    storageState: 'tests/.auth/storefront.json',
     locale: 'pl-PL',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',

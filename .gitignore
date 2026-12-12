@@ -26,3 +26,4 @@ release
 node_modules/
 tests/report/
 test-results/
+tests/.auth/
