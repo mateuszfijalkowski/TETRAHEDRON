@@ -5,24 +5,43 @@
   endif
 -%}
 
-<footer class="site-footer full-width">
+{%- comment -%} data-float-hide: pływający „Sklep” chowa się nad stopką (theme.js), żeby jej nie zasłaniał {%- endcomment -%}
+<footer class="site-footer full-width" data-float-hide>
   <a class="f-wordmark" href="{{ routes.root_url }}">{{ section.settings.wordmark | default: shop.name | escape }}</a>
 
   <div class="f-links">
     {%- if section.settings.show_social -%}
-      {% render 'social-links', style: 'text' %}
+      <div class="f-row">{% render 'social-links', style: 'text' %}</div>
     {%- endif -%}
 
-    {%- if section.settings.menu != blank and section.settings.menu.links.size > 0 -%}
-      {%- for link in section.settings.menu.links -%}
-        <a href="{{ link.url }}">{{ link.title | escape }}</a>
-      {%- endfor -%}
-    {%- else -%}
-      {%- comment -%} Brak menu — pokaż polityki sklepu (Ustawienia → Zasady) {%- endcomment -%}
-      {%- for policy in shop.policies -%}
-        <a href="{{ policy.url }}">{{ policy.title | escape }}</a>
-      {%- endfor -%}
-    {%- endif -%}
+    <div class="f-row f-row--legal" data-cookie-label="{{ 'footer.policies.cookies' | t | escape }}">
+      {%- if section.settings.menu != blank and section.settings.menu.links.size > 0 -%}
+        {%- for link in section.settings.menu.links -%}
+          <a href="{{ link.url }}">{{ link.title | escape }}</a>
+        {%- endfor -%}
+      {%- else -%}
+        {%- comment -%}
+          Brak menu — polityki sklepu (Ustawienia → Polityki) pod krótkimi nazwami, w stałej kolejności.
+          Polityki spoza listy dochodzą na końcu pod własną nazwą. Link do ustawień cookies dokleja Shopify.
+        {%- endcomment -%}
+        {%- assign order = 'terms-of-service,refund-policy,shipping-policy,privacy-policy,contact-information' | split: ',' -%}
+        {%- for handle in order -%}
+          {%- for policy in shop.policies -%}
+            {%- assign policy_handle = policy.url | split: '/' | last -%}
+            {%- if policy_handle == handle -%}
+              {%- assign label_key = handle | replace: '-', '_' | prepend: 'footer.policies.' -%}
+              <a href="{{ policy.url }}">{{ label_key | t }}</a>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endfor -%}
+        {%- for policy in shop.policies -%}
+          {%- assign policy_handle = policy.url | split: '/' | last -%}
+          {%- unless order contains policy_handle -%}
+            <a href="{{ policy.url }}">{{ policy.title | escape }}</a>
+          {%- endunless -%}
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
   </div>
 
   <div class="f-meta">
@@ -41,15 +60,19 @@
   .site-footer {
     display: grid; grid-template-columns: 200px 1fr auto; align-items: center; gap: 40px;
     padding: 28px 48px;
+    padding-inline-end: 104px; /* miejsce na przycisk „do góry” (#btt) w prawym dolnym rogu */
     border-top: 1px solid var(--line);
   }
   .f-wordmark { font-size: 13px; font-weight: 200; letter-spacing: 0.3em; text-transform: uppercase; color: var(--ink); }
-  .f-links { display: flex; flex-wrap: wrap; gap: 12px 28px; }
+  .f-links { display: flex; flex-direction: column; gap: 12px; }
+  .f-row { display: flex; flex-wrap: wrap; gap: 10px 28px; }
   .f-links a {
     font-size: 11px; font-weight: 300; letter-spacing: 0.12em; text-transform: uppercase;
     color: var(--mid); transition: color 0.25s;
   }
   .f-links a:hover { color: var(--ink); }
+  .f-row--legal { gap: 10px 22px; }
+  .f-row--legal a { font-size: 10px; letter-spacing: 0.1em; }
   .f-meta { display: flex; align-items: center; gap: 20px; }
   .f-payment { display: flex; gap: 6px; }
   .f-payment svg { width: 32px; height: auto; }
@@ -58,9 +81,10 @@
   @media (max-width: 768px) {
     .site-footer {
       grid-template-columns: 1fr; justify-items: center; gap: 18px;
-      padding: 28px 24px; text-align: center;
+      padding: 28px 24px 80px; text-align: center;
     }
-    .f-links { justify-content: center; gap: 14px 22px; }
+    .f-links { align-items: center; }
+    .f-row { justify-content: center; gap: 14px 22px; }
     .f-meta { flex-direction: column; gap: 12px; }
   }
 {% endstylesheet %}
