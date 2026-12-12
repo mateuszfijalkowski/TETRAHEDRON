@@ -241,11 +241,15 @@
         {%- for product in collection.products -%}
           {%- liquid
             assign n = nil
+            assign eager_first = false
+            if forloop.first and paginate.current_page == 1
+              assign eager_first = true
+            endif
             if section.settings.show_numbers
               assign n = paginate.current_offset | plus: forloop.index
             endif
           -%}
-          <div class="up up-d{{ forloop.index0 | modulo: 3 }}">{% render 'product-card', product: product, n: n %}</div>
+          <div class="up up-d{{ forloop.index0 | modulo: 3 }}">{% render 'product-card', product: product, n: n, eager: eager_first %}</div>
         {%- endfor -%}
       </div>
       {%- if paginate.pages > 1 -%}

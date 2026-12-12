@@ -37,9 +37,12 @@
               {%- liquid
                 if media.id == featured.id
                   assign loading = 'eager'
+                  assign priority = 'high'
                 else
                   assign loading = 'lazy'
+                  assign priority = 'auto'
                 endif
+                assign slide_alt = media.alt | default: product.title
               -%}
               {{
                 media.preview_image
@@ -48,7 +51,8 @@
                   widths: '500, 750, 1000, 1300, 1600',
                   sizes: '(min-width: 769px) 50vw, 100vw',
                   loading: loading,
-                  alt: media.alt | default: product.title
+                  fetchpriority: priority,
+                  alt: slide_alt
               }}
             </button>
           {%- endfor -%}
