@@ -6,6 +6,7 @@
   <div class="t-inner about__grid">
     <div class="about__media up">
       {%- if section.settings.image -%}
+        {%- assign about_alt = section.settings.image.alt | default: section.settings.heading | strip_html -%}
         {{
           section.settings.image
           | image_url: width: 1000
@@ -13,7 +14,7 @@
             widths: '300, 500, 700, 1000',
             sizes: '(min-width: 769px) 30vw, 260px',
             loading: 'lazy',
-            alt: section.settings.image.alt
+            alt: about_alt
         }}
       {%- else -%}
         {{ 'image' | placeholder_svg_tag: 'about__placeholder' }}

@@ -42,7 +42,14 @@
     if (e.target.closest('#nav-toggle')) { setMenuOpen(!$('mobile-menu')?.classList.contains('open')); return; }
     if (e.target.closest('#mobile-menu a')) setMenuOpen(false);
   });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenuOpen(false); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    // Fokus był w zamykanym menu (staje się ono „inert”) — oddajemy go przyciskowi menu
+    const menu = $('mobile-menu');
+    const hadFocus = !!menu?.classList.contains('open') && menu.contains(document.activeElement);
+    setMenuOpen(false);
+    if (hadFocus) $('nav-toggle')?.focus();
+  });
   window.matchMedia('(min-width: 901px)').addEventListener('change', (e) => { if (e.matches) setMenuOpen(false); });
   document.addEventListener('shopify:section:load', () => { setMenuOpen(false); onScroll(); });
 

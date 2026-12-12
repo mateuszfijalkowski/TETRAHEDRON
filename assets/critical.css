@@ -47,7 +47,7 @@ p:empty { display: none; }
   background: var(--ink); color: var(--bg); font-size: 12px; letter-spacing: 0.1em;
 }
 
-:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 /* ── UKŁAD STRONY ──────────────────────────────────── */
 /* Nawigacja jest przyklejona (position: fixed) — treść zaczyna się pod nią. */
@@ -147,9 +147,9 @@ p:empty { display: none; }
   display: flex; align-items: center; justify-content: center;
   background: var(--bg); border: 1px solid var(--line);
   font-size: 14px; color: var(--mid); cursor: pointer;
-  opacity: 0; pointer-events: none; transition: opacity 0.3s, background 0.2s;
+  opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.3s, background 0.2s, visibility 0s linear 0.3s;
 }
-#btt.show { opacity: 1; pointer-events: auto; }
+#btt.show { opacity: 1; visibility: visible; pointer-events: auto; transition-delay: 0s; }
 #btt:hover { background: var(--ink); color: var(--bg); }
 
 /* ── SEKCJE STRONY GŁÓWNEJ ─────────────────────────── */
@@ -324,6 +324,7 @@ body:has(.dialog[open]) { overflow: hidden; }
 .cart-line__variant { margin-top: 4px; font-size: 12px; font-weight: 300; color: var(--mid); }
 .cart-line__row { display: flex; align-items: center; gap: 16px; margin-top: 12px; }
 .cart-line__remove {
+  padding-block: 6px;
   font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim);
   text-decoration: none; border-bottom: 1px solid transparent;
 }
@@ -544,6 +545,7 @@ a.cart-summary__checkout { text-decoration: none; }
   opacity: 0; transform: translateY(16px); pointer-events: none;
   transition: opacity 0.5s var(--t-ease), transform 0.5s var(--t-ease), --amb-x 0.3s var(--t-ease), --amb-y 0.3s var(--t-ease), --amb-r 0.7s var(--t-ease), text-shadow 0.7s var(--t-ease);
 }
+.float-shop:not(.is-visible) { visibility: hidden; }
 .float-shop.is-visible { opacity: 1; transform: none; pointer-events: auto; }
 body:has(.float-shop.is-visible) #btt { bottom: 96px; }
 @media (prefers-reduced-motion: reduce) { .float-shop { transition: none; } }
