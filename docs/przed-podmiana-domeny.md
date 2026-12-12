@@ -25,8 +25,8 @@ Stan na 2026-12-11: [x] = zrobione w sklepie docelowym.
       „Courier”, „Courier — European Union” — przepływ „SPRAWDŹ DOSTAWĘ” zamienia je na polskie.
 - [x] Wygląd kasy wg `docs/kasa-wyglad.md`. *(Akcje zamówienia „Zwróć” i „Anuluj” wyłączone —
       do decyzji razem z regulaminem zwrotów.)*
-- [ ] Regulamin, zwroty (14 dni), prywatność, dostawa, kontakt — szkice w `docs/prawne/`, uzupełnione
-      danymi firmy i sprawdzone; wklejone w Ustawienia → Zasady.
+- [ ] Regulamin, zwroty (14 dni), prywatność, dostawa, kontakt — uzupełnione danymi firmy, sprawdzone
+      i wklejone w Ustawienia → Zasady (treści prawne są prowadzone poza repozytorium).
 - [ ] Płatności: Shopify Payments (karty, BLIK, Przelewy24, Apple/Google Pay) [+ PayPal].
 - [x] Wysyłka: `node scripts/shipping.mjs --store <sklep>` (podgląd), potem z `--yes`; kwoty z klientem.
       *(stawki jak w sklepie testowym; poprzednie strefy klienta zastąpione)*
