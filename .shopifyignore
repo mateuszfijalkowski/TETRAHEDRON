@@ -19,3 +19,13 @@ scripts/**/*
 # Dokumentacja projektu — nie jest częścią motywu
 docs/*
 docs/**/*
+
+# Ustawienia motywu (w tym token InPost) żyją w sklepie — nigdy ich nie wypychamy ani nie pobieramy
+config/settings_data.json
+
+# Testy E2E i narzędzia Node — nie są częścią motywu
+tests/*
+tests/**/*
+package.json
+package-lock.json
+playwright.config.mjs
