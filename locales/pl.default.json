@@ -171,7 +171,15 @@
     }
   },
   "footer": {
-    "copyright": "Wszystkie prawa zastrzeżone. © Sławomir Fijałkowski"
+    "copyright": "Wszystkie prawa zastrzeżone. © Sławomir Fijałkowski",
+    "policies": {
+      "terms_of_service": "Regulamin",
+      "refund_policy": "Zwroty",
+      "shipping_policy": "Wysyłka",
+      "privacy_policy": "Prywatność",
+      "contact_information": "Kontakt",
+      "cookies": "Cookies"
+    }
   },
   "home": {
     "shop_strip": {

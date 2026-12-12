@@ -834,4 +834,15 @@
 
   // W edytorze motywu sekcje są przeładowywane osobno — trzeba je ponownie zainicjować.
   document.addEventListener('shopify:section:load', (e) => initReveal(e.target));
+
+  // ── Stopka: Shopify dokleja link „Preferencje dotyczące plików cookie” — skracamy jego nazwę
+  const legalRow = document.querySelector('[data-cookie-label]');
+  if (legalRow) {
+    const label = legalRow.dataset.cookieLabel;
+    const shorten = () => legalRow.querySelectorAll('a[href="#shopifyReshowConsentBanner"]').forEach((a) => {
+      if (a.textContent !== label) a.textContent = label;
+    });
+    shorten();
+    new MutationObserver(shorten).observe(legalRow, { childList: true });
+  }
 })();
