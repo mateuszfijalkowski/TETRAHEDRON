@@ -9,27 +9,52 @@ export const url = (path) => {
   return path + (path.includes('?') ? '&' : '?') + `preview_theme_id=${previewId}`;
 };
 
-/** Przechodzi przez stronę z hasłem, jeśli sklep jest zablokowany. Hasło tylko ze zmiennej środowiskowej. */
+/** Sprawdza, że sesja z global-setup odblokowała sklep. Hasła tu nie wpisujemy: wszystko, co robi test,
+ *  trafia do śladu (trace), a hasło nie może się tam znaleźć. */
 export async function unlock(page) {
   await page.goto(url('/'));
-  if (!new URL(page.url()).pathname.startsWith('/password')) return;
-  const password = process.env.STORE_PASSWORD;
-  if (!password) throw new Error('Sklep jest zablokowany hasłem — ustaw STORE_PASSWORD');
-  await page.locator('form[action*="password"] input[type="password"]').fill(password);
-  await page.locator('form[action*="password"] [type="submit"]').click();
-  await page.waitForURL((u) => !u.pathname.startsWith('/password'));
+  if (new URL(page.url()).pathname.startsWith('/password')) {
+    throw new Error('Sklep nadal pokazuje stronę z hasłem — sprawdź STORE_PASSWORD (global-setup)');
+  }
+}
+
+/** Zapytanie do Ajax API sklepu wykonane wewnątrz strony (fetch przeglądarki).
+ *  Nie używamy page.request: Shopify odrzuca ten klient (HTTP 429) jako ruch spoza przeglądarki.
+ *  Strona musi być już otwarta w domenie sklepu (robi to unlock w beforeEach). */
+export async function ajax(page, path, body) {
+  return page.evaluate(async ({ path, body }) => {
+    const init = body === undefined ? {} : {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(body),
+    };
+    const res = await fetch(path, init);
+    let json = null;
+    try { json = await res.json(); } catch { /* brak JSON */ }
+    return { status: res.status, ok: res.ok, json };
+  }, { path, body });
 }
 
 /** Czyści koszyk przez Ajax API (bez interfejsu). */
 export async function clearCart(page) {
-  await page.request.post('/cart/clear.js');
+  await ajax(page, '/cart/clear.js', {});
+}
+
+/** Dodaje wariant do koszyka; zwraca status HTTP (422 = odrzucone, np. ponad stan). */
+export async function addToCart(page, id, quantity = 1) {
+  return (await ajax(page, '/cart/add.js', { id, quantity })).status;
+}
+
+/** Aktualny koszyk (/cart.js). */
+export async function getCart(page) {
+  return (await ajax(page, '/cart.js')).json;
 }
 
 /** Pierwszy dostępny wariant produktu (z /products/<handle>.js). */
 export async function firstAvailableVariant(page, handlePath = PRODUCT) {
-  const res = await page.request.get(`${handlePath}.js`);
-  expect(res.ok()).toBeTruthy();
-  const product = await res.json();
+  const res = await ajax(page, `${handlePath}.js`);
+  expect(res.ok, `GET ${handlePath}.js → HTTP ${res.status}`).toBeTruthy();
+  const product = res.json;
   const variant = product.variants.find((v) => v.available);
   if (!variant) throw new Error(`Brak dostępnego wariantu w ${handlePath}`);
   return { product, variant };
