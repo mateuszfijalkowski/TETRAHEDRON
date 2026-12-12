@@ -125,4 +125,10 @@ STORE_URL=https://<sklep>.myshopify.com STORE_PASSWORD=<hasło witryny> npm run 
 
 ## Licencja
 
-Licencję ustala właściciel projektu. Plik `LICENSE.md` pochodzi z Shopify Skeleton Theme. Fonty mają własne licencje OFL.
+© Mateusz Fijałkowski. Wszelkie prawa zastrzeżone.
+
+Kod jest publiczny jako portfolio: można go przeglądać, ale nie wolno go kopiować ani wykorzystywać bez zgody autora. Projekt graficzny, zdjęcia, teksty i logo TETRAHEDRON należą do Sławomira Fijałkowskiego.
+
+Wyjątki:
+- części pochodzące z Shopify Skeleton Theme podlegają warunkom z pliku [`LICENSE.md`](LICENSE.md);
+- fonty DM Sans i DM Serif Display mają licencje OFL (`FONTS-LICENSE-*.txt`).
