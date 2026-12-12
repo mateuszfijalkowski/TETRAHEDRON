@@ -235,6 +235,10 @@
     "related_all": "Shop all"
   },
   "general": {
-    "info_pages": "Information pages"
+    "info_pages": "Information pages",
+    "meta": {
+      "tagged": "tagged: {{ tags }}",
+      "page": "page {{ page }}"
+    }
   }
 }
